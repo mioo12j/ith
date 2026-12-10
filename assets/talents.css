@@ -1,0 +1,173 @@
+/* Talent Utsav 2026 — registration & competition catalogue (/talents) */
+#main.tu-page{--tech:#0f5e63;--multi:#7a1246;--gold:#c9a24a;--ink:#241a3a;--parch:#fcf8f0}
+#main.tu-page{background:#fbf6ec;color:#241a3a}
+html.dark #main.tu-page{background:#141019;color:#f1e9df}
+
+/* hero */
+#main.tu-page .tu-hero{position:relative;padding:clamp(108px,11vw,150px) 20px 54px;text-align:center;color:#fdf6e8;background:radial-gradient(130% 90% at 50% -10%,#5a1748,#2e0e37 48%,#140a2b)}
+#main.tu-page .tu-hero__inner{max-width:900px;margin:0 auto}
+#main.tu-page .tu-hero__badge{letter-spacing:.3em;font-size:12px;font-weight:700;color:#edcf88}
+#main.tu-page .tu-hero__title{font-family:Pixelify,monospace;font-size:clamp(40px,6.5vw,76px);line-height:1.02;margin:14px 0 10px;color:#f4e4b6}
+#main.tu-page .tu-hero__title span{color:#ffe2a1}
+#main.tu-page .tu-hero__tag{font-size:clamp(15px,2vw,19px);color:#f1e7d0;max-width:680px;margin:0 auto 10px;line-height:1.6}
+#main.tu-page .tu-hero__facts{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;margin:22px 0 8px}
+#main.tu-page .tu-hero__facts div{background:#ffffff14;border:1px solid #c9a24a55;border-radius:6px;padding:8px 14px;min-width:110px}
+#main.tu-page .tu-hero__facts b{display:block;font-family:Pixelify,monospace;font-size:22px;color:#f4e4b6}
+#main.tu-page .tu-hero__facts span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#cfc1a1}
+#main.tu-page .tu-hero__cta{display:inline-block;margin-top:20px;background:linear-gradient(90deg,#c9a24a,#edcf88);color:#2e0e37;font-weight:800;letter-spacing:.06em;padding:13px 30px;border-radius:40px;text-decoration:none;text-transform:uppercase;font-size:14px}
+#main.tu-page .tu-hero__win{margin-top:14px;font-size:13px;color:#edcf88;letter-spacing:.04em}
+
+/* section shell */
+#main.tu-page section.tu-sec{max-width:1100px;margin:0 auto;padding:46px 20px}
+#main.tu-page .tu-eyebrow{letter-spacing:.26em;font-size:11px;font-weight:800;text-transform:uppercase;color:#9a7b2e}
+html.dark #main.tu-page .tu-eyebrow{color:#e2bd63}
+#main.tu-page .tu-h2{font-family:Pixelify,monospace;font-size:clamp(26px,3.6vw,38px);margin:8px 0 6px;color:#2e0e37}
+html.dark #main.tu-page .tu-h2{color:#f4e4b6}
+#main.tu-page .tu-lead{font-size:16px;line-height:1.7;max-width:760px;color:#3a3350}
+html.dark #main.tu-page .tu-lead{color:#d8cebf}
+#main.tu-page .tu-lead strong{color:#7a1246}
+html.dark #main.tu-page .tu-lead strong{color:#f3a9c8}
+
+/* assurance tiles */
+#main.tu-page .tu-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+#main.tu-page .tu-tile{background:#fff;border:1.5px solid #e6d9b9;border-radius:12px;padding:20px;box-shadow:0 8px 22px #2e0e3710}
+html.dark #main.tu-page .tu-tile{background:#1e1726;border-color:#3a2e46}
+#main.tu-page .tu-tile .ti{font-size:22px;color:#c9a24a;margin-bottom:8px}
+#main.tu-page .tu-tile h3{font-size:16px;color:#2e0e37;margin-bottom:5px}
+html.dark #main.tu-page .tu-tile h3{color:#f4e4b6}
+#main.tu-page .tu-tile p{font-size:13.5px;line-height:1.55;color:#4a4360}
+html.dark #main.tu-page .tu-tile p{color:#cabfd0}
+
+/* payment partner strip */
+#main.tu-page .tu-pay-strip{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px;background:linear-gradient(90deg,#0a1b3a,#10264d);border-radius:14px;padding:22px 26px;color:#eaf1fb}
+#main.tu-page .tu-pay-strip .pp{background:#fff;border-radius:8px;padding:10px 14px;flex-shrink:0}
+#main.tu-page .tu-pay-strip .pp img{height:24px;display:block}
+#main.tu-page .tu-pay-strip b{font-size:17px;color:#fff;display:block;margin-bottom:3px}
+#main.tu-page .tu-pay-strip span{font-size:13.5px;line-height:1.5;color:#c3d4ee}
+
+/* category band */
+#main.tu-page .tu-catband{border-radius:14px;padding:26px 24px;margin:10px 0 26px;color:#fdf6e8}
+#main.tu-page .tu-catband.tech{background:radial-gradient(120% 120% at 0 0,#0f5e63,#0a2d3a)}
+#main.tu-page .tu-catband.multi{background:radial-gradient(120% 120% at 0 0,#7a1246,#43102f)}
+#main.tu-page .tu-catband .k{letter-spacing:.3em;font-size:11px;font-weight:800;color:#edcf88}
+#main.tu-page .tu-catband h2{font-family:Pixelify,monospace;font-size:clamp(24px,3.2vw,34px);margin:6px 0 6px}
+#main.tu-page .tu-catband p{font-size:14.5px;line-height:1.6;max-width:720px;color:#eadfc8}
+
+/* catalogue grid */
+#main.tu-page .tu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+#main.tu-page .tu-card{background:#fff;border:1.5px solid #e6d9b9;border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;box-shadow:0 6px 18px #2e0e370e}
+html.dark #main.tu-page .tu-card{background:#1e1726;border-color:#3a2e46}
+#main.tu-page .tu-card[data-cat=tech]{border-top:6px solid var(--tech)}
+#main.tu-page .tu-card[data-cat=multi]{border-top:6px solid var(--multi)}
+#main.tu-page .tu-card.in-cart{outline:2px solid #c9a24a;outline-offset:1px}
+#main.tu-page .tu-card__head{display:flex;align-items:baseline;gap:10px}
+#main.tu-page .tu-card__no{font-family:Pixelify,monospace;font-size:20px;color:#c9a24a}
+#main.tu-page .tu-card__head h3{font-size:18px;line-height:1.2;color:#2e0e37}
+html.dark #main.tu-page .tu-card__head h3{color:#f4e4b6}
+#main.tu-page .tu-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+#main.tu-page .tu-chip{font-size:10.5px;letter-spacing:.02em;padding:3px 8px;border-radius:20px;background:#f2ead3;color:#8a6c22}
+html.dark #main.tu-page .tu-chip{background:#2b2233;color:#e2bd63}
+#main.tu-page .tu-chip--entry{background:#efeaf5;color:#6a4a7a}
+html.dark #main.tu-page .tu-chip--entry{background:#2b2336;color:#cdb6e0}
+#main.tu-page .tu-chip--fee.tech{background:#e5f1f1;color:#0f5e63}
+#main.tu-page .tu-chip--fee.multi{background:#f6e6ee;color:#7a1246}
+html.dark #main.tu-page .tu-chip--fee.tech{background:#0f3b3f;color:#8fe0e4}
+html.dark #main.tu-page .tu-chip--fee.multi{background:#4a1430;color:#f3a9c8}
+#main.tu-page .tu-fmt{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:#5a5470;margin-bottom:8px}
+html.dark #main.tu-page .tu-fmt{color:#b9afc6}
+#main.tu-page .tu-fmt .tu-on{background:#13241f;color:#bfe8cf;border-radius:4px;padding:2px 7px;font-weight:700}
+#main.tu-page .tu-fmt .tu-t{background:#f7f1e3;border:1px solid #eadfbf;border-radius:4px;padding:2px 7px}
+html.dark #main.tu-page .tu-fmt .tu-t{background:#241d2e;border-color:#3a2e46}
+#main.tu-page .tu-theme{font-family:Georgia,serif;font-style:italic;font-size:14px;color:#7a1246;border-left:3px solid #c9a24a;padding-left:10px;margin:2px 0 10px}
+html.dark #main.tu-page .tu-theme{color:#f3a9c8}
+#main.tu-page .tu-card[data-cat=tech] .tu-theme{color:#0f5e63}
+html.dark #main.tu-page .tu-card[data-cat=tech] .tu-theme{color:#8fe0e4}
+#main.tu-page details.tu-details{margin-bottom:12px;border-top:1px dashed #e0d4b6;padding-top:8px}
+html.dark #main.tu-page details.tu-details{border-color:#3a2e46}
+#main.tu-page details.tu-details summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#9a7b2e;list-style:none}
+#main.tu-page details.tu-details summary::-webkit-details-marker{display:none}
+#main.tu-page details.tu-details summary::before{content:"▸ ";color:#c9a24a}
+#main.tu-page details.tu-details[open] summary::before{content:"▾ "}
+#main.tu-page .tu-sec{margin-top:9px}
+#main.tu-page .tu-sec h4{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9a7b2e;margin-bottom:2px}
+#main.tu-page .tu-sec p{font-size:13px;line-height:1.5;color:#3f3a54}
+html.dark #main.tu-page .tu-sec p{color:#cabfd0}
+#main.tu-page table.tu-score{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+#main.tu-page table.tu-score th{background:#2e0e37;color:#f4e4b6;text-align:left;padding:5px 9px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+#main.tu-page table.tu-score td{padding:4px 9px;border-top:1px solid #f0e8d4;color:#3f3a54}
+html.dark #main.tu-page table.tu-score td{border-color:#332940;color:#cabfd0}
+#main.tu-page table.tu-score td.m{text-align:right;color:#9a7b2e;font-weight:700}
+#main.tu-page table.tu-score tr.tot td{background:#f3ead3;color:#7a1246;font-weight:700}
+html.dark #main.tu-page table.tu-score tr.tot td{background:#2b2233;color:#f3a9c8}
+#main.tu-page .tu-add{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px}
+#main.tu-page .tu-mem{font-size:12px;color:#5a5470;display:flex;align-items:center;gap:6px}
+html.dark #main.tu-page .tu-mem{color:#b9afc6}
+#main.tu-page .tu-mem select{font:inherit;font-size:13px;padding:5px 8px;border:1.5px solid #d9c9a6;border-radius:7px;background:#fff;color:#241a3a}
+html.dark #main.tu-page .tu-mem select{background:#241d2e;color:#f1e9df;border-color:#4a3a56}
+#main.tu-page .tu-fixed{font-size:12px;color:#6a6280}
+#main.tu-page .tu-add-btn{margin-left:auto;font:inherit;font-weight:700;font-size:13px;cursor:pointer;border:0;border-radius:40px;padding:9px 18px;background:#2e0e37;color:#f6ecd4}
+#main.tu-page .tu-card[data-cat=tech] .tu-add-btn{background:#0f5e63}
+#main.tu-page .tu-card[data-cat=multi] .tu-add-btn{background:#7a1246}
+#main.tu-page .tu-add-btn.added{background:#2f7d4f}
+#main.tu-page .tu-add-btn:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+
+/* registration panel */
+#main.tu-page .tu-reg{background:#fff5e4}
+html.dark #main.tu-page .tu-reg{background:#1a1422}
+#main.tu-page .tu-reg__grid{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start}
+#main.tu-page .tu-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#main.tu-page .tu-field{display:flex;flex-direction:column;gap:5px}
+#main.tu-page .tu-field.full{grid-column:1/-1}
+#main.tu-page .tu-field label{font-size:12px;font-weight:700;letter-spacing:.04em;color:#6a5a2e;text-transform:uppercase}
+html.dark #main.tu-page .tu-field label{color:#e2bd63}
+#main.tu-page .tu-field input,#main.tu-page .tu-field select{font:inherit;font-size:15px;padding:11px 12px;border:1.5px solid #d9c9a6;border-radius:9px;background:#fff;color:#241a3a}
+html.dark #main.tu-page .tu-field input,html.dark #main.tu-page .tu-field select{background:#241d2e;color:#f1e9df;border-color:#4a3a56}
+#main.tu-page .tu-field input:focus,#main.tu-page .tu-field select:focus{outline:3px solid #c9a24a66;border-color:#c9a24a}
+#main.tu-page .tu-cart{background:#fff;border:2px solid #e6d9b9;border-radius:14px;padding:20px;position:sticky;top:96px;box-shadow:0 10px 26px #2e0e3714}
+html.dark #main.tu-page .tu-cart{background:#211a2b;border-color:#3a2e46}
+#main.tu-page .tu-cart h3{font-family:Pixelify,monospace;font-size:20px;color:#2e0e37;margin-bottom:12px}
+html.dark #main.tu-page .tu-cart h3{color:#f4e4b6}
+#main.tu-page #tu-cart-list{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+#main.tu-page #tu-cart-list li{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px dashed #e0d4b6;font-size:13.5px}
+html.dark #main.tu-page #tu-cart-list li{border-color:#3a2e46}
+#main.tu-page #tu-cart-list li .nm{flex:1}
+#main.tu-page #tu-cart-list li .nm small{display:block;color:#7a7290;font-size:11.5px}
+#main.tu-page #tu-cart-list li .amt{font-weight:700;color:#9a7b2e;white-space:nowrap}
+#main.tu-page #tu-cart-list li .rm{border:0;background:none;color:#b33;cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
+#main.tu-page .tu-cart-empty{color:#8a8298;font-style:italic}
+#main.tu-page .tu-cart__total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid #e6d9b9;font-size:15px}
+html.dark #main.tu-page .tu-cart__total{border-color:#3a2e46}
+#main.tu-page .tu-cart__total b{font-family:Pixelify,monospace;font-size:28px;color:#c9a24a}
+#main.tu-page .tu-pay-btn{width:100%;margin-top:14px;font:inherit;font-weight:800;letter-spacing:.04em;font-size:16px;cursor:pointer;border:0;border-radius:40px;padding:15px;background:linear-gradient(90deg,#c9a24a,#edcf88);color:#2e0e37;text-transform:uppercase}
+#main.tu-page .tu-pay-btn:disabled{opacity:.5;cursor:not-allowed}
+#main.tu-page .tu-secure{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;font-size:11.5px;color:#6a6280}
+html.dark #main.tu-page .tu-secure{color:#b9afc6}
+#main.tu-page .tu-secure img{height:16px}
+#main.tu-page .tu-secure .mark{background:#0a1b3a;border-radius:4px;padding:4px 7px;display:inline-flex}
+#main.tu-page .tu-secure .mark img{height:13px}
+#main.tu-page .tu-msg{grid-column:1/-1;border-radius:9px;padding:12px 14px;font-size:13.5px;line-height:1.5;display:none}
+#main.tu-page .tu-msg.err{display:block;background:#fdecec;color:#9a2b2b;border:1px solid #f3c2c2}
+#main.tu-page .tu-msg.ok{display:block;background:#e9f7ee;color:#1e6c3c;border:1px solid #bfe6cd}
+
+/* success overlay */
+#main.tu-page .tu-done{display:none;text-align:center;padding:40px 24px}
+#main.tu-page .tu-done.show{display:block}
+#main.tu-page .tu-done .tick{font-size:56px;color:#2f7d4f}
+#main.tu-page .tu-done h2{font-family:Pixelify,monospace;font-size:30px;color:#2e0e37;margin:8px 0}
+html.dark #main.tu-page .tu-done h2{color:#f4e4b6}
+#main.tu-page .tu-done p{font-size:15px;color:#4a4360;max-width:560px;margin:6px auto;line-height:1.6}
+html.dark #main.tu-page .tu-done p{color:#cabfd0}
+#main.tu-page .tu-done .pid{font-family:monospace;background:#f3ead3;padding:3px 8px;border-radius:5px}
+
+@media(max-width:820px){
+ #main.tu-page .tu-grid{grid-template-columns:1fr}
+ #main.tu-page .tu-tiles{grid-template-columns:1fr 1fr}
+ #main.tu-page .tu-reg__grid{grid-template-columns:1fr}
+ #main.tu-page .tu-form{grid-template-columns:1fr}
+ #main.tu-page .tu-cart{position:static}
+}
+@media(max-width:480px){
+ #main.tu-page .tu-tiles{grid-template-columns:1fr}
+ #main.tu-page .tu-add{flex-direction:column;align-items:stretch}
+ #main.tu-page .tu-add-btn{margin-left:0}
+}
