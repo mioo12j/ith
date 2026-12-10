@@ -3,19 +3,32 @@
 #main.tu-page{background:#fbf6ec;color:#241a3a}
 html.dark #main.tu-page{background:#141019;color:#f1e9df}
 
-/* hero */
-#main.tu-page .tu-hero{position:relative;padding:clamp(108px,11vw,150px) 20px 54px;text-align:center;color:#fdf6e8;background:radial-gradient(130% 90% at 50% -10%,#5a1748,#2e0e37 48%,#140a2b)}
-#main.tu-page .tu-hero__inner{max-width:900px;margin:0 auto}
-#main.tu-page .tu-hero__badge{letter-spacing:.3em;font-size:12px;font-weight:700;color:#edcf88}
-#main.tu-page .tu-hero__title{font-family:Pixelify,monospace;font-size:clamp(40px,6.5vw,76px);line-height:1.02;margin:14px 0 10px;color:#f4e4b6}
-#main.tu-page .tu-hero__title span{color:#ffe2a1}
-#main.tu-page .tu-hero__tag{font-size:clamp(15px,2vw,19px);color:#f1e7d0;max-width:680px;margin:0 auto 10px;line-height:1.6}
+/* hero — graceful cream */
+#main.tu-page .tu-hero{position:relative;padding:clamp(108px,11vw,150px) 20px 54px;text-align:center;color:#3f3850;background:linear-gradient(180deg,#fdf7ea 0%,#f8efd8 58%,#f3e7cd 100%);border-bottom:1px solid #ecdcb4;overflow:hidden}
+#main.tu-page .tu-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,transparent,#c9a24a 20%,#edcf88 50%,#c9a24a 80%,transparent)}
+#main.tu-page .tu-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 0,#ffffff80,transparent 70%);pointer-events:none}
+#main.tu-page .tu-hero__inner{max-width:900px;margin:0 auto;position:relative;z-index:1}
+#main.tu-page .tu-hero__badge{letter-spacing:.3em;font-size:12px;font-weight:700;color:#9a7b2e}
+#main.tu-page .tu-hero__title{font-family:Pixelify,monospace;font-size:clamp(40px,6.5vw,76px);line-height:1.02;margin:14px 0 10px;color:#2e0e37}
+#main.tu-page .tu-hero__title span{color:#b8863b}
+#main.tu-page .tu-hero__tag{font-size:clamp(15px,2vw,19px);color:#54506a;max-width:680px;margin:0 auto 10px;line-height:1.6}
 #main.tu-page .tu-hero__facts{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;margin:22px 0 8px}
-#main.tu-page .tu-hero__facts div{background:#ffffff14;border:1px solid #c9a24a55;border-radius:6px;padding:8px 14px;min-width:110px}
-#main.tu-page .tu-hero__facts b{display:block;font-family:Pixelify,monospace;font-size:22px;color:#f4e4b6}
-#main.tu-page .tu-hero__facts span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#cfc1a1}
-#main.tu-page .tu-hero__cta{display:inline-block;margin-top:20px;background:linear-gradient(90deg,#c9a24a,#edcf88);color:#2e0e37;font-weight:800;letter-spacing:.06em;padding:13px 30px;border-radius:40px;text-decoration:none;text-transform:uppercase;font-size:14px}
-#main.tu-page .tu-hero__win{margin-top:14px;font-size:13px;color:#edcf88;letter-spacing:.04em}
+#main.tu-page .tu-hero__facts div{background:#fff;border:1px solid #e3d3a8;border-radius:8px;padding:8px 14px;min-width:110px;box-shadow:0 5px 14px #2e0e3710}
+#main.tu-page .tu-hero__facts b{display:block;font-family:Pixelify,monospace;font-size:22px;color:#2e0e37}
+#main.tu-page .tu-hero__facts span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a7a52}
+#main.tu-page .tu-hero__cta{display:inline-block;margin-top:20px;background:linear-gradient(90deg,#c9a24a,#edcf88);color:#2e0e37;font-weight:800;letter-spacing:.06em;padding:13px 30px;border-radius:40px;text-decoration:none;text-transform:uppercase;font-size:14px;box-shadow:0 8px 20px #c9a24a44}
+#main.tu-page .tu-hero__win{margin-top:14px;font-size:13px;color:#7a1246;letter-spacing:.04em}
+/* hero — dark mode: graceful deep tone, no purple glare */
+html.dark #main.tu-page .tu-hero{background:linear-gradient(180deg,#201a28,#191420);color:#e6ddce;border-bottom-color:#352b40}
+html.dark #main.tu-page .tu-hero::after{background:radial-gradient(60% 55% at 50% 0,#ffffff12,transparent 70%)}
+html.dark #main.tu-page .tu-hero__badge{color:#e2bd63}
+html.dark #main.tu-page .tu-hero__title{color:#f4e4b6}
+html.dark #main.tu-page .tu-hero__title span{color:#f0c879}
+html.dark #main.tu-page .tu-hero__tag{color:#cdc2b1}
+html.dark #main.tu-page .tu-hero__facts div{background:#241d2e;border-color:#43354f;box-shadow:none}
+html.dark #main.tu-page .tu-hero__facts b{color:#f4e4b6}
+html.dark #main.tu-page .tu-hero__facts span{color:#b4a684}
+html.dark #main.tu-page .tu-hero__win{color:#eeb6cd}
 
 /* section shell */
 #main.tu-page section.tu-sec{max-width:1100px;margin:0 auto;padding:46px 20px}
