@@ -71,7 +71,10 @@ export async function onRequestPost(context) {
     if (!(members >= 1)) members = 1;
     if (members > MAX_MEMBERS) members = MAX_MEMBERS;
     rupees += fee * members;
-    lines.push(id + "×" + members);
+    // readable label from the (display-only) name the client sent; price never
+    // depends on it. Falls back to the id.
+    const nm = clean(row && row.name, 60) || ("#" + id);
+    lines.push(nm + (members > 1 ? " x" + members : ""));
   }
   if (rupees < 1 || rupees > MAX_RUPEES) {
     return json({ error: "Order total is out of range." }, 400);
@@ -86,9 +89,11 @@ export async function onRequestPost(context) {
     notes: {
       event: "Talent Utsav 2026",
       name: name, email: email, phone: phone,
-      grade: grade, school: school, city: city,
+      grade: "Class " + grade, school: school, city: city || "-",
       coordinator: coordinator || "-",
-      cart: lines.join(", ").slice(0, 480),
+      competitions: String(cart.length),
+      entries: lines.join(", ").slice(0, 250), // Razorpay caps each note value at 256 chars
+      amount_inr: String(rupees),
     },
   };
 
