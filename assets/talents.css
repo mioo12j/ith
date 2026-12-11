@@ -184,3 +184,12 @@ html.dark #main.tu-page .tu-done p{color:#cabfd0}
  #main.tu-page .tu-add{flex-direction:column;align-items:stretch}
  #main.tu-page .tu-add-btn{margin-left:0}
 }
+
+/* teammate details inside the cart */
+#main.tu-page .tu-team-hint{font-size:13px;opacity:.85;margin:0 0 8px}
+#main.tu-page .tu-team{display:block;width:100%;margin:8px 0 2px;padding:8px;border:1px dashed rgba(201,162,74,.55);border-radius:10px}
+#main.tu-page .tu-team b{display:block;font-size:12px;letter-spacing:.04em;margin:4px 0}
+#main.tu-page .tu-team-row{display:grid;grid-template-columns:1fr 78px 64px;gap:6px;margin-bottom:6px}
+#main.tu-page .tu-team-row input,#main.tu-page .tu-team-row select{min-width:0;padding:7px 8px;font-size:13px;border-radius:8px;border:1px solid #bba77a;background:#fffdf7;color:#2e0e37}
+#main.tu-page .tu-team-row .full{grid-column:1/-1}
+#main.tu-page #tu-cart-list li{flex-wrap:wrap}
