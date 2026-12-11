@@ -47,6 +47,18 @@ export async function onRequestPost(context) {
   }
 
   if (!ok) return json({ ok: false, error: "Signature mismatch." }, 400);
+
+  // Mark the stored registration as paid, when the optional KV store is bound.
+  if (env.REGISTRATIONS) {
+    try {
+      const key = "order:" + orderId;
+      const rec = JSON.parse((await env.REGISTRATIONS.get(key)) || "null");
+      if (rec) {
+        rec.status = "paid"; rec.paymentId = paymentId; rec.paidAt = new Date().toISOString();
+        await env.REGISTRATIONS.put(key, JSON.stringify(rec));
+      }
+    } catch (e) {}
+  }
   return json({ ok: true, paymentId: paymentId });
 }
 

@@ -3,6 +3,10 @@
   "use strict";
   var RZP_SRC = "https://checkout.razorpay.com/v1/checkout.js";
   var NOTIFY = "https://formsubmit.co/ajax/info@inspiretalenthub.in"; // org inbox record
+  // Registrations close at this moment (IST). Keep in step with REG_CLOSES in functions/api/create-order.js.
+  var CLOSES = Date.parse("2027-01-16T23:59:59+05:30");
+  function isClosed() { return Date.now() > CLOSES; }
+  var CLASSES = ["6", "7", "8", "9", "10", "11", "12"];
 
   var cart = new Map(); // id -> {id, name, cat, fee, members}
   var listEl, totalEl, payBtn, msgEl, formEl, doneEl, catalogEl, regEl;
@@ -12,6 +16,30 @@
 
   function total() {
     var t = 0; cart.forEach(function (it) { t += it.fee * it.members; }); return t;
+  }
+
+  // Extra participants for a team / multi-head entry: participant 1 is the student in the form.
+  function syncTeam(it) {
+    var need = Math.max(0, it.members - 1);
+    it.team = it.team || [];
+    while (it.team.length < need) it.team.push({ name: "", grade: "", section: "", school: "" });
+    it.team.length = need;
+  }
+  function teamHtml(it) {
+    syncTeam(it);
+    if (!it.team.length) return "";
+    var h = '<div class="tu-team"><b>Other participants in this entry</b>';
+    it.team.forEach(function (m, i) {
+      var opts = '<option value="">Class</option>';
+      CLASSES.forEach(function (c) { opts += '<option value="' + c + '"' + (m.grade === c ? " selected" : "") + '>' + c + '</option>'; });
+      h += '<div class="tu-team-row" data-i="' + i + '">' +
+        '<input data-k="name" type="text" maxlength="80" placeholder="Participant ' + (i + 2) + ' full name" value="' + esc(m.name) + '" aria-label="Participant ' + (i + 2) + ' full name">' +
+        '<select data-k="grade" aria-label="Participant ' + (i + 2) + ' class">' + opts + '</select>' +
+        '<input data-k="section" type="text" maxlength="20" placeholder="Sec." value="' + esc(m.section) + '" aria-label="Participant ' + (i + 2) + ' section">' +
+        '<input class="full" data-k="school" type="text" maxlength="160" placeholder="School (leave blank if same school)" value="' + esc(m.school) + '" aria-label="Participant ' + (i + 2) + ' school">' +
+        '</div>';
+    });
+    return h + '</div>';
   }
 
   function renderCart() {
@@ -25,12 +53,13 @@
         html += '<li data-id="' + it.id + '"><span class="nm">' + esc(it.name) +
           '<small>' + (it.cat === "tech" ? "Technology & Innovation" : "Multidisciplinary") + mem + '</small></span>' +
           '<span class="amt">' + inr(sub) + '</span>' +
-          '<button class="rm" type="button" title="Remove" aria-label="Remove ' + esc(it.name) + '">×</button></li>';
+          '<button class="rm" type="button" title="Remove" aria-label="Remove ' + esc(it.name) + '">×</button>' +
+          teamHtml(it) + '</li>';
       });
       listEl.innerHTML = html;
     }
     totalEl.textContent = inr(total());
-    payBtn.disabled = cart.size === 0;
+    payBtn.disabled = cart.size === 0 || isClosed();
     // reflect added state on cards
     document.querySelectorAll(".tu-card").forEach(function (c) {
       var id = +c.getAttribute("data-id");
@@ -50,7 +79,8 @@
       name: card.getAttribute("data-name"),
       cat: card.getAttribute("data-cat"),
       fee: +card.getAttribute("data-fee"),
-      members: members
+      members: members,
+      team: []
     });
     renderCart();
   }
@@ -74,6 +104,18 @@
   }
 
   function wireCart() {
+    function onTeamInput(e) {
+      var f = e.target.closest(".tu-team-row [data-k]");
+      if (!f) return;
+      var row = f.closest(".tu-team-row"), li = f.closest("li");
+      var it = cart.get(+li.getAttribute("data-id"));
+      if (!it) return;
+      syncTeam(it);
+      var m = it.team[+row.getAttribute("data-i")];
+      if (m) m[f.getAttribute("data-k")] = f.value;
+    }
+    listEl.addEventListener("input", onTeamInput);
+    listEl.addEventListener("change", onTeamInput);
     listEl.addEventListener("click", function (e) {
       var rm = e.target.closest(".rm");
       if (!rm) return;
@@ -91,7 +133,7 @@
 
   function collectForm() {
     var d = {};
-    ["name", "email", "phone", "grade", "school", "city", "coordinator"].forEach(function (k) {
+    ["name", "email", "phone", "grade", "section", "school", "schoolAddress", "city", "coordinator"].forEach(function (k) {
       var el = formEl.elements[k];
       d[k] = el ? el.value.trim() : "";
     });
@@ -99,7 +141,8 @@
   }
 
   function validForm(d) {
-    if (!d.name || !d.email || !d.phone || !d.grade || !d.school) return "Please complete your name, email, phone, class and school.";
+    if (!d.name || !d.email || !d.phone || !d.grade || !d.section || !d.school || !d.schoolAddress || !d.city)
+      return "Please complete the student's name, email, phone, class, section, city, school and full school address.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return "Please enter a valid email address.";
     if (!/^[0-9+\-\s]{7,20}$/.test(d.phone)) return "Please enter a valid phone number.";
     return null;
@@ -114,30 +157,55 @@
     });
   }
 
-  function cartPayload() {
-    var arr = []; cart.forEach(function (it) { arr.push({ id: it.id, members: it.members, name: it.name }); }); return arr;
+  function teamProblem() {
+    var bad = null;
+    cart.forEach(function (it) {
+      syncTeam(it);
+      it.team.forEach(function (m, i) {
+        if (!bad && (!m.name.trim() || !m.grade)) bad = "Please add the name and class of participant " + (i + 2) + " for " + it.name + ".";
+      });
+    });
+    return bad;
   }
 
-  function recordRegistration(d, paymentId, amount) {
+  function cartPayload() {
+    var arr = [];
+    cart.forEach(function (it) {
+      syncTeam(it);
+      arr.push({ id: it.id, members: it.members, name: it.name, team: it.team.map(function (m) {
+        return { name: m.name.trim(), grade: m.grade, section: m.section.trim(), school: m.school.trim() };
+      }) });
+    });
+    return arr;
+  }
+  function describe(it) {
+    var who = it.team && it.team.length ? " with " + it.team.map(function (m) {
+      return m.name.trim() + " (Class " + m.grade + (m.section.trim() ? "-" + m.section.trim() : "") + (m.school.trim() ? ", " + m.school.trim() : "") + ")";
+    }).join(", ") : "";
+    return it.name + " (x" + it.members + ")" + who;
+  }
+
+  function recordRegistration(d, paymentId, amount, orderId) {
     var items = [];
-    cart.forEach(function (it) { items.push(it.name + " (x" + it.members + ")"); });
+    cart.forEach(function (it) { items.push(describe(it)); });
     try {
       fetch(NOTIFY, {
         method: "POST",
+        keepalive: true,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: "Talent Utsav 2026 — Registration + Payment",
-          Name: d.name, Email: d.email, Phone: d.phone, Class: d.grade,
-          School: d.school, City: d.city, Coordinator: d.coordinator || "-",
+          Name: d.name, Email: d.email, Phone: d.phone, Class: d.grade, Section: d.section,
+          School: d.school, SchoolAddress: d.schoolAddress, City: d.city, Coordinator: d.coordinator || "-",
           Competitions: items.join("; "),
-          Amount: inr(amount), PaymentID: paymentId
+          Amount: inr(amount), PaymentID: paymentId, OrderID: orderId || "-"
         })
       }).catch(function () {});
     } catch (e) {}
   }
 
-  function succeed(d, paymentId, amount) {
-    recordRegistration(d, paymentId, amount);
+  function succeed(d, paymentId, amount, orderId) {
+    recordRegistration(d, paymentId, amount, orderId);
     regEl.querySelector(".tu-reg__grid").style.display = "none";
     msgEl.style.display = "none";
     doneEl.classList.add("show");
@@ -150,6 +218,9 @@
     var err = validForm(d);
     if (err) { showMsg("err", err); return; }
     if (!cart.size) { showMsg("err", "Please add at least one competition."); return; }
+    if (isClosed()) { showMsg("err", "Registrations for Talent Utsav 2026 are closed."); return; }
+    var tp = teamProblem();
+    if (tp) { showMsg("err", tp); return; }
 
     payBtn.disabled = true;
     var old = payBtn.textContent; payBtn.textContent = "Preparing secure checkout…";
@@ -158,8 +229,8 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        name: d.name, email: d.email, phone: d.phone, grade: d.grade,
-        school: d.school, city: d.city, coordinator: d.coordinator, cart: cartPayload()
+        name: d.name, email: d.email, phone: d.phone, grade: d.grade, section: d.section,
+        school: d.school, schoolAddress: d.schoolAddress, city: d.city, coordinator: d.coordinator, cart: cartPayload()
       })
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
@@ -192,7 +263,7 @@
             })
               .then(function (r) { return r.json(); })
               .then(function (v) {
-                if (v && v.ok) succeed(d, resp.razorpay_payment_id, order.amount / 100);
+                if (v && v.ok) succeed(d, resp.razorpay_payment_id, order.amount / 100, resp.razorpay_order_id);
                 else showMsg("err", "We received your payment but could not verify it automatically. Please email info@inspiretalenthub.in with your payment id " + resp.razorpay_payment_id + ".");
               })
               .catch(function () {
@@ -231,6 +302,7 @@
     payBtn.addEventListener("click", pay);
     formEl.addEventListener("submit", function (e) { e.preventDefault(); pay(); });
     renderCart();
+    if (isClosed()) { payBtn.disabled = true; payBtn.textContent = "Registrations closed"; showMsg("err", "Registrations for Talent Utsav 2026 are closed."); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
