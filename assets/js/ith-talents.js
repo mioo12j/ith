@@ -115,7 +115,7 @@
   }
 
   function cartPayload() {
-    var arr = []; cart.forEach(function (it) { arr.push({ id: it.id, members: it.members }); }); return arr;
+    var arr = []; cart.forEach(function (it) { arr.push({ id: it.id, members: it.members, name: it.name }); }); return arr;
   }
 
   function recordRegistration(d, paymentId, amount) {
