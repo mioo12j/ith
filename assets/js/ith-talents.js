@@ -4,14 +4,28 @@
   var RZP_SRC = "https://checkout.razorpay.com/v1/checkout.js";
   var NOTIFY = "https://formsubmit.co/ajax/info@inspiretalenthub.in"; // org inbox record
 
+  var INSTITUTION_DISCOUNT = 0.40;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var PHONE_RE = /^[0-9+\-\s]{7,20}$/;
+
   var cart = new Map(); // id -> {id, name, cat, fee, members}
-  var listEl, totalEl, payBtn, msgEl, formEl, doneEl, catalogEl, regEl;
+  var listEl, totalEl, payBtn, msgEl, formEl, doneEl, catalogEl, regEl, subRow, subEl, discRow, discEl;
 
   function inr(n) { return "₹" + Number(n).toLocaleString("en-IN"); }
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ""; }
 
-  function total() {
-    var t = 0; cart.forEach(function (it) { t += it.fee * it.members; }); return t;
+  function ptype() {
+    var r = document.querySelector('input[name="ptype"]:checked');
+    return r ? r.value : "individual";
+  }
+
+  // subtotal, institution discount, and payable total
+  function totals() {
+    var sub = 0; cart.forEach(function (it) { sub += it.fee * it.members; });
+    var inst = ptype() === "institution";
+    var disc = inst ? Math.round(sub * INSTITUTION_DISCOUNT) : 0;
+    return { sub: sub, disc: disc, grand: sub - disc, inst: inst };
   }
 
   function renderCart() {
@@ -29,7 +43,11 @@
       });
       listEl.innerHTML = html;
     }
-    totalEl.textContent = inr(total());
+    var t = totals();
+    if (subRow) subRow.hidden = !t.inst;
+    if (discRow) discRow.hidden = !t.inst;
+    if (t.inst) { if (subEl) subEl.textContent = inr(t.sub); if (discEl) discEl.textContent = "−" + inr(t.disc); }
+    totalEl.textContent = inr(t.grand);
     payBtn.disabled = cart.size === 0;
     // reflect added state on cards
     document.querySelectorAll(".tu-card").forEach(function (c) {
@@ -90,18 +108,36 @@
   }
 
   function collectForm() {
-    var d = {};
-    ["name", "email", "phone", "grade", "school", "city", "coordinator"].forEach(function (k) {
-      var el = formEl.elements[k];
-      d[k] = el ? el.value.trim() : "";
-    });
-    return d;
+    var type = ptype();
+    if (type === "institution") {
+      return {
+        type: type,
+        school: val("f-cschool"), address: val("f-caddress"), principal: val("f-principal"),
+        teacherName: val("f-tname"), teacherEmail: val("f-temail"), teacherPhone: val("f-tphone"),
+        // primary contact (teacher-in-charge) for the gateway prefill
+        name: val("f-tname"), email: val("f-temail"), phone: val("f-tphone")
+      };
+    }
+    return {
+      type: type,
+      name: val("f-iname"), email: val("f-iemail"), phone: val("f-iphone"),
+      grade: val("f-igrade"), section: val("f-isection"),
+      school: val("f-ischool"), address: val("f-iaddress")
+    };
   }
 
   function validForm(d) {
-    if (!d.name || !d.email || !d.phone || !d.grade || !d.school) return "Please complete your name, email, phone, class and school.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return "Please enter a valid email address.";
-    if (!/^[0-9+\-\s]{7,20}$/.test(d.phone)) return "Please enter a valid phone number.";
+    if (d.type === "institution") {
+      if (!d.school || !d.address || !d.principal || !d.teacherName || !d.teacherEmail || !d.teacherPhone)
+        return "Please complete the school name, address, principal and teacher-in-charge details.";
+      if (!EMAIL_RE.test(d.teacherEmail)) return "Please enter a valid teacher-in-charge email.";
+      if (!PHONE_RE.test(d.teacherPhone)) return "Please enter a valid teacher-in-charge contact number.";
+      return null;
+    }
+    if (!d.name || !d.email || !d.phone || !d.grade || !d.section || !d.school || !d.address)
+      return "Please complete your name, email, phone, class, section, school and address.";
+    if (!EMAIL_RE.test(d.email)) return "Please enter a valid email address.";
+    if (!PHONE_RE.test(d.phone)) return "Please enter a valid phone number.";
     return null;
   }
 
@@ -121,17 +157,24 @@
   function recordRegistration(d, paymentId, amount) {
     var items = [];
     cart.forEach(function (it) { items.push(it.name + " (x" + it.members + ")"); });
+    var body = {
+      _subject: "Talent Utsav 2026 — Registration + Payment",
+      Type: d.type === "institution" ? "Institution (40% off)" : "Individual",
+      Competitions: items.join("; "),
+      Amount: inr(amount), PaymentID: paymentId
+    };
+    if (d.type === "institution") {
+      body.School = d.school; body.Address = d.address; body.Principal = d.principal;
+      body.TeacherInCharge = d.teacherName; body.TeacherEmail = d.teacherEmail; body.TeacherPhone = d.teacherPhone;
+    } else {
+      body.Name = d.name; body.Email = d.email; body.Phone = d.phone;
+      body.Class = d.grade; body.Section = d.section; body.School = d.school; body.Address = d.address;
+    }
     try {
       fetch(NOTIFY, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: "Talent Utsav 2026 — Registration + Payment",
-          Name: d.name, Email: d.email, Phone: d.phone, Class: d.grade,
-          School: d.school, City: d.city, Coordinator: d.coordinator || "-",
-          Competitions: items.join("; "),
-          Amount: inr(amount), PaymentID: paymentId
-        })
+        body: JSON.stringify(body)
       }).catch(function () {});
     } catch (e) {}
   }
@@ -157,10 +200,7 @@
     fetch("/api/create-order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: d.name, email: d.email, phone: d.phone, grade: d.grade,
-        school: d.school, city: d.city, coordinator: d.coordinator, cart: cartPayload()
-      })
+      body: JSON.stringify(Object.assign({}, d, { cart: cartPayload() }))
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
@@ -225,9 +265,24 @@
     msgEl = document.getElementById("tu-msg");
     formEl = document.getElementById("tu-form");
     doneEl = document.getElementById("tu-done");
+    subRow = document.getElementById("tu-subrow");
+    subEl = document.getElementById("tu-sub");
+    discRow = document.getElementById("tu-discrow");
+    discEl = document.getElementById("tu-discount");
     if (!catalogEl || !regEl) return;
     wireCatalog();
     wireCart();
+    // participant-type toggle: swap field groups and re-price (institution = 40% off)
+    document.querySelectorAll('input[name="ptype"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        var t = ptype();
+        document.querySelectorAll(".tu-group").forEach(function (g) {
+          g.hidden = g.getAttribute("data-group") !== t;
+        });
+        showMsg("", "");
+        renderCart();
+      });
+    });
     payBtn.addEventListener("click", pay);
     formEl.addEventListener("submit", function (e) { e.preventDefault(); pay(); });
     renderCart();

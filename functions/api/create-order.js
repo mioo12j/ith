@@ -6,6 +6,7 @@
 
 const FEE_TECH = 800;   // Technology & Innovation (competitions 01–25)
 const FEE_MULTI = 500;  // Multidisciplinary       (competitions 26–50)
+const INSTITUTION_DISCOUNT = 0.40; // 40% off for schools registering their students
 const MAX_MEMBERS = 8;
 const MAX_RUPEES = 500000; // Razorpay per-order ceiling we allow
 
@@ -36,22 +37,34 @@ export async function onRequestPost(context) {
   try { body = await request.json(); }
   catch { return json({ error: "Invalid request." }, 400); }
 
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_RE = /^[0-9+\-\s]{7,20}$/;
+  const type = clean(body.type, 20) === "institution" ? "institution" : "individual";
+
   const name = clean(body.name, 120);
   const email = clean(body.email, 160);
   const phone = clean(body.phone, 20);
   const grade = clean(body.grade, 20);
+  const section = clean(body.section, 16);
   const school = clean(body.school, 160);
-  const city = clean(body.city, 80);
-  const coordinator = clean(body.coordinator, 120);
+  const address = clean(body.address, 250);
+  const principal = clean(body.principal, 120);
+  const teacherName = clean(body.teacherName, 120);
+  const teacherEmail = clean(body.teacherEmail, 160);
+  const teacherPhone = clean(body.teacherPhone, 20);
 
-  if (!name || !email || !phone || !grade || !school) {
-    return json({ error: "Please fill in your name, email, phone, class and school." }, 400);
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return json({ error: "Please enter a valid email address." }, 400);
-  }
-  if (!/^[0-9+\-\s]{7,20}$/.test(phone)) {
-    return json({ error: "Please enter a valid phone number." }, 400);
+  if (type === "institution") {
+    if (!school || !address || !principal || !teacherName || !teacherEmail || !teacherPhone) {
+      return json({ error: "Please fill in the school name, address, principal and teacher-in-charge details." }, 400);
+    }
+    if (!EMAIL_RE.test(teacherEmail)) return json({ error: "Please enter a valid teacher-in-charge email." }, 400);
+    if (!PHONE_RE.test(teacherPhone)) return json({ error: "Please enter a valid teacher-in-charge contact number." }, 400);
+  } else {
+    if (!name || !email || !phone || !grade || !section || !school || !address) {
+      return json({ error: "Please fill in your name, email, phone, class, section, school and address." }, 400);
+    }
+    if (!EMAIL_RE.test(email)) return json({ error: "Please enter a valid email address." }, 400);
+    if (!PHONE_RE.test(phone)) return json({ error: "Please enter a valid phone number." }, 400);
   }
 
   const cart = Array.isArray(body.cart) ? body.cart : [];
@@ -76,25 +89,45 @@ export async function onRequestPost(context) {
     const nm = clean(row && row.name, 60) || ("#" + id);
     lines.push(nm + (members > 1 ? " x" + members : ""));
   }
-  if (rupees < 1 || rupees > MAX_RUPEES) {
+  // Institution registrations get 40% off the whole total (standard practice).
+  const subtotal = rupees;
+  const discount = type === "institution" ? Math.round(subtotal * INSTITUTION_DISCOUNT) : 0;
+  const payable = subtotal - discount;
+  if (payable < 1 || payable > MAX_RUPEES) {
     return json({ error: "Order total is out of range." }, 400);
+  }
+
+  const notes = {
+    event: "Talent Utsav 2026",
+    type: type === "institution" ? "Institution (40% off)" : "Individual",
+    school: school,
+    address: address,
+    competitions: String(cart.length),
+    entries: lines.join(", ").slice(0, 250), // Razorpay caps each note value at 256 chars
+    amount_inr: String(payable),
+  };
+  if (type === "institution") {
+    notes.principal = principal;
+    notes.teacher_name = teacherName;
+    notes.teacher_email = teacherEmail;
+    notes.teacher_phone = teacherPhone;
+    notes.subtotal_inr = String(subtotal);
+    notes.discount_inr = String(discount);
+  } else {
+    notes.name = name;
+    notes.email = email;
+    notes.phone = phone;
+    notes.grade = "Class " + grade;
+    notes.section = section || "-";
   }
 
   const receipt = "TU26-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
   const payload = {
-    amount: rupees * 100, // paise
+    amount: payable * 100, // paise
     currency: "INR",
     receipt: receipt,
     payment_capture: 1,
-    notes: {
-      event: "Talent Utsav 2026",
-      name: name, email: email, phone: phone,
-      grade: "Class " + grade, school: school, city: city || "-",
-      coordinator: coordinator || "-",
-      competitions: String(cart.length),
-      entries: lines.join(", ").slice(0, 250), // Razorpay caps each note value at 256 chars
-      amount_inr: String(rupees),
-    },
+    notes: notes,
   };
 
   let rzpRes, order;
