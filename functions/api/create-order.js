@@ -7,6 +7,7 @@
 const FEE_TECH = 800;   // Technology & Innovation (competitions 01–25)
 const FEE_MULTI = 500;  // Multidisciplinary       (competitions 26–50)
 const INSTITUTION_DISCOUNT = 0.40; // 40% off for schools registering their students
+const INSTITUTION_MIN_HEADS = 15;  // ...only from 15 participants (heads) upward
 const MAX_MEMBERS = 8;
 const MAX_RUPEES = 500000; // Razorpay per-order ceiling we allow
 
@@ -72,6 +73,7 @@ export async function onRequestPost(context) {
   if (cart.length > 50) return json({ error: "Too many items." }, 400);
 
   let rupees = 0;
+  let heads = 0;
   const seen = new Set();
   const lines = [];
   for (const row of cart) {
@@ -84,14 +86,16 @@ export async function onRequestPost(context) {
     if (!(members >= 1)) members = 1;
     if (members > MAX_MEMBERS) members = MAX_MEMBERS;
     rupees += fee * members;
+    heads += members;
     // readable label from the (display-only) name the client sent; price never
     // depends on it. Falls back to the id.
     const nm = clean(row && row.name, 60) || ("#" + id);
     lines.push(nm + (members > 1 ? " x" + members : ""));
   }
-  // Institution registrations get 40% off the whole total (standard practice).
+  // Institutions get 40% off the whole total, but only from 15 participants (heads) upward.
   const subtotal = rupees;
-  const discount = type === "institution" ? Math.round(subtotal * INSTITUTION_DISCOUNT) : 0;
+  const qualifies = type === "institution" && heads >= INSTITUTION_MIN_HEADS;
+  const discount = qualifies ? Math.round(subtotal * INSTITUTION_DISCOUNT) : 0;
   const payable = subtotal - discount;
   if (payable < 1 || payable > MAX_RUPEES) {
     return json({ error: "Order total is out of range." }, 400);
@@ -99,10 +103,11 @@ export async function onRequestPost(context) {
 
   const notes = {
     event: "Talent Utsav 2026",
-    type: type === "institution" ? "Institution (40% off)" : "Individual",
+    type: type === "institution" ? (qualifies ? "Institution (40% off)" : "Institution") : "Individual",
     school: school,
     address: address,
     competitions: String(cart.length),
+    heads: String(heads),
     entries: lines.join(", ").slice(0, 250), // Razorpay caps each note value at 256 chars
     amount_inr: String(payable),
   };

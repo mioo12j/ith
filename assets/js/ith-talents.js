@@ -5,11 +5,12 @@
   var NOTIFY = "https://formsubmit.co/ajax/info@inspiretalenthub.in"; // org inbox record
 
   var INSTITUTION_DISCOUNT = 0.40;
+  var INSTITUTION_MIN_HEADS = 15; // 40% off only from 15 participants (heads) upward
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var PHONE_RE = /^[0-9+\-\s]{7,20}$/;
 
   var cart = new Map(); // id -> {id, name, cat, fee, members}
-  var listEl, totalEl, payBtn, msgEl, formEl, doneEl, catalogEl, regEl, subRow, subEl, discRow, discEl;
+  var listEl, totalEl, payBtn, msgEl, formEl, doneEl, catalogEl, regEl, subRow, subEl, discRow, discEl, instNote;
 
   function inr(n) { return "₹" + Number(n).toLocaleString("en-IN"); }
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
@@ -20,12 +21,14 @@
     return r ? r.value : "individual";
   }
 
-  // subtotal, institution discount, and payable total
+  // subtotal, institution discount (only at 15+ heads), and payable total
   function totals() {
-    var sub = 0; cart.forEach(function (it) { sub += it.fee * it.members; });
+    var sub = 0, heads = 0;
+    cart.forEach(function (it) { sub += it.fee * it.members; heads += it.members; });
     var inst = ptype() === "institution";
-    var disc = inst ? Math.round(sub * INSTITUTION_DISCOUNT) : 0;
-    return { sub: sub, disc: disc, grand: sub - disc, inst: inst };
+    var qualifies = inst && heads >= INSTITUTION_MIN_HEADS;
+    var disc = qualifies ? Math.round(sub * INSTITUTION_DISCOUNT) : 0;
+    return { sub: sub, disc: disc, grand: sub - disc, inst: inst, heads: heads, qualifies: qualifies };
   }
 
   function renderCart() {
@@ -44,10 +47,18 @@
       listEl.innerHTML = html;
     }
     var t = totals();
-    if (subRow) subRow.hidden = !t.inst;
-    if (discRow) discRow.hidden = !t.inst;
-    if (t.inst) { if (subEl) subEl.textContent = inr(t.sub); if (discEl) discEl.textContent = "−" + inr(t.disc); }
+    if (subRow) subRow.hidden = !t.qualifies;
+    if (discRow) discRow.hidden = !t.qualifies;
+    if (t.qualifies) { if (subEl) subEl.textContent = inr(t.sub); if (discEl) discEl.textContent = "−" + inr(t.disc); }
     totalEl.textContent = inr(t.grand);
+    if (instNote) {
+      if (t.inst && cart.size && !t.qualifies) {
+        var need = INSTITUTION_MIN_HEADS - t.heads;
+        instNote.hidden = false;
+        instNote.textContent = "Add " + need + " more participant" + (need === 1 ? "" : "s") +
+          " — the 40% school discount applies from " + INSTITUTION_MIN_HEADS + " heads (" + t.heads + " so far).";
+      } else { instNote.hidden = true; }
+    }
     payBtn.disabled = cart.size === 0;
     // reflect added state on cards
     document.querySelectorAll(".tu-card").forEach(function (c) {
@@ -269,6 +280,7 @@
     subEl = document.getElementById("tu-sub");
     discRow = document.getElementById("tu-discrow");
     discEl = document.getElementById("tu-discount");
+    instNote = document.getElementById("tu-instnote");
     if (!catalogEl || !regEl) return;
     wireCatalog();
     wireCart();

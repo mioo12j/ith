@@ -156,6 +156,8 @@ html.dark #main.tu-page .tu-sumrow{color:#cabfd0}
 #main.tu-page .tu-sumrow b{font-weight:700}
 #main.tu-page .tu-discrow{color:#0f5e63}
 html.dark #main.tu-page .tu-discrow{color:#8fe0c0}
+#main.tu-page .tu-instnote{margin-top:10px;background:#fff6e6;border:1px dashed #e3c988;border-radius:8px;padding:9px 12px;font-size:12.5px;line-height:1.45;color:#8a6a1e}
+html.dark #main.tu-page .tu-instnote{background:#2b2514;border-color:#5a4a1e;color:#e2bd63}
 #main.tu-page .tu-field{display:flex;flex-direction:column;gap:5px}
 #main.tu-page .tu-field.full{grid-column:1/-1}
 #main.tu-page .tu-field label{font-size:12px;font-weight:700;letter-spacing:.04em;color:#6a5a2e;text-transform:uppercase}
