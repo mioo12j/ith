@@ -17,6 +17,11 @@ html.dark #main.tu-page{background:#141019;color:#f1e9df}
 #main.tu-page .tu-hero__facts b{display:block;font-family:Pixelify,monospace;font-size:22px;color:#2e0e37}
 #main.tu-page .tu-hero__facts span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a7a52}
 #main.tu-page .tu-hero__cta{display:inline-block;margin-top:20px;background:linear-gradient(90deg,#c9a24a,#edcf88);color:#2e0e37;font-weight:800;letter-spacing:.06em;padding:13px 30px;border-radius:40px;text-decoration:none;text-transform:uppercase;font-size:14px;box-shadow:0 8px 20px #c9a24a44}
+#main.tu-page .tu-hero__actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:20px}
+#main.tu-page .tu-hero__actions .tu-hero__cta{margin-top:0}
+#main.tu-page .tu-hero__dl{display:inline-block;background:transparent;color:#7a1246;font-weight:700;letter-spacing:.03em;padding:12px 24px;border-radius:40px;text-decoration:none;font-size:13.5px;border:1.5px solid #c9a24a}
+#main.tu-page .tu-hero__dl:hover{background:#c9a24a1a}
+html.dark #main.tu-page .tu-hero__dl{color:#f0c879;border-color:#c9a24a}
 #main.tu-page .tu-hero__win{margin-top:14px;font-size:13px;color:#7a1246;letter-spacing:.04em}
 /* hero — dark mode: graceful deep tone, no purple glare */
 html.dark #main.tu-page .tu-hero{background:linear-gradient(180deg,#201a28,#191420);color:#e6ddce;border-bottom-color:#352b40}
