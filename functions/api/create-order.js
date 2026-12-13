@@ -1,9 +1,8 @@
 // POST /api/create-order — Talent Utsav 2026 registration (Razorpay).
 //
-// Mirrors our proven checkout: the browser computes the payable amount
-// (already including the 40% school discount and any coupon) and sends it;
-// the server bounds it, creates the Razorpay order, and records the whole
-// registration in the order notes. The secret key lives only in the
+// The browser sends the cart (competition number and participants) and any
+// coupon code; the server works out the amount from its own fee table,
+// creates the Razorpay order, and records the registration in the notes. The secret key lives only in the
 // Cloudflare Pages environment (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) and
 // never reaches the browser.
 
@@ -17,6 +16,37 @@ function json(obj, status) {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 }
+// Fees per participant. Competitions 1–25 are Science & Technology,
+// 26–50 are Multidisciplinary (same order as the brochure and the page).
+const FEE_SCI = 800;
+const FEE_MULTI = 500;
+const SCHOOL_MIN_HEADS = 15;      // 40% off for schools at 15+ participants
+const SCHOOL_DISCOUNT = 0.40;
+const COUPONS = { UTSAV15: 15 };  // code -> percent off
+
+function priceCart(cart, mode, couponCode) {
+  if (!Array.isArray(cart) || !cart.length || cart.length > 50) {
+    return { error: "Your cart is empty. Please add a competition and try again." };
+  }
+  let subtotal = 0, heads = 0;
+  const seen = new Set();
+  for (const line of cart) {
+    const no = Math.round(Number(line && line.no));
+    const n = Math.round(Number(line && line.n));
+    if (!(no >= 1 && no <= 50) || seen.has(no) || !(n >= 1 && n <= 99)) {
+      return { error: "Something in your cart isn't valid. Please refresh and try again." };
+    }
+    seen.add(no);
+    subtotal += (no <= 25 ? FEE_SCI : FEE_MULTI) * n;
+    heads += n;
+  }
+  const school = (mode === "school" && heads >= SCHOOL_MIN_HEADS) ? subtotal * SCHOOL_DISCOUNT : 0;
+  const after = subtotal - school;
+  const pct = COUPONS[String(couponCode || "").trim().toUpperCase()] || 0;
+  const total = Math.round(Math.max(after - after * (pct / 100), 0));
+  return { total, subtotal, heads };
+}
+
 function clean(v, max) {
   return String(v == null ? "" : v).replace(/[\r\n]+/g, " ").trim().slice(0, max || 120);
 }
@@ -38,12 +68,20 @@ export async function onRequestPost(context) {
   try { body = await request.json(); }
   catch { return json({ error: "Invalid request." }, 400); }
 
-  const rupees = Math.round(Number(body.amountToPay));
+  const mode = clean(body.mode, 20) === "school" ? "school" : "individual";
+
+  // The server sets the price from its own table; the browser's figure is
+  // only compared, never trusted.
+  const priced = priceCart(body.cart, mode, body.couponCode);
+  if (priced.error) return json({ error: priced.error }, 400);
+  const rupees = priced.total;
   if (!(rupees >= 1 && rupees <= MAX_RUPEES)) {
     return json({ error: "The order total is out of range. Please refresh and try again." }, 400);
   }
-
-  const mode = clean(body.mode, 20) === "school" ? "school" : "individual";
+  const shown = Math.round(Number(body.amountToPay));
+  if (shown && shown !== rupees) {
+    return json({ error: "Your cart total changed. Please refresh the page and try again." }, 409);
+  }
   const name = clean(body.name, 120);
   const email = clean(body.email, 160);
   const phone = clean(body.phone, 20);
@@ -53,7 +91,8 @@ export async function onRequestPost(context) {
   const teacherName = clean(body.teacherName, 120);
   const teacherPhone = clean(body.teacherPhone, 20);
   const teacherEmail = clean(body.teacherEmail, 160);
-  const cartSummary = clean(body.cartSummary, 240);
+  const cartSummary = clean(body.cartSummary, 250);
+  const cartIds = body.cart.map(function (l) { return Math.round(Number(l.no)) + "x" + Math.round(Number(l.n)); }).join(" ").slice(0, 250);
 
   if (!name || !email || !phone) {
     return json({ error: "Please fill in your name, email and phone." }, 400);
@@ -73,6 +112,8 @@ export async function onRequestPost(context) {
     grade: grade || "-", school: school || "-", school_address: schoolAddress || "-",
     teacher_name: teacherName || "-", teacher_phone: teacherPhone || "-", teacher_email: teacherEmail || "-",
     cart: cartSummary || "-",
+    cart_ids: cartIds || "-",
+    coupon: clean(body.couponCode, 20) || "-",
     amount_inr: String(rupees),
   };
 
