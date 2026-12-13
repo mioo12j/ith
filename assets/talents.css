@@ -22,6 +22,8 @@ html.dark #main.tu-page{background:#141019;color:#f1e9df}
 #main.tu-page .tu-hero__dl{display:inline-block;background:transparent;color:#7a1246;font-weight:700;letter-spacing:.03em;padding:12px 24px;border-radius:40px;text-decoration:none;font-size:13.5px;border:1.5px solid #c9a24a}
 #main.tu-page .tu-hero__dl:hover{background:#c9a24a1a}
 html.dark #main.tu-page .tu-hero__dl{color:#f0c879;border-color:#c9a24a}
+#main.tu-page .tu-hero__tnc{margin-top:10px;font-size:11px;letter-spacing:.08em;color:#9a7b2e;text-transform:uppercase}
+html.dark #main.tu-page .tu-hero__tnc{color:#c6ab73}
 #main.tu-page .tu-hero__win{margin-top:14px;font-size:13px;color:#7a1246;letter-spacing:.04em}
 /* hero — dark mode: graceful deep tone, no purple glare */
 html.dark #main.tu-page .tu-hero{background:linear-gradient(180deg,#201a28,#191420);color:#e6ddce;border-bottom-color:#352b40}
