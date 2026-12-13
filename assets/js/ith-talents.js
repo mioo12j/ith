@@ -6,7 +6,7 @@
  *   Science & Technology  → ₹600 per participant, per event
  *   Multidisciplinary     → ₹400 per participant, per event
  * An event's price = per-head rate × number of participants (bounded by the
- * event's min–max team size). Schools entering 14+ events get 40% off the
+ * event's min–max team size). Schools entering 15+ participants get 40% off the
  * order AND Rolling-Trophy eligibility.
  *
  * Flow (ecommerce-style, one page, four views routed by #/ hash):
@@ -27,7 +27,7 @@
     unlockAt: '2026-11-01T09:00:00+05:30',        // registration opens; page unlocks then
     previewPassword: 'sid@1001',                   // soft gate for production checks
     schoolThreshold: 15,                           // events needed for discount + Rolling Trophy
-    schoolDiscountRate: 0.40,                      // 40% off for schools at 14+ events
+    schoolDiscountRate: 0.40,                      // 40% off for schools at 15+ participants
     rateSci: 800,                                  // ₹ per participant — Science & Technology
     rateMulti: 500                                 // ₹ per participant — Multidisciplinary
   };
@@ -516,6 +516,8 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         amountToPay: t.total, mode: mode,
+        cart: t.items.map(function (l) { var c = comp(l.id); return { no: c ? c.no : 0, n: l.n }; }),
+        couponCode: coupon ? coupon.code : '',
         name: d.name, email: d.email, phone: d.phone, grade: d.grade,
         schoolName: d.schoolName, schoolAddress: d.schoolAddress,
         teacherName: d.teacherName, teacherPhone: d.teacherPhone, teacherEmail: d.teacherEmail,
