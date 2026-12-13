@@ -108,7 +108,20 @@
   var view = 'browse';
   var parts = {};                    // compId -> participants (0 = not in cart)
   var coupon = null;
-  COMPS.forEach(function (c, i) { parts[c.id] = 0; c.no = i + 1; });   // c.no = brochure serial (Tech 1–25, Multi 26–50)
+  // c.no = brochure serial (Tech 1–25, Multi 26–50).
+  // Register per PARTICIPANT (head): from 1 up to many — fee is per head, schools enter many students.
+  // Keep the original team size as a readable hint (teamMin/teamMax).
+  COMPS.forEach(function (c, i) {
+    parts[c.id] = 0;
+    c.no = i + 1;
+    c.teamMin = c.min; c.teamMax = c.max;
+    c.min = 1;
+    c.max = 99;
+  });
+  function teamLabel(c) {
+    if (!c.teamMax || c.teamMax <= 1) return 'Solo entry';
+    return 'Solo or team (up to ' + c.teamMax + ')';
+  }
 
   function el(id) { return document.getElementById(id); }
   function money(n) { return CONFIG.currencySymbol + Math.round(n).toLocaleString('en-IN'); }
@@ -246,14 +259,17 @@
         '<p class="mm-comp__d">' + esc(c.desc) + '</p>' +
         '<div class="mm-comp__foot">' +
           '<span class="mm-comp__price">' + money(rate(c)) + ' <span>/ participant</span></span>' +
-          '<span class="mm-comp__pax">Grades ' + c.g + ' · ' + (c.min === c.max ? c.min + ' participant' : c.min + '–' + c.max + ' per team') + '</span>' +
+          '<span class="mm-comp__pax">Grades ' + c.g + ' · ' + teamLabel(c) + '</span>' +
         '</div>' +
         '<div class="mm-comp__actions">' +
           (n > 0
-            ? '<div class="mm-step" role="group" aria-label="Participants for ' + esc(c.name) + '">' +
-                '<button type="button" class="mm-step__btn" data-act="dec" data-id="' + c.id + '" aria-label="Fewer participants">–</button>' +
-                '<span class="mm-step__n">' + n + '</span>' +
-                '<button type="button" class="mm-step__btn" data-act="inc" data-id="' + c.id + '" aria-label="More participants">+</button>' +
+            ? '<div class="mm-comp__cartctl">' +
+                '<div class="mm-step" role="group" aria-label="Participants for ' + esc(c.name) + '">' +
+                  '<button type="button" class="mm-step__btn' + (n <= c.min ? ' is-min' : '') + '" data-act="dec" data-id="' + c.id + '" aria-label="Fewer participants" title="' + (n <= c.min ? 'Minimum ' + c.min + ' — use Remove to delete' : 'Fewer participants') + '">–</button>' +
+                  '<input type="number" class="mm-step__n" inputmode="numeric" min="' + c.min + '" max="' + c.max + '" value="' + n + '" data-id="' + c.id + '" aria-label="Number of participants for ' + esc(c.name) + '">' +
+                  '<button type="button" class="mm-step__btn" data-act="inc" data-id="' + c.id + '" aria-label="More participants" title="More participants">+</button>' +
+                '</div>' +
+                '<button type="button" class="mm-comp__rm" data-act="rm" data-id="' + c.id + '" aria-label="Remove ' + esc(c.name) + ' from cart" title="Remove from cart"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-trash"></use></svg><span>Remove</span></button>' +
               '</div>'
             : '<button type="button" class="mm-comp__add" data-act="inc" data-id="' + c.id + '"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>') +
           '<button type="button" class="mm-comp__pdf" data-pdf="' + c.cat + '">Brochure</button>' +
@@ -306,17 +322,15 @@
 
   function cartItemHTML(l) {
     var c = comp(l.id);
-    var canStep = c && c.min !== c.max;
+    var cmin = c ? c.min : 1, cmax = c ? c.max : 99;
     return '<div class="mm-item mm-item--lg">' +
       '<div class="mm-item__main"><span class="mm-item__n">' + esc(l.name) + '</span>' +
       '<span class="mm-item__meta">' + catName(l.cat) + ' · ' + money(l.price) + ' / participant</span></div>' +
-      (canStep
-        ? '<div class="mm-step" role="group" aria-label="Participants for ' + esc(l.name) + '">' +
-            '<button type="button" class="mm-step__btn' + (l.n <= c.min ? ' is-min' : '') + '" data-act="dec" data-id="' + l.id + '" aria-label="Fewer participants" title="' + (l.n <= c.min ? 'Minimum ' + c.min + ' participants' : 'Fewer participants') + '">–</button>' +
-            '<span class="mm-step__n">' + l.n + '</span>' +
+        '<div class="mm-step" role="group" aria-label="Participants for ' + esc(l.name) + '">' +
+            '<button type="button" class="mm-step__btn' + (l.n <= cmin ? ' is-min' : '') + '" data-act="dec" data-id="' + l.id + '" aria-label="Fewer participants" title="' + (l.n <= cmin ? 'Minimum ' + cmin + ' — tap the bin to remove' : 'Fewer participants') + '">–</button>' +
+            '<input type="number" class="mm-step__n" inputmode="numeric" min="' + cmin + '" max="' + cmax + '" value="' + l.n + '" data-id="' + l.id + '" aria-label="Number of participants for ' + esc(l.name) + '">' +
             '<button type="button" class="mm-step__btn" data-act="inc" data-id="' + l.id + '" aria-label="More participants" title="More participants">+</button>' +
-          '</div>'
-        : '<span class="mm-item__solo">' + l.n + ' participant</span>') +
+          '</div>' +
       '<span class="mm-item__sum">' + money(l.sum) + '</span>' +
       '<button type="button" class="mm-item__rm" data-rm="' + l.id + '" aria-label="Remove ' + esc(l.name) + ' from cart" title="Remove from cart">' +
         '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-trash"></use></svg></button>' +
@@ -564,10 +578,22 @@
   function stepCart(id, dir) {
     var c = comp(id); if (!c) return;
     if (dir < 0 && parts[id] <= c.min) {
-      toast('“' + c.name + '” needs at least ' + c.min + ' participants. Use the delete (🗑) button to remove it from your cart.');
+      toast('“' + c.name + '” needs at least ' + c.min + ' participant' + (c.min === 1 ? '' : 's') + '. Tap Remove to take it out of your cart.');
       return;
     }
     step(id, dir);
+  }
+
+  /* Directly type a participant count (schools entering many students). */
+  function setCount(id, raw) {
+    var c = comp(id); if (!c) return;
+    var n = parseInt(raw, 10);
+    if (isNaN(n)) { renderComps(); renderCart(); return; }   // revert to current
+    if (n < c.min) { n = c.min; toast('Minimum ' + c.min + ' participant' + (c.min === 1 ? '' : 's') + ' — tap Remove to delete this competition.'); }
+    if (n > c.max) { n = c.max; toast('You can enter up to ' + c.max + ' participants per competition here.'); }
+    parts[id] = n;
+    renderComps(); renderCart(); updateCartBar();
+    if (view === 'review') renderReview();
   }
 
   /* search */
@@ -593,9 +619,24 @@
     // add / stepper on the browse grid
     el('mmComps').addEventListener('click', function (e) {
       var s = e.target.closest ? e.target.closest('[data-act]') : null;
-      if (s && s.getAttribute('data-id')) { step(s.getAttribute('data-id'), s.getAttribute('data-act') === 'inc' ? 1 : -1); return; }
+      if (s && s.getAttribute('data-id')) {
+        var id = s.getAttribute('data-id'), act = s.getAttribute('data-act');
+        if (act === 'rm') {
+          var cc = comp(id); parts[id] = 0;
+          renderComps(); renderCart(); updateCartBar(); if (view === 'review') renderReview();
+          toast('Removed “' + (cc ? cc.name : 'competition') + '” from your cart.');
+          return;
+        }
+        stepCart(id, act === 'inc' ? 1 : -1);   // stepCart guards the minimum and shows a message
+        return;
+      }
       var pdf = e.target.closest ? e.target.closest('.mm-comp__pdf') : null;
       if (pdf) { window.open(BROCHURE[pdf.getAttribute('data-pdf')], '_blank', 'noopener'); }
+    });
+    // browse grid: typed participant count
+    el('mmComps').addEventListener('change', function (e) {
+      var inp = e.target.closest ? e.target.closest('input.mm-step__n') : null;
+      if (inp && inp.getAttribute('data-id')) setCount(inp.getAttribute('data-id'), inp.value);
     });
 
     // cart: steppers + remove
@@ -605,6 +646,11 @@
       if (s && s.getAttribute('data-id')) { stepCart(s.getAttribute('data-id'), s.getAttribute('data-act') === 'inc' ? 1 : -1); return; }
       var b = e.target.closest ? e.target.closest('.mm-item__rm') : null;
       if (b) { parts[b.getAttribute('data-rm')] = 0; renderComps(); renderCart(); updateCartBar(); if (view === 'review') renderReview(); }
+    });
+    // cart: typed participant count
+    if (itemsBox) itemsBox.addEventListener('change', function (e) {
+      var inp = e.target.closest ? e.target.closest('input.mm-step__n') : null;
+      if (inp && inp.getAttribute('data-id')) setCount(inp.getAttribute('data-id'), inp.value);
     });
 
     // search
