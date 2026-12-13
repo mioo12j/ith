@@ -108,7 +108,7 @@
   var view = 'browse';
   var parts = {};                    // compId -> participants (0 = not in cart)
   var coupon = null;
-  COMPS.forEach(function (c) { parts[c.id] = 0; });
+  COMPS.forEach(function (c, i) { parts[c.id] = 0; c.no = i + 1; });   // c.no = brochure serial (Tech 1–25, Multi 26–50)
 
   function el(id) { return document.getElementById(id); }
   function money(n) { return CONFIG.currencySymbol + Math.round(n).toLocaleString('en-IN'); }
@@ -239,7 +239,7 @@
       card.setAttribute('data-cat', c.cat);
       card.innerHTML =
         '<div class="mm-comp__top">' +
-          '<span class="mm-comp__ic" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#' + c.icon + '"></use></svg></span>' +
+          '<span class="mm-comp__no" aria-hidden="true">' + (c.no || '') + '</span>' +
           '<span class="mm-comp__tier">' + (c.cat === 'sci' ? 'Technology &amp; Innovation' : 'Multidisciplinary') + '</span>' +
         '</div>' +
         '<h3 class="mm-comp__n">' + esc(c.name) + '</h3>' +
