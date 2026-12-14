@@ -564,21 +564,21 @@
   window.ITHReveal = armReveal;
 
   /* transient toast message */
-  function toast(text) {
+  function toast(text, kind) {
     var host = el('mmToast');
     if (!host) { return; }
     var t = document.createElement('div');
-    t.className = 'mm-toast__item';
+    t.className = 'mm-toast__item' + (kind ? ' mm-toast__item--' + kind : '');
     t.textContent = text;
     host.appendChild(t);
-    setTimeout(function () { t.classList.add('is-out'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 320); }, 3400);
+    setTimeout(function () { t.classList.add('is-out'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 320); }, 3000);
   }
 
   /* cart stepper — at the minimum, warn instead of removing (trash removes) */
   function stepCart(id, dir) {
     var c = comp(id); if (!c) return;
     if (dir < 0 && parts[id] <= c.min) {
-      toast('“' + c.name + '” needs at least ' + c.min + ' participant' + (c.min === 1 ? '' : 's') + '. Tap Remove to take it out of your cart.');
+      toast('“' + c.name + '” needs at least ' + c.min + ' participant' + (c.min === 1 ? '' : 's') + '. Tap Remove to take it out of your cart.', 'error');
       return;
     }
     step(id, dir);
@@ -589,8 +589,8 @@
     var c = comp(id); if (!c) return;
     var n = parseInt(raw, 10);
     if (isNaN(n)) { renderComps(); renderCart(); return; }   // revert to current
-    if (n < c.min) { n = c.min; toast('Minimum ' + c.min + ' participant' + (c.min === 1 ? '' : 's') + ' — tap Remove to delete this competition.'); }
-    if (n > c.max) { n = c.max; toast('You can enter up to ' + c.max + ' participants per competition here.'); }
+    if (n < c.min) { n = c.min; toast('Minimum ' + c.min + ' participant' + (c.min === 1 ? '' : 's') + ' — tap Remove to delete this competition.', 'error'); }
+    if (n > c.max) { n = c.max; toast('You can enter up to ' + c.max + ' participants per competition here.', 'error'); }
     parts[id] = n;
     renderComps(); renderCart(); updateCartBar();
     if (view === 'review') renderReview();
@@ -624,7 +624,7 @@
         if (act === 'rm') {
           var cc = comp(id); parts[id] = 0;
           renderComps(); renderCart(); updateCartBar(); if (view === 'review') renderReview();
-          toast('Removed “' + (cc ? cc.name : 'competition') + '” from your cart.');
+          toast('Removed “' + (cc ? cc.name : 'competition') + '” from your cart.', 'ok');
           return;
         }
         stepCart(id, act === 'inc' ? 1 : -1);   // stepCart guards the minimum and shows a message
