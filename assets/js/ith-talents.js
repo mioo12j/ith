@@ -97,8 +97,8 @@
   var COUPONS = {
     'UTSAV15':  { kind: 'percent', value: 15, label: '15% off — early bird' },
     // Internal payment-gateway test code: collapses the entire order to ₹1 so the
-    // full Razorpay flow can be verified end-to-end. Long/opaque on purpose.
-    'ITHPAYTEST4471902683355120': { kind: 'test1', value: 0, label: 'Payment test — order set to ₹1' }
+    // full Razorpay flow can be verified end-to-end. Remove after testing.
+    'ITH01': { kind: 'test1', value: 0, label: 'Payment test — order set to ₹1' }
   };
 
   function rate(c) { return c.cat === 'sci' ? CONFIG.rateSci : CONFIG.rateMulti; }
