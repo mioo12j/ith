@@ -440,7 +440,7 @@
 
   /* coupon */
   function applyCoupon() {
-    var code = (el('mmCoupon').value || '').trim().toUpperCase(); var msg = el('mmCouponMsg');
+    var code = (el('mmCoupon').value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); /* ignore spaces and dots phone keyboards add */ var msg = el('mmCouponMsg');
     if (!code) return;
     var def = COUPONS[code];
     if (!def) { coupon = null; msg.textContent = 'That code isn’t valid.'; msg.className = 'mm-coupon__msg is-bad'; }
