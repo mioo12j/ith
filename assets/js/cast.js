@@ -22,6 +22,7 @@ export class Puppet {
       case 'scout': o.armR = [-1.75, .25, -.05]; o.head = [-.06, s(q * .7) * .5, 0]; o.body = [0, s(q * .7) * .22, 0]; break;
       case 'think': o.armR = [-2.1, .5, .25]; o.head = [-.1, .2, .16 + s(q) * .04]; break;
       case 'read': o.armL = [-1.15, -.3, 0]; o.armR = [-1.15, .3, 0]; o.head = [.32, s(q * .9) * .2, 0]; break;
+      case 'hold': o.armR = [-2.35 + s(q * 1.1) * .05, 0, -.18]; o.y += Math.abs(s(t * 1.6)) * .03; break;
       case 'bow': o.body = [.42, 0, 0]; o.head = [.2, 0, 0]; break;
     }
     return o;

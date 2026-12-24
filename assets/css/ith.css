@@ -87,7 +87,7 @@ small, .small { font-size: 15.5px; line-height: 1.55; }
 .top.solid::before { opacity: 1; } .top.off { transform: translateY(calc(-100% - 20px)); }
 .top.on-dark { color: var(--cream); } .top.on-dark.solid::before { background: var(--night); }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font: 400 27px/21px var(--d15); margin-right: auto; } .brand:hover { color: inherit; }
-.brand img { width: 42px; height: 48px; } .brand span span { display: block; }
+.brand .mark { width: 42px; height: 48px; flex: none; background: url(../emblem.svg) center / contain no-repeat; } .on-dark .mark { background-image: url(../emblem-light.svg); } .brand span span { display: block; }
 .nav { display: flex; gap: 6px; } .nav a { position: relative; color: inherit; text-decoration: none; font: 400 27px/28px var(--d15); padding: 9px 11px 11px; }
 .nav a::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 5px; height: 4px; background: var(--pink); transform: scaleX(0); transform-origin: 0 0; transition: transform .28s steps(6); } .nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
 .menu-b { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 4px 6px; border: 0; background: none; color: inherit; font: 400 27px/28px var(--d15); text-decoration: none; } .menu-b:hover { color: inherit; }
@@ -147,6 +147,10 @@ small, .small { font-size: 15.5px; line-height: 1.55; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
 .check { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; color: var(--ink-2); font: 430 17px/1.5 var(--body) !important; cursor: pointer; } .check input { appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin: 0; background: #fff; box-shadow: inset 0 0 0 3px #b795a5; cursor: pointer; } .check input:checked { background: #35b5a7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M7 2h1v1H7v1H6v1H5v1H4v1H3V6H2V5H1V4h1v1h1v1h1V5h1V4h1V3h1z'/%3E%3C/svg%3E") center / 28px 28px; box-shadow: inset 0 0 0 3px #15756e; }
 
+/* a row of choices: radios that look like keys */
+.seg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .seg legend { font: 400 27px/28px var(--d15); padding: 0 0 12px; } .seg label { position: relative; cursor: pointer; } .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; } .seg span { display: grid; place-items: center; min-width: 52px; min-height: 48px; padding: 4px 16px 6px; font: 400 27px/28px var(--d15); color: var(--ink); background: #fff; box-shadow: inset 0 -4px 0 #ecd5d6; transition: translate .12s; } .seg label:hover span { background: #ffeef1; } .seg input:checked + span { background: var(--ink); color: #fff; box-shadow: inset 0 -4px 0 #071a3c; translate: 0 -4px; } .seg input:focus-visible + span { outline: 3px solid var(--rose); outline-offset: 3px; }
+.dark .seg span { background: #1f2360; color: #e9e6ff; box-shadow: inset 0 -4px 0 #0b0d2e; } .dark .seg label:hover span { background: #2a2f78; } .dark .seg input:checked + span { background: var(--gold); color: #2a1a05; box-shadow: inset 0 -4px 0 var(--gold-2); }
+
 @media (max-width: 1100px) { .nav { display: none; } }
 @media (max-width: 860px) {
   h1, .d1 { --k: 4; } h2, .d2 { --k: 3; } :root { --px: 3px; }
@@ -154,8 +158,9 @@ small, .small { font-size: 15.5px; line-height: 1.55; }
   .ground { margin-top: 150px; } .crew { gap: 6px; } .crew img { height: 92px; } .crew .fly img { height: 52px; }
 }
 @media (max-width: 560px) {
+  .seg { gap: 5px 4px; } .seg span { min-width: 44px; padding: 4px 9px 6px; }
   body { font-size: 17.5px; } h1, .d1 { --k: 3; } .two { grid-template-columns: 1fr; }
-  .top { padding: 10px 16px; gap: 14px; } .brand { font-size: 27px; } .brand img { width: 36px; height: 42px; } .top .btn { display: none; }
+  .top { padding: 10px 16px; gap: 14px; } .brand { font-size: 27px; } .brand .mark { width: 36px; height: 42px; } .top .btn { display: none; }
   .lines { gap: 26px; } .line ul { display: block; border-left: 8px solid var(--l); margin-left: 8px; } .line li { padding: 0 0 0 26px; } .line li::before { display: none; } .line li::after { left: -16px; top: 9px; } .line a { padding: 9px 0 10px; } .line li:last-child { margin-bottom: 0; }
   .crew img { height: 68px; } .crew .fly img { height: 38px; } .ground { margin-top: 122px; }
 }

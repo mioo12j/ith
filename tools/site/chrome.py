@@ -33,7 +33,7 @@ def head(p):
     o.append("<script>document.documentElement.classList.add('js')</script>")
     o.append('<script src="assets/js/site.js?v=%s" defer></script>'%V)
     return '\n'.join(o)
-def brand(p): return '<a class="brand" href="./"%s aria-label="Inspire Talent Hub, home"><img src="assets/emblem.svg" width="42" height="48" alt=""><span><span>Inspire</span><span>Talent Hub</span></span></a>'%cur(p,'index.html')
+def brand(p): return '<a class="brand" href="./"%s aria-label="Inspire Talent Hub, home"><i class="mark"></i><span><span>Inspire</span><span>Talent Hub</span></span></a>'%cur(p,'index.html')
 def top(p,dark=False):
     n=''.join('<a href="%s"%s>%s</a>'%(h,cur(p,h),t) for t,h in NAV)
     return '''<a class="skip" href="#main">Skip to content</a>
