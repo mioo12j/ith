@@ -8,7 +8,7 @@ import { SCENES } from './scenes.js';
 const damp = (a, b, k, dt) => mix(a, b, 1 - Math.exp(-k * dt));
 class Diorama extends Ride {
   async start(name) {
-    const w = this.w, b = this.o.base, q = this.q = SCENES[name], boot = w.init(b), ld = n => boot.then(() => w.load(n)); w.base = b; this.k = this.goal = 0; this.isBig = !!q.c;
+    const at = this.o.look || {}, S = SCENES[name], w = this.w, b = this.o.base, q = this.q = Object.assign({}, S, at.env && { env: at.env }, { view: Object.assign({}, S.view, at.view), cast: !at.cast ? S.cast : at.cast === 'none' ? {} : Object.fromEntries(at.cast.split(',').filter(n => S.cast[n]).map(n => [n, S.cast[n]])) }), boot = w.init(b), ld = n => boot.then(() => w.load(n)); w.base = b; this.k = this.goal = 0; this.isBig = !!q.c;
     const [s, cl] = await Promise.all([ld(q.file || 'd_' + name), ld('clouds')]); s.on = true; s.at = [0, 0, 0]; const e = this.e = { s, st: q, i: 0, k: 0, G: s.head.G }; this.C = q.c || [30, s.head.G + 1, 26]; s.build = [0, this.C[0], this.C[2] - (q.c ? 20 : 0), s.head.G ?? this.C[1] - 1];
     if (q.setup) q.setup(e, this); cl.on = false; this.cl = Array.from({ length: 10 }, (_, i) => ({ s: this.clone(cl, ['abc'[i % 3]]), v: .5 + (i * .37 % .6), i }));
     this.ready = true; this.o.onready && this.o.onready(); this.born = this.t;
@@ -21,7 +21,7 @@ class Diorama extends Ride {
     const w = this.w, dt = clamp((now - (this.now || now)) / 1000, 0, .05); this.now = now; this.t += dt; if (!this.ready) return; const t = this.t, q = this.q, e = this.e, v = q.view, a = w.w / Math.max(1, w.h), tall = a < .9, C = this.C;
     this.k = still ? this.goal : damp(this.k, this.goal, 6, dt); const k = this.k; e.k = Math.min(1, e.k + dt / 2.1); e.s.build[0] = this.reduced || still ? 1 : e.k; if (q.tick) q.tick(e, this.reduced ? 2 : t, 0, this, dt);
     this.mx = damp(this.mx, this.px, 3, dt); this.my = damp(this.my, this.py, 3, dt); const z = this.reduced ? 0 : 1, big = this.isBig, W = tall ? v.tw || 46 : (v.w || 88) * clamp(a / 1.7, .8, 1.25), fov = (tall ? 32 : 27) * Math.PI / 180, yaw = (v.yaw * (tall ? .7 : 1) + this.mx * -4 * z + Math.sin(t * .13) * 2 * z + k * (v.yaw < 0 ? 34 : -34) * z) * Math.PI / 180, pit = (v.pitch + k * 20 * z - this.my * 1.6 * z) * Math.PI / 180, D = W / 2 / (Math.tan(fov / 2) * a) * (1 + (1 - smooth(0, 1, e.k)) * .16 * z);
-    const at = add(C, [(v.x || 0), v.y ?? 6, v.z || 0]), eye = add(at, [Math.sin(yaw) * Math.cos(pit) * D, Math.sin(pit) * D, Math.cos(yaw) * Math.cos(pit) * D]), sh = tall ? [0, v.tsy ?? -.36] : [clamp(.37 * (a / 1.7), .28, .40), (v.sy ?? -.04) + k * .30]; if (this.o.centre && !tall) sh[0] = 0;
+    const at = add(C, [(v.x || 0), v.y ?? 6, v.z || 0]), eye = add(at, [Math.sin(yaw) * Math.cos(pit) * D, Math.sin(pit) * D, Math.cos(yaw) * Math.cos(pit) * D]), sh = tall ? [0, v.tsy ?? -.36] : [clamp((v.sx ?? .37) * (a / 1.7), .26, .48), (v.sy ?? -.04) + k * .30]; if (this.o.centre && !tall) sh[0] = 0;
     const T = M.id(); T[12] = sh[0]; T[13] = sh[1]; this.asp = a; this.vp = M.mul(T, M.mul(M.persp(fov, a, .3, 900), M.look(eye, at))); const f = nrm(sub(at, eye)), rt = nrm([-f[2], 0, f[0]]); this.lookAt = add(add(eye, mul(f, D * .45)), add(mul(rt, (this.mx - sh[0]) * D * .3), [0, this.my * D * .2, 0]));
     for (const n in this.ps) { const p = this.ps[n], c = q.cast[n], j = this.reduced || still ? 1 : clamp((t - this.born - p.d) / .6), h = j < 1 ? Math.sin(j * Math.PI) * 4 : 0; p.s.on = j > 0; p.size = (c[5] || 1.3) * smooth(0, .5, j) + .001; p.at = add(C, [c[0], c[1] + h, c[2]]); if (n === 'sol') p.at = add(p.at, [Math.sin(t * .8) * .9, Math.sin(t * 1.6) * .6, Math.cos(t * .7) * .6]); p.yaw = c[3]; p.mood = j < 1 && n !== 'sol' ? 'cheer' : this.clicked[n] > t ? 'cheer' : c[4]; p.look = this.reduced || c[4] === 'sleep' ? null : this.lookAt; p.update(this.reduced ? 1 : t); }
     if (this.train) { this.speed = 0; const s = C[0] + q.train - (this.reduced ? 0 : (1 - smooth(0, 1, clamp((t - this.born) / 3.2))) * 60); this.speed = damp(this.speed0 || 0, (s - (this.s0 ?? s)) / Math.max(dt, .008), 6, dt); this.speed0 = this.speed; this.s0 = s; this.train.place(s, t, this.speed); this.steam(dt, this.speed); }
@@ -33,10 +33,11 @@ class Diorama extends Ride {
 const d = document, box = d.querySelector('.dio[data-scene]'); let dio = null;
 export async function stage(box) {
   const cv = box.querySelector('canvas'), root = d.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData; let on = true, busy = false;
-  const flat = () => { box.classList.add('flat'); d.body.classList.add('flat'); dio = null; };
+  const flat = () => { box.classList.add('flat'); d.body.classList.add('flat'); dio = null; if (box.querySelector('img.still')) return; const n = box.dataset.scene, i = new Image(); i.className = 'still'; i.alt = ''; i.src = 'assets/world/still/' + (SCENES[n].c ? n : 'd_' + n) + '.webp'; box.prepend(i); };
   try {
     if (save || !window.DecompressionStream || !d.createElement('canvas').getContext('webgl2')) return flat();
-    const y = new Diorama(cv, { base: 'assets/world/' }); dio = y; y.reduced = calm; y.touch = matchMedia('(hover: none)').matches;
+    const v = box.dataset, view = {}; for (const k of ['yaw', 'pitch', 'w', 'tw', 'sx', 'y']) if (v[k]) view[k] = +v[k];
+    const y = new Diorama(cv, { base: 'assets/world/' }); y.o.look = { env: v.env, cast: v.cast, view }; dio = y; y.reduced = calm; y.touch = matchMedia('(hover: none)').matches;
     const tick = () => { if (busy) return; busy = true; requestAnimationFrame(function f(now) { if (!on || d.hidden || !dio) { busy = false; return; } y.frame(now); if (calm && y.t > 0 && Object.keys(y.ps).length === Object.keys(y.q.cast).length && (y.stop = (y.stop || 0) + 1) > 20) { busy = false; return; } requestAnimationFrame(f); }); };
     const scroll = () => { const h = box.offsetHeight, s = scrollY; y.goal = clamp(s / h); const o = s < h + 40; if (o !== on) { on = o; cv.parentNode.classList.toggle('gone', !o); if (o) tick(); } };
     y.o.onready = () => { root.classList.add('gl'); box.classList.add('on'); y.resize(); scroll(); tick(); }; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });

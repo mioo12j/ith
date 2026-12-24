@@ -35,6 +35,9 @@
   }
   const seen = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: .1 }); $$('.chat, .next, .stops > li').forEach(x => seen.observe(x));
 
+  /* a plaque anyone can try their name on; nothing leaves the page */
+  { const f = $('#reserve'); if (f) { const i = $('input', f), b = $('b', f); i.addEventListener('input', () => { b.textContent = i.value.trim() || 'you?'; }); f.addEventListener('submit', e => e.preventDefault()); } }
+
   /* links that open an answer on the same page */
   const open = () => { const x = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); if (x && x.tagName === 'DETAILS') { x.open = true; x.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', open); open();
 })();

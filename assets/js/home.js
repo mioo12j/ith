@@ -43,18 +43,6 @@ start();
 /* ---- countdown ---- */
 { const c = $('[data-count]'), t = Date.parse(c.dataset.count), k = ['d', 'h', 'm', 's'].map(x => $(`[data-${x}]`, c)); const run = () => { const s = Math.max(0, Math.floor((t - Date.now()) / 1000)), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]; k.forEach((e, i) => { const q = String(v[i]).padStart(2, '0'); if (e.textContent !== q) e.textContent = q; }); if (!s) c.remove(); }; run(); setInterval(run, 1000); }
 
-/* ---- departures ---- */
-{
-  const led = $('.led'), rows = $$('.led-rows li'), more = $('.led-more'), sel = $('[data-class]'), btn = $$('.filters button'); let cat = 'all'; const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  rows.forEach(r => { r.t = $('.nm', r).textContent; });
-  const spell = (r, w) => { if (calm) return; const e = $('.nm', r), t = r.t, t0 = performance.now() + w; const f = n => { const k = Math.floor((n - t0) / 13); if (k < t.length + 7) { e.textContent = [...t].map((c, i) => i < k - 6 ? c : i < k && c !== ' ' ? AZ[(i * 7 + k * 5) % 36] : i < k ? c : ' ').join(''); requestAnimationFrame(f); } else e.textContent = t; }; e.textContent = ' '; requestAnimationFrame(f); };
-  const draw = anim => { let n = 0; rows.forEach(r => { const c = +sel.value, ok = (cat === 'all' || r.dataset.cat === cat) && (!c || (c >= +r.dataset.lo && c <= +r.dataset.hi)); r.hidden = !ok; if (ok) { n++; r.classList.toggle('cutoff', n > 10); if (anim && n <= 10) spell(r, n * 45); } }); more.hidden = n <= 10; if (!led.classList.contains('all')) more.textContent = `Show ${n - 10} more`; };
-  btn.forEach(b => b.addEventListener('click', () => { cat = b.dataset.f; btn.forEach(x => x.setAttribute('aria-pressed', x === b)); draw(true); })); sel.addEventListener('change', () => draw(true));
-  more.addEventListener('click', () => { const a = led.classList.toggle('all'); more.setAttribute('aria-expanded', a); more.textContent = a ? 'Show fewer' : ''; draw(); if (!a) $('#departures').scrollIntoView(); }); draw();
-  new IntersectionObserver((L, o) => L.forEach(x => { if (x.isIntersecting) { draw(true); o.disconnect(); } }), { threshold: .2 }).observe(led);
-  const ck = $('.led-clock'), T = () => { ck.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; }; T(); setInterval(T, 1000);
-}
-
 /* ---- five stops: the train again, side on, one small station per step ---- */
 async function walkOn() { if (W.go) return; W.go = true; try { const { Walk } = await import('./walk.js?v=1'); W.w = await new Walk(ride).load(); how.classList.add('ready'); scene(); } catch (e) { console.error(e); how.classList.remove('live'); measure(); } }
 function walking() {
