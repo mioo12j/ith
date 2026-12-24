@@ -35,6 +35,9 @@
   }
   const seen = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: .1 }); $$('.chat, .next, .stops > li').forEach(x => seen.observe(x));
 
+  /* the crew answer when you say hello */
+  $$('[data-hello]').forEach(b => b.addEventListener('click', () => { const r = b.getBoundingClientRect(); ITHSay(b.dataset.hello, r.left + r.width / 2, r.top); if (!calm) b.animate([{ transform: 'none' }, { transform: 'translateY(-46px)' }, { transform: 'none' }, { transform: 'translateY(-12px)' }, { transform: 'none' }], { duration: 640, easing: 'steps(18)' }); }));
+
   /* a plaque anyone can try their name on; nothing leaves the page */
   { const f = $('#reserve'); if (f) { const i = $('input', f), b = $('b', f); i.addEventListener('input', () => { b.textContent = i.value.trim() || 'you?'; }); f.addEventListener('submit', e => e.preventDefault()); } }
 

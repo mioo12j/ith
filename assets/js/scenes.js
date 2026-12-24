@@ -35,4 +35,4 @@ big('speaking', { dark: true, view: { yaw: 13, pitch: 8, w: 92, tw: 52, y: 9, z:
 big('writing', { view: { yaw: 15, pitch: 12, w: 94, tw: 54, y: 8, z: -18 } });
 big('maths', { view: { yaw: -17, pitch: 24, w: 102, tw: 58, y: 2, z: -22 } });
 big('science', { view: { yaw: -15, pitch: 12, w: 98, tw: 52, y: 10, z: -16 } });
-big('hero', { view: { yaw: 12, pitch: 10, w: 126, tw: 62, y: 8, z: -10, sx: .41 } });
+big('hero', { view: { yaw: 12, pitch: 10, w: 122, tw: 62, y: 8, z: -10 } });
