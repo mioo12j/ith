@@ -3,7 +3,7 @@ from isl_b import *
 from walk import certeasel,screen,coins
 INKC='#1b2146'
 def base(name,G=24,rx=25.5,rz=20,seed=1,edge=.2,hf=None,depth=17,cz=26,**k): I=Isl(60,74,52,'d_'+name); island(I,30,cz,rx,rz,G,depth,hf or (lambda X,Z,e:.7*fbm(X/9,Z/9,seed)*ss(24,12,Z)),seed=seed,edge=edge,**k); return I
-def done(I,S,name,dens=.34,fd=.12,**k): flora(I,dens,fd=fd); fluff(I,.85); ivy(I,34); ores(I,['amethyst','topaz','cyanite','rosequartz'],.006); put(I,S,'d_'+name,dict(G=I.gnd),rays=52,**k)
+def done(I,S,name,dens=.34,fd=.12,extra=None,**k): flora(I,dens,fd=fd); fluff(I,.85); ivy(I,34); ores(I,['amethyst','topaz','cyanite','rosequartz'],.006); put(I,S,'d_'+name,dict(G=I.gnd,**(extra or {})),rays=52,**k)
 def flat(I,x0,z0,x1,z1,n='path',t=0):
     for x in range(x0,x1):
         for z in range(z0,z1):
@@ -180,6 +180,89 @@ def garden():
         q=rng(('g',i)); x,z=int(q.integers(20,45)),int(q.integers(33,37))
         if I.b[x,G,z]==ID['water']: I.quad((x,G+.94,z+1),(1,0,0),(0,0,-1),'lily',0,(0,0,16,16),0,0,(0,1,0)); (I.cross(x,G+.9,z,'f_pink',w=11,h=11) if i%2 else None)
     cherry(I,13,15,13,7.8,3,puffs=10); cherry(I,30,11,11,6.4,6,puffs=8); cherry(I,53,20,9,5,8); cherry(I,8,30,8,4.4,10); walkway(I,[(14,30),(9,37),(16,44)],1.5); walkway(I,[(49,30),(46,40)],1.5); bush(I,24,42,1.5,'leaf_cherry',PINKS[1]); bush(I,40,42,1.5); bench(I,20,Y,20); done(I,S,'garden',.40,.18)
+def slip(c,ln='#d9b9c4'): m=Micro(10,32,2,'slip'+c); m.box(0,0,0,10,20,1.4,c); m.box(4.4,18,-.2,5.6,32,1.8,'#b8285f'); [m.box(2+k*2.4,3,1.2,2.9+k*2.4,15-(k*5)%4,1.6,ln) for k in range(3)]; return m
+def wish():
+    """one very old cherry tree on a hill, for people to hang their words on"""
+    I=base('wish',seed=117,rx=25.5,rz=19.5,hf=lambda X,Z,e:3.4*np.exp(-(((X-30)/10.5)**2+((Z-20)/8.5)**2)*1.1)+.5*fbm(X/9,Z/9,7)*ss(24,12,Z)); S=Set(); G=I.gnd; Y=G+1; g=I.top(30,20)+1
+    for a in range(8): t=a/8*2*math.pi+.3; r=4.6+(a*37%10)*.2; x,z=30+math.cos(t)*r,20+math.sin(t)*r*.9; limb(I,(30,g+1.6,20),(x,I.top(int(x),int(z))+.2,z),'log_cherry',1.3)
+    limb(I,(30,g-1,20),(28.6,g+6,20.4),'log_cherry',2.9); limb(I,(28.6,g+6,20.4),(31,g+12,19.4),'log_cherry',2.5)
+    for (q,e) in (((29,g+7,20.4),(17,g+12,23)),((30,g+8,20),(43.6,g+12.4,24)),((30.4,g+10,19.6),(22,g+17,16)),((31,g+11,19.4),(39,g+18,16)),((30,g+9,20.4),(30,g+13,27.4)),((31,g+12,19.4),(31,g+20,18)),((43,g+12,24),(48,g+14,25)),((18,g+12,23),(13,g+13.4,24))): limb(I,q,e,'log_cherry',1.5)
+    for i,(x,y,z,r,ry,c) in enumerate(((31,g+21,18,7.6,4.6,0),(22,g+18,16,6.8,4.0,1),(39.6,g+19,16,6.8,4.0,0),(15,g+14.6,22.6,6.0,3.4,1),(46,g+15,24,6.0,3.4,2),(30,g+15.4,27,5.6,2.9,1),(23,g+15.2,24.6,4.8,2.6,2),(37.4,g+15.8,24,5.0,2.7,0),(26,g+22,14,5.2,3.2,2),(35.6,g+22.6,13.6,5,3.1,1),(10.6,g+12.8,21,3.6,2.2,2),(50.4,g+13.4,23.6,3.5,2.1,0))): blob(I,x,y,z,r,ry,r*.94,'leaf_cherry',PINKS[c],i+70,flat=.5)
+    q=rng('hang')
+    for _ in range(620):                                            # long strands of blossom
+        x,z=int(q.integers(6,55)),int(q.integers(12,33)); col=np.nonzero(I.b[x,:,z]==ID['leaf_cherry'])[0]
+        if len(col) and col[0]>g+7: [I.set(x,int(col[0])-k,z,'leaf_cherry',int(PINKS[2][k%6])) for k in range(1,int(q.integers(2,5)))]
+    carpet(I,30,24,15); carpet(I,30,24,9)
+    for k,c in enumerate(('w_red','w_yellow','w_red','w_white','w_red')): y=g+3+k*.62; I.box(26.1,y,17.1,32.2+(k%2)*.1,y+.3,23.4,c)       # threads wound round the trunk
+    tags=[]
+    for x,z,_ in sorted(((x,z,(x*7919+z*104729)%997-(z>24)*600-(z>27)*300) for x in range(7,55) for z in range(17,34)),key=lambda t:t[2]):
+        col=np.nonzero(I.b[x,:,z]==ID['leaf_cherry'])[0]
+        if not len(col) or col[0]<g+8: continue
+        y=int(col[0]); 
+        if I.b[x,y-6:y,z].any() or any(math.hypot(x-a,(z-c)*.5)<2.7 for a,b,c in tags) or abs(x-43)<2.4 and z>22: continue
+        tags.append((x,y,z))
+    tags=[(round(a+.5,2),round(b-G-1+.2,2),round(c+.5,2)) for a,b,c in tags[:30]]
+    for k,(c,l) in enumerate((('#fffaf4','#d9b9c4'),('#ff9fc0','#d9668f'),('#ffd66e','#c8922e'),('#9fe3d6','#3f9c8c'),('#cdbcff','#8a6fd8'))): S.add('slip%d'%k,slip(c,l),(30,Y+14,26),1.5,origin=(-5,-32,-1))
+    I.box(38,Y,33,46,Y+.3,33.4,'plank_teak'); I.box(37.4,Y+2.4,31.6,46.6,Y+2.9,36.4,'plank_cherrywood'); [I.box(x,Y-1,z,x+.6,Y+2.4,z+.6,'plank_teak') for x in(37.9,45.5) for z in(32,35.4)]; I.noflora[35:49,29:39]=True
+    for k,(x,z,c) in enumerate(((38.4,32.6,'w_white'),(39.2,33.2,'w_pink'),(42.8,33.8,'w_yellow'))): I.box(x,Y+2.9+k*.02,z,x+1.9,Y+3+k*.02,z+2.6,c)
+    I.box(45,Y+2.9,32.4,46,Y+4,33.4,'navy'); S.add('quill',quill(),(45.5,Y+3.6,33),1.0,0,origin=(-8,0,-4)); lamppost(I,48,I.top(48,31)+1,31,4)
+    for k in range(17): u=k/16; I.box(17.2+u*7.2,Y+.2+u*11.4,26.8-u*3.8,20.2+u*7.2,Y+.55+u*11.4,27.3-u*3.8,'plank_oak')
+    for d in(0,2.7): [I.box(17.1+u*7.2+d,Y+u*12.4,26.9-u*4.1,17.55+u*7.2+d,Y+.6+u*12.4,27.5-u*4.1,'plank_teak') for u in np.linspace(0,1,34)]
+    I.noflora[15:23,24:31]=True; S.add('lant',lantern(),(12,Y+11,26),1.8,origin=(-7,-20,-7)); S.add('lant2',lantern('#ffd66e'),(36,Y+12,30),1.7,origin=(-7,-20,-7))
+    walkway(I,[(30,28),(33,37),(27,47)],1.7); walkway(I,[(33,37),(42,38)],1.2); bench(I,10,I.top(12,33)+1,33); bush(I,20,40,1.5,'leaf_cherry',PINKS[1]); bush(I,48,38,1.3); rock(I,24,I.top(24,43)+1,43,1.2); pine(I,8,16,9); pine(I,51,14,10); fence(I,[(8,38),(17,42)]); done(I,S,'wish',.42,.17,extra=dict(tags=tags))
+def dutch(I,x0,x1,z,Y,h,wall,t,trim,k=0,dz=8,win='windowwarm',shop=False):
+    """a tall house with a stepped gable"""
+    w=x1-x0; c=(x0+x1)/2; T=t if isinstance(t,int) else tint(t); I.fill(x0,Y,z-dz,x1,Y+h,z,wall,T); I.box(x0-.12,Y,z-.02,x1+.12,Y+.8,z+.22,'stonebrick'); gable(I,x0,z-dz,x1,z-1,Y+h,'rooftile',over=0,axis='z'); n=int(w//2)
+    for q in range(n): I.box(x0+q,Y+h+q*1.25,z-1,x1-q,Y+h+(q+1)*1.25,z+.02,wall,T); [I.box(a,Y+h+(q+1)*1.25-.05,z-1.12,a+1.24,Y+h+(q+1)*1.25+.22,z+.16,'white') for a in(x0+q-.12,x1-q-1.12)]
+    top=Y+h+n*1.25; I.box(c-.7,top-.4,z-1.05,c+.7,top+.9,z+.1,wall,T); I.box(c-.86,top+.9,z-1.15,c+.86,top+1.2,z+.2,'white'); I.box(c-.2,top+1.2,z-.6,c+.2,top+2.1,z-.2,'gold')
+    m=max(2,int((w-1)//2.6)); st=(w-1.2)/m; f0=1 if shop else 0
+    for fl in range(f0,int(h//4.2)):
+        y=Y+1.2+fl*4.2
+        for i in range(m): a=x0+.6+st*(i+.5); lit=(i*7+fl*5+k)%4!=0; I.box(a-.95,y-.12,z,a+.95,y+2.95,z+.16,'white'); I.box(a-.72,y+.1,z+.1,a+.72,y+2.7,z+.24,win if lit else 'windowblue',glow=1 if lit else 0); I.box(a-.07,y+.1,z+.2,a+.07,y+2.7,z+.3,'white'); I.box(a-.72,y+1.7,z+.2,a+.72,y+1.84,z+.3,'white'); (I.box(a-1,y-.5,z+.1,a+1,y-.12,z+.7,trim),[I.cross(int(a-.5+j),y-.2,int(z),['f_pink','f_white','f_mari'][(i+j+fl)%3],w=8,h=8) for j in(0,)]) if fl==1 and (i+k)%2==0 else None
+        I.box(x0-.1,y+3.3,z,x1+.1,y+3.55,z+.2,'white')
+    a=Y+h+1.3; I.box(c-.9,a,z,c+.9,a+2.3,z+.16,'white'); I.box(c-.65,a+.25,z+.1,c+.65,a+2.05,z+.24,win,glow=1); return top
+def awning(I,x0,x1,y,z,a='w_red',b='w_white',d=3):
+    for x in range(int(x0),int(x1)):
+        for k in range(d): I.box(x,y-k*.34,z+k*.95,x+1,y+.3-k*.34,z+(k+1)*.95,a if x%2 else b)
+        I.box(x,y-d*.34-.35,z+d*.95-.14,x+1,y-d*.34+.3,z+d*.95,a if x%2 else b)
+def sticks(): m=Micro(20,40,20,'waffle'); m.box(2,14,8,18,38,12,'#d9953f'); [m.box(2,14+k*6,7.4,18,15.4+k*6,12.6,'#b8752a') for k in range(5)]; [m.box(2+k*5,14,7.4,3.6+k*5,38,12.6,'#b8752a') for k in range(4)]; m.box(3,30,7,17,38.6,13,'#fff3df'); m.box(6,34,6.6,9,37,13.4,'#d8356f'); m.box(9,0,9,11,14,11,'#c98b56'); return m
+def canal():
+    """a little town of stepped gables, a canal and a bell tower: Belgium, as our crew imagines it"""
+    I=base('canal',seed=126,rx=27,rz=21.5,edge=.16); S=Set(); G=I.gnd; Y=G+1; flat(I,4,6,57,31,'cobble'); W=G-1
+    for x in range(60):
+        for z in range(3,52):
+            if I.hm[x,z]<0: continue
+            c=30+1.6*math.sin(z*.13+.6); d=abs(x+.5-c); w=5.4 if z<34 else 5.4+(z-34)*.14
+            if d<w: I.b[x,W:G+9,z]=0; I.b[x,W,z]=ID['water']; I.t[x,W,z]=tint('#bfe8ee'); I.b[x,W-1,z]=ID['cobble']; I.hm[x,z]=W; I.noflora[x,z]=True
+            elif d<w+1: I.b[x,W-1:G+1,z]=ID['stonebrick']; I.b[x,G,z]=ID['stonebrick']; I.t[x,G,z]=0; I.noflora[x,z]=True
+    for x in range(20,40):                                          # the canal runs off the front edge
+        zs=[z for z in range(52) if I.hm[x,z]==W and I.b[x,W,z]==ID['water']]
+        if zs and max(zs)>38: waterfall(I,[(x,max(zs))],W,13+(x*5)%7)
+    dutch(I,6,14,16,Y,13,'plaster','#ffd3dc','plank_painted',1); dutch(I,14,23,18,Y,16,'redbrick',0,'plank_painted',2,shop=True); dutch(I,37,46,18,Y,14,'cream','#fff1d6','plank_teak',3,shop=True); dutch(I,46,54,16,Y,17,'plaster','#cfe6f4','plank_painted',4)
+    dutch(I,20,27,9,Y,11,'plaster','#ffe9b8','plank_teak',5,dz=5); dutch(I,34,41,9,Y,12,'redbrick',0,'plank_painted',6,dz=5)
+    a,b,z0,z1=27,34,4,11                                            # the bell tower
+    I.fill(a,Y+5,z0,b,Y+25,z1,'sandbrick'); [I.fill(x,W,z0,x+1,Y+6,z1,'sandbrick') for x in(a,b-1)]; I.box(a-.3,Y+15,z0-.3,b+.3,Y+15.6,z1+.3,'white'); I.box(a-.5,Y+24.6,z0-.5,b+.5,Y+25.4,z1+.5,'white')
+    for x in(a+1.2,b-2.9): I.box(x,Y+17,z1-.02,x+1.7,Y+22.6,z1+.14,'white'); I.box(x+.25,Y+17.3,z1+.05,x+1.45,Y+22.2,z1+.24,'windowdark'); [I.box(x+.25,Y+17.8+q*.9,z1+.1,x+1.45,Y+18.1+q*.9,z1+.3,'plank_teak') for q in range(5)]
+    I.box(a+1.7,Y+9.6,z1,b-1.7,Y+13.2,z1+.2,'navy'); I.box(a+2,Y+9.9,z1+.1,b-2,Y+12.9,z1+.32,'white',glow=1); I.box(30.4,Y+11.2,z1+.3,30.62,Y+12.6,z1+.38,'navy'); I.box(30.4,Y+11.2,z1+.3,31.6,Y+11.42,z1+.38,'navy')
+    for x in(a-.3,b-.9): [I.box(x,Y+25.4,z,x+1.2,Y+28.4,z+1.2,'sandbrick') or I.box(x+.3,Y+28.4,z+.3,x+.9,Y+30,z+.9,'roofslate') for z in(z0-.3,z1-.9)]
+    I.fill(a+1,Y+25,z0+1,b-1,Y+30,z1-1,'sandbrick'); [I.box(x,Y+26,z1-1.02,x+1.1,Y+29,z1-.9,'windowwarm',glow=1) for x in(28.7,31.1)]; I.box(a+.7,Y+30,z0+.7,b-.7,Y+30.5,z1-.7,'white')
+    for k in range(9): q=k*.3; I.box(a+.9+q,Y+30.5+k*.9,z0+.9+q,b-.9-q,Y+31.4+k*.9,z1-.9-q,'roofslate')
+    I.box(30.3,Y+38.6,7.3,30.7,Y+41,7.7,'gold'); I.box(30,Y+40,7,31,Y+41,8,'gold')
+    I.box(15,Y,18,22,Y+3.9,18.2,'plank_painted'); I.box(15.4,Y+.9,18.1,19,Y+3.5,18.3,'windowwarm',glow=2); I.box(19.7,Y,18.1,21.6,Y+3.6,18.3,'plank_teak'); awning(I,15,22,Y+4.5,18.1,'w_blue'); I.box(14.8,Y+5.0,18.05,22.2,Y+6.8,18.5,'navy'); text(I,'COMICS',18.5,Y+5.3,18.5,.155,'gold')
+    I.box(38,Y,18,45,Y+3.9,18.2,'plank_teak'); I.box(41,Y+.9,18.1,44.6,Y+3.5,18.3,'windowwarm',glow=2); I.box(38.4,Y,18.1,40.3,Y+3.6,18.3,'plank_dark'); awning(I,38,45,Y+4.5,18.1,'w_red'); I.box(37.6,Y+5.0,18.05,45.4,Y+6.8,18.5,'plank_dark',tint('#a06a4a')); text(I,'CHOCOLATE',41.5,Y+5.45,18.5,.114,'cream')
+    for x in range(20,41):                                          # the bridge
+        u=(x-20)/20; y=Y+.35+math.sin(u*math.pi)*4.2; d=abs(x+.5-30.5); lo=W+1 if d>5.6 else W+1.2+math.sqrt(max(0,1-(d/5.9)**2))*4.4; I.box(x,min(lo,y-.5),24,x+1,y,29.4,'stonebrick'); I.box(x,y,24,x+1,y+1.3,24.6,'stonebrick'); I.box(x,y,28.8,x+1,y+1.3,29.4,'stonebrick'); I.box(x-.02,y+1.3,23.9,x+1.02,y+1.6,24.7,'white'); I.box(x-.02,y+1.3,28.7,x+1.02,y+1.6,29.5,'white'); I.box(x,y,24.6,x+1,y+.12,28.8,'pave')
+    I.noflora[18:43,22:31]=True
+    for x in(23.2,37.2): y=Y+.35+math.sin((x-20)/20*math.pi)*4.2; I.box(x,y+1.6,28.8,x+.3,y+4.6,29.1,'charcoal'); I.box(x-.35,y+4.6,28.45,x+.65,y+5.8,29.45,'lamp',glow=3); I.box(x-.5,y+5.8,28.3,x+.8,y+6.1,29.6,'charcoal'); I.lamp(x,y+5,30,'#ffcf8a',7,1.5)
+    S.add('boat',boat(True,'#ffc7da'),(30.4,W+.75,37),1.9,.5,origin=(-11,0,-32))
+    I.box(45.2,Y,24,52.6,Y+3,27.4,'plank_painted'); I.box(45,Y+3,23.8,52.8,Y+3.3,27.6,'white'); [I.box(x,Y+3,z,x+.4,Y+7,z+.4,'white') for x in(45.2,52.2) for z in(24,27)]; awning(I,45,53,Y+7.6,23.6,'w_yellow',d=5); I.box(46.2,Y+.6,27.4,51.6,Y+2.4,27.55,'white'); text(I,'WAFFLES',48.9,Y+.9,27.55,.115,'red'); S.add('waffle',sticks(),(49,Y+8.8,26),2.1); I.lamp(49,Y+5,28,'#ffcf8a',7,1.4)
+    for x,z,c in((8,24,'w_pink'),(13,27,'w_blue')): parasol(I,x,Y,z,c,2.1); I.box(x-1,Y+1.5,z-1,x+1,Y+1.8,z+1,'white'); I.box(x-1.9,Y,z+.6,x-1.1,Y+1,z+1.4,'plank_teak'); I.box(x+1.2,Y,z-.4,x+2,Y+1,z+.4,'plank_teak')
+    I.box(6.4,Y+7.6,16.6,12.6,Y+11.6,16.9,'white'); I.box(6.1,Y+7.9,16.6,12.9,Y+11.3,16.9,'white'); I.box(11.6,Y+6.8,16.6,12.8,Y+7.8,16.9,'white'); I.box(12.4,Y+6.2,16.6,13.1,Y+6.9,16.9,'white'); text(I,'HA!',9.5,Y+8.3,16.9,.3,'red')
+    for i in range(9):
+        q=rng(('l',i)); z=int(q.integers(33,42)); x=int(30+q.choice([-4,4])+q.integers(-1,1)) 
+        if I.b[x,W,z]==ID['water']: I.quad((x,W+.94,z+1),(1,0,0),(0,0,-1),'lily',0,(0,0,16,16),0,0,(0,1,0)); (I.cross(x,W+.9,z,'f_pink',w=11,h=11) if i%2 else None)
+    string(I,(14,Y+12,18.4),(27,Y+14,11.2),1.4); string(I,(34,Y+14,11.2),(46,Y+12,18.4),1.4); bulbs(I,(23.4,Y+8.6,28.8),(37.4,Y+8.6,28.8),1.6) if False else None
+    cherry(I,4,31,8,4.2,3); cherry(I,56,30,8,4.2,8); cherry(I,12,41,5.6,2.8,5,puffs=4); cherry(I,47,42,5.6,2.8,11,puffs=4); cherry(I,24,4,9,4.6,2); cherry(I,37,4,9,4.6,6); lamppost(I,20,Y,33,4); lamppost(I,41,Y,33,4); bench(I,46,Y,31); bush(I,22,42,1.4,'leaf_cherry',PINKS[1]); bush(I,38,42,1.4); fence(I,[(9,40),(16,43)]); done(I,S,'canal',.40,.16)
 def trees():
     I=Isl(224,34,18,'d_trees'); G=2; I.gnd=G; I.fill(0,1,0,224,2,18,'dirt'); I.fill(0,2,0,224,3,18,'grass',GRASS[3]); I.hm=np.full((224,18),G); I.noflora=np.zeros((224,18),bool); Y=G+1; q=rng('line')
     for x,h,r in((13,11,5.6),(30,14,7.2),(44,9,4.4),(66,13,7.0),(82,9,4.6),(104,12,6.2),(121,15,7.8),(139,9,4.4),(160,12,6.4),(176,10,5),(198,14,7.2),(214,9,4.4)): cherry(I,x,8,h,r,x,puffs=9)
