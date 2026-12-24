@@ -1,0 +1,41 @@
+/* Every page: header, menu, reveals, the crew in the footer, and forms. No libraries. */
+(() => {
+  const d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header steps aside on the way down and returns on the way up */
+  const top = $('.top'); let last = scrollY, wait = 0;
+  const bar = () => { wait = 0; const y = scrollY; top.classList.toggle('solid', y > 40 && !d.body.classList.contains('riding')); if (Math.abs(y - last) > 6) { top.classList.toggle('off', y > last && y > 260 && !d.body.classList.contains('riding')); last = y; } };
+  if (top) { addEventListener('scroll', () => wait || (wait = requestAnimationFrame(bar)), { passive: true }); bar(); }
+
+  /* menu: a line map in a dialog; the link still leads to the sitemap without JavaScript */
+  const map = $('#map'), open = $('a.menu-b');
+  if (map && open && map.showModal) {
+    open.setAttribute('role', 'button');
+    const show = e => { e.preventDefault(); map.showModal(); d.documentElement.style.overflow = 'hidden'; };
+    open.addEventListener('click', show); open.addEventListener('keydown', e => e.key === ' ' && show(e));
+    map.addEventListener('close', () => { d.documentElement.style.overflow = ''; open.focus({ preventScroll: true }); });
+    map.addEventListener('click', e => { if (e.target.closest('[data-close]')) map.close(); });
+  }
+
+  $$('.line ul').forEach(u => { const t = d.createElement('span'); t.className = 'ic loco'; t.style.cssText = '--i:20;--s:2'; t.setAttribute('aria-hidden', 'true'); u.append(t); u.addEventListener('pointerover', e => { const l = e.target.closest('li'); if (l) t.style.transform = `translate(${l.offsetLeft}px, ${l.offsetTop}px)`; }); u.addEventListener('focusin', e => { const l = e.target.closest('li'); if (l) t.style.transform = `translate(${l.offsetLeft}px, ${l.offsetTop}px)`; }); });
+
+  /* things settle in as they reach the screen */
+  const seen = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  const watch = (r = d) => $$('.r, .cut, h1, h2', r).forEach(x => { if (!x.closest('.stop')) seen.observe(x); }); watch(); window.ITHWatch = watch;
+
+  /* a word from the crew */
+  let bubble; window.ITHSay = (text, x, y) => { bubble && bubble.remove(); bubble = d.createElement('p'); bubble.className = 'say'; bubble.setAttribute('role', 'status'); bubble.textContent = text; d.body.append(bubble); bubble.style.position = 'fixed'; const w = bubble.offsetWidth, h = bubble.offsetHeight; bubble.style.left = Math.max(12, Math.min(innerWidth - w - 12, x - w / 2)) + 'px'; bubble.style.top = Math.max(12, y - h - 12) + 'px'; clearTimeout(bubble.t); const me = bubble; setTimeout(() => me.remove(), 3600); };
+  $$('.crew button').forEach(b => b.addEventListener('click', () => { const r = b.getBoundingClientRect(); ITHSay(b.dataset.say, r.left + r.width / 2, r.top); if (!calm) b.animate([{ transform: 'none' }, { transform: 'translateY(-34px)' }, { transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }], { duration: 620, easing: 'steps(18)' }); }));
+  addEventListener('scroll', () => bubble && bubble.remove(), { passive: true });
+
+  /* forms go to our inbox without leaving the page; the plain form post still works on its own */
+  $$('form[data-send]').forEach(f => {
+    let out = $('.sent', f); if (!out) { out = d.createElement('p'); out.className = 'sent'; f.append(out); } out.setAttribute('role', 'status');
+    f.addEventListener('submit', async ev => {
+      ev.preventDefault(); if (!f.reportValidity()) return; const b = $('[type=submit]', f), was = b.textContent, data = new FormData(f), subject = data.get('_subject') || d.title; data.set('_captcha', 'false'); b.disabled = true; b.textContent = 'Sending'; out.textContent = '';
+      try { const r = await fetch('https://formsubmit.co/ajax/info@inspiretalenthub.in', { method: 'POST', body: data, headers: { Accept: 'application/json' } }), j = await r.json().catch(() => ({})); if (!r.ok || String(j.success) === 'false') throw 0; f.reset(); out.textContent = f.dataset.send || 'Thank you. Your message is on its way, and we’ll reply from info@inspiretalenthub.in.'; f.dispatchEvent(new CustomEvent('sent')); }
+      catch { const a = d.createElement('a'); a.textContent = 'info@inspiretalenthub.in'; a.href = 'mailto:info@inspiretalenthub.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent([...data].filter(([k]) => k[0] !== '_').map(([k, v]) => k + ': ' + v).join('\n')); out.replaceChildren('That didn’t send. Your message is safe: email it to ', a, ' instead.'); }
+      b.disabled = false; b.textContent = was;
+    });
+  });
+})();

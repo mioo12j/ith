@@ -60,6 +60,7 @@ export class Ride {
       let x = b.x + (b.h - .5) * 16 * f, y = b.y - 20 * f, z = b.z + 26 * f, s = b.s, yaw = f * (b.h * 6 - 3), pit = f * (b.k * 5 - 2);
       y += Math.sin(t * 1.3 + b.x * .12) * .10; if (P) { const d = Math.hypot(P[0] - b.x, P[1] - b.y), k = Math.max(0, 1 - d / 5); z += k * k * 2.6; }
       let cr = 1, cg = .985, cb = .97; if (g > 0) { x += (wind[0] * 34 * b.h + 10) * g2 + Math.sin(t * 1.6 + b.k * 9) * 1.6 * g; y += (b.k - .62) * 26 * g2; z += (b.h - .3) * 34 * g2; s = b.s * mix(1, .42, g); yaw += g * (4 + b.h * 7) + t * g; pit += g * (3 + b.k * 6) + t * .7 * g; cg = mix(cg, .66, g); cb = mix(cb, .78, g); }
+      if (a >= 1 && g < .5) w.addCube(x + s * .22, y - s * .34, z - s * 1.5, s * (1 - g * 2), .60, .11, .30, 1, yaw, pit, 0, 1, 1, 1.5, 0);
       w.addCube(x, y, z, s * (g > .98 ? 0 : 1), cr, cg, cb, 1, yaw, pit, 0, 1 - g * .8, 1, mix(1.9, 1, g), 1);
       if (b.cap && a >= 1 && g < .3) { const k = 1 - g / .3; w.addCube(x, y + s * .62, z, s * 1.04 * k, 1, mix(.62, .82, b.k), mix(.76, .89, b.k), 1, 0, 0, 0, .34, 1, 2.0, 1); }
     }
@@ -110,7 +111,7 @@ export class Ride {
     if (u < .6) { const ty = this.blocks.length ? this.line.ctr.hero[2] + (this.tall ? SHOTS.title.tall : SHOTS.title.wide).z : 0, n = unproj(this.vp, this.mx, this.my, eye), k = (ty - eye[2]) / n[2]; this.pick3 = this.touch || k < 0 ? null : add(eye, mul(n, k)); }
     this.cast(t, dt, i, u); this.drawTitle(t, u); w.cubeShadows = u < .5 ? w.cube.n : 0; this.stepPuffs(dt);
     if (this.cl) for (const c of this.cl) { const dx = c.x + t * c.v * .6; const on = Math.abs(dx - at[0]) < 210; c.s.on = on; if (on) c.s.list[0].m = M.chain(M.t(dx, c.y, c.z), M.s(c.k)); }
-    const st = this.isl[i] && this.isl[i].st; if (st && st.light) st.light(this.isl[i], t, this); else for (const l of w.lights) l.c = [0, 0, 0];
+    const st = this.isl[i] && this.isl[i].s && this.isl[i].st; if (st && st.light) st.light(this.isl[i], t, this); else for (const l of w.lights) l.c = [0, 0, 0];
     e.wind = [.35 + Math.sin(t * .4) * .25 + Math.min(1.4, Math.abs(this.speed) * .02), 0, .12]; if (this.reduced) e.petals = null; else if (e.petals) e.petals = Object.assign({}, e.petals, { vx: (e.petals.vx ?? 1.5) + clamp(this.speed * .02, -3, 3) });
     e.shR = SHOTS[STOPS[near].key].shR || (this.tall ? 58 : 64); w.render(t, { eye, at, fov, shift: sh, focus: mix3(at, this.train ? this.line.at(this.train.head - 14) : at, .3), dof: this.debug === 'dof' ? 60 : 0 }, e);
     this.pace(dt);
@@ -118,7 +119,7 @@ export class Ride {
   /* keep it smooth: trade resolution for frame rate, never the other way round */
   pace(dt) { if (!dt || this.o.fixed) return; this.ft = mix(this.ft, dt * 1000, .06); this.fast++; if (this.fast < 50) return; if (this.ft > 23 && this.scale > .5) { this.scale = Math.max(.5, this.scale * .85); this.fast = 0; this.resize(); } else if (this.ft < 17.6 && this.scale < 1 && this.fast > 260) { this.scale = Math.min(1, this.scale * 1.12); this.fast = 0; this.resize(); } }
 }
-function fit(k, asp, tall) { let fov = k.fov || 34, eye = k.eye, at = k.at, sx = k.sx || 0, sy = k.sy || 0; const want = k.w || 1.6; if (asp < want) { const h = Math.tan(fov * Math.PI / 360) * want / asp, m = Math.min(1, h); if (tall) { const nf = 2 * Math.atan(Math.min(h, Math.tan(27 * Math.PI / 180))) * 180 / Math.PI, g = h / Math.tan(nf * Math.PI / 360), d = sub(eye, at), z = k.zoom || .62; fov = nf; eye = add(at, mul(d, Math.max(1, g * z))); sx = k.tall ? sx : 0; sy = k.tall && k.tall.sy !== undefined ? sy : .30; } else fov = 2 * Math.atan(h) * 180 / Math.PI; } return { eye, at, fov, sx, sy }; }
+function fit(k, asp, tall) { let fov = k.fov || 34, eye = k.eye, at = k.at, sx = k.sx || 0, sy = k.sy ?? (tall ? 0 : .07); const want = k.w || 1.6; if (asp < want) { const h = Math.tan(fov * Math.PI / 360) * want / asp, m = Math.min(1, h); if (tall) { const nf = 2 * Math.atan(Math.min(h, Math.tan(27 * Math.PI / 180))) * 180 / Math.PI, g = h / Math.tan(nf * Math.PI / 360), d = sub(eye, at), z = k.zoom || .62; fov = nf; eye = add(at, mul(d, Math.max(1, g * z))); sx = k.tall ? sx : 0; sy = k.tall && k.tall.sy !== undefined ? sy : .30; } else fov = 2 * Math.atan(h) * 180 / Math.PI; } return { eye, at, fov, sx, sy }; }
 function proj(m, p) { const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; const q = M.pt(m, p); return [q[0] / w, q[1] / w, w]; }
 function unproj(m, x, y, eye) { const v = invert(m), p = [x, y, 1], w = v[3] * x + v[7] * y + v[11] + v[15], q = M.pt(v, p).map(a => a / w); return nrm(sub(q, eye)); }
 import { inv as invert } from './world.js';

@@ -57,10 +57,10 @@ def science():
     for (x,z,h,yw) in((80,46,6.6,-.5),(88,52,5.2,-.2)):
         y=max(G+1,I.top(x,z)+1); I.fill(x-1,y-2,z-1,x+2,y+1,z+2,'concrete'); I.box(x+.2,y+1,z+.2,x+.8,y+4,z+.8,'charcoal'); S.add('dish%d'%(x%7),dish(),(x+.5,y+5.8,z+.8),h,yw,origin=(-13,-13,-3))
     S.add('ringA',armilla(26,GD),(29,G+16,49),4.6,0,origin=(-27,-1.5,-27)); S.add('ringB',armilla(21,PK2),(29,G+16,49),4.6,0,origin=(-22,-1.5,-22)); S.add('ringC',armilla(16,WH),(29,G+16,49),4.6,0,origin=(-17,-1.5,-17)); m=planet(6,'#ffd36b','#ffb347',3); m.glow('#ffd36b',3); S.add('core',m,(29,G+16,49),5.4,0,origin=(-7,-7,-7))
-    S.add('sat',saturn(),(80,G+34,30),5,.3,origin=(-15,-8,-15)); S.add('moon',planet(7,'#e9e4f5','#cfc7e6',4),(46,G+40,24),5,0,origin=(-8,-8,-8)); S.add('blue',planet(5,'#7cc4ee','#b9e2a6',5),(66,G+37,44),4.4,0,origin=(-6,-6,-6))
+    S.add('sat',saturn(),(80,G+30,30),5,.3,origin=(-15,-8,-15)); S.add('moon',planet(7,'#e9e4f5','#cfc7e6',4),(46,G+34,24),5,0,origin=(-8,-8,-8)); S.add('blue',planet(5,'#7cc4ee','#b9e2a6',5),(64,G+31,44),4.4,0,origin=(-6,-6,-6))
     I.fill(28,G,48,31,G+1,51,'navy'); I.box(28.7,G+1,48.7,30.3,G+2.2,50.3,'gold'); I.box(29.2,G+2.2,49.2,29.8,G+7.2,49.8,'gold')
     halt(I,34,G,64,17,'SCIENCE','science')
-    string(I,(46,P+13,30),(24,G+25,34),3); string(I,(78,P+12,36),(88,G+20,30),1.4); string(I,(40,G+6,60),(58,P+3,49),1.4)
+    string(I,(46,P+13,30),(24,G+25,34),3); string(I,(40,G+6,60),(58,P+3,49),1.4)
     for x,z,y in((40,60,G+1),(46,30,P-3)): I.box(x+.4,y,z+.4,x+.6,y+6 if x==40 else P+13,z+.6,'plank_teak')
     cherry(I,9,52,9,5,1); cherry(I,82,60,11,6,2); cherry(I,44,56,7,4,3); cherry(I,90,64,7,4,4); cherry(I,76,79,7,4,6); cherry(I,8,70,7,4,7)
     for (x,z,h) in((38,38,10),(34,33,12),(43,43,8),(73,52,8),(20,40,11),(12,46,9),(90,42,9),(94,50,8),(30,36,9),(17,49,7),(70,14,9),(38,24,9)): pine(I,x,z,h,.85)
@@ -87,27 +87,26 @@ def maths():
         for z in range(Z0-2,Z1+2): I.b[x,G+1:G+4,z]=0; I.b[x,G-1:G+1,z]=ID['sandbrick']; I.b[x,G,z]=ID['pave']; I.hm[x,z]=G; I.noflora[x,z]=True
     for k in range(N_):
         o=int(round(k*1.25)); a0,a1,b0,b1=X0+o,X1-o,Z0+o,Z1-o; I.fill(a0,G-k,b0,a1,G-k+1,b1,'air'); 
+    clay=tint('#f0b79c'); clay2=tint('#e59f86'); pale=tint('#fff1dd')
     for x in range(X0,X1):
         for z in range(Z0,Z1):
-            t=I.top(x,z); 
-            if t<G: 
-                for y in range(max(0,t-2),t+1): I.b[x,y,z]=ID['sandstone' if (G-t)%2 else 'sandbrick']
-                I.hm[x,z]=t; 
-    lowest=G-N_+1
+            t=I.top(x,z)
+            if t<G:
+                k=G-t; side=min(x-X0,X1-1-x)<min(z-Z0,Z1-1-z); c=z if side else x                # which wall, and how far along it
+                fl=((c+k)%10)<2 or ((c-k)%10)<2                                                    # crossed flights of stairs
+                for y in range(max(0,t-2),t+1): I.b[x,y,z]=ID['sandstep' if fl else 'sandstone']; I.t[x,y,z]=pale if fl else (clay if k%2 else clay2)
+                if fl and k<N_-1:
+                    if side: d=.5 if x<(X0+X1)/2 else 0; I.box(x+.5-d,t+1,z,x+1-d,t+1.5,z+1,'sandstep',pale)
+                    else: d=.5 if z<(Z0+Z1)/2 else 0; I.box(x,t+1,z+.5-d,x+1,t+1.5,z+1-d,'sandstep',pale)
+                I.hm[x,z]=t
+    lowest=G-N_+1; aqua=tint('#4fd6cb')
     for x in range(X0,X1):
         for z in range(Z0,Z1):
-            for y in range(lowest,lowest+3):
-                if I.b[x,y,z]==0: I.b[x,y,z]=ID['water']; I.t[x,y,z]=tint('#7fe8d8')
-    for k in range(N_-4):                                        # little pyramids of steps, offset on every course
-        o=int(round(k*1.25)); y=G-k-1; a0,a1,b0=X0+o,X1-o,Z0+o
-        for c in range(a0+2,a1-3,7):
-            c+=3*(k%2)
-            if c+5>=a1: continue
-            for s in range(3): I.box(c+s*.75,y+1-1,b0+0,c+5-s*.75,y+(s+1)/3,b0+1.0,'sandstep',occ=True)
-        for c in range(b0+2,Z1-o-3,7):
-            c+=3*(k%2)
-            if c+5>=Z1-o: continue
-            for s in range(3): I.box(a0,y,c+s*.75,a0+1,y+(s+1)/3,c+5-s*.75,'sandstep'); I.box(a1-1,y,c+s*.75,a1,y+(s+1)/3,c+5-s*.75,'sandstep')
+            for y in range(lowest,lowest+4):
+                if I.b[x,y,z]==0: I.b[x,y,z]=ID['paint']; I.t[x,y,z]=aqua
+    for i in range(22):
+        q=rng(('lp',i)); x,z=int(q.integers(X0+9,X1-9)),int(q.integers(Z0+9,Z1-9))
+        if I.b[x,lowest+3,z]==ID['paint']: I.quad((x,lowest+3.93,z+1),(1,0,0),(0,0,-1),'lily',0,(0,0,16,16),0,0,(0,1,0)); (I.cross(x,lowest+3.9,z,'f_pink',w=10,h=10) if i%2 else None)
     for x in range(X0-2,X1+2):
         for z in(Z0-2,Z1+1): 
             if not(48<=x<56 and z>40): I.box(x+.1,G+1,z+.2,x+.9,G+1.9,z+.8,'jali'); I.box(x,G+1.9,z+.1,x+1,G+2.1,z+.9,'white')

@@ -37,4 +37,4 @@ json.dump(old,open('font.json','w')); print(len(old),''.join(old)); [print('\n'.
 G=[]
 for c,rows in old.items():
     w=len(rows[0]); rr=rows+['.'*w]*(13-len(rows)); G.append(json.dumps(c,ensure_ascii=False)+':"'+format(w,'x')+''.join(format(int(''.join('1' if ch=='#' else '0' for ch in r[::-1]),2),'03x') for r in rr)+'"')
-p='../../assets/js/glyphs.js'; s=open(p).read(); a=s.index('export const GLYPHS={'); b=s.index('/* cells [x, y]'); s=s[:a]+'export const GLYPHS={'+','.join(G)+'};\n'+s[b:]; open(p,'w').write(s)
+p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets/js/glyphs.js'); s=open(p).read(); a=s.index('export const GLYPHS={'); b=s.index('/* cells [x, y]'); s=s[:a]+'export const GLYPHS={'+','.join(G)+'};\n'+s[b:]; open(p,'w').write(s)
