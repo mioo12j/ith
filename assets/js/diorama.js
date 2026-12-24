@@ -9,17 +9,22 @@ const damp = (a, b, k, dt) => mix(a, b, 1 - Math.exp(-k * dt));
 class Diorama extends Ride {
   async start(name) {
     const at = this.o.look || {}, S = SCENES[name], w = this.w, b = this.o.base, q = this.q = Object.assign({}, S, at.env && { env: at.env }, { view: Object.assign({}, S.view, at.view), cast: !at.cast ? S.cast : at.cast === 'none' ? {} : Object.fromEntries(at.cast.split(',').filter(n => S.cast[n]).map(n => [n, S.cast[n]])) }), boot = w.init(b), ld = n => boot.then(() => w.load(n)); w.base = b; this.k = this.goal = 0; this.isBig = !!q.c;
-    const [s, cl] = await Promise.all([ld(q.file || 'd_' + name), ld('clouds')]); s.on = true; s.at = [0, 0, 0]; const e = this.e = { s, st: q, i: 0, k: 0, G: s.head.G }; this.C = q.c || [30, s.head.G + 1, 26]; s.build = [0, this.C[0], this.C[2] - (q.c ? 20 : 0), s.head.G ?? this.C[1] - 1];
-    const lo = [1e9, 1e9], hi = [-1e9, -1e9]; for (const o of s.head.objs) if (o.n === 'still') for (const r of o.r) if (r[8] > -1) for (const j of [0, 1]) { lo[j] = Math.min(lo[j], r[4 + j * 2]); hi[j] = Math.max(hi[j], r[7 + j * 2]); } this.half = [0, 1].map(j => Math.max(hi[j] - this.C[j * 2], this.C[j * 2] - lo[j]) * .93);
+    const [s, cl] = await Promise.all([boot.then(() => w.load(q.file || 'd_' + name, { outline: true })), ld('clouds')]); s.on = true; s.at = [0, 0, 0]; const e = this.e = { s, st: q, i: 0, k: 0, G: s.head.G }; this.C = q.c || [30, s.head.G + 1, 26]; s.build = [0, this.C[0], this.C[2] - (q.c ? 20 : 0), s.head.G ?? this.C[1] - 1];
+    this.parts = s.outline.map(p => [p[0] - this.C[0], p[1] - this.C[2]]);
     if (q.setup) q.setup(e, this); cl.on = false; this.cl = Array.from({ length: 10 }, (_, i) => ({ s: this.clone(cl, ['abc'[i % 3]]), v: .5 + (i * .37 % .6), i }));
     this.ready = true; this.o.onready && this.o.onready(); this.born = this.t;
     if (q.train !== undefined && q.train !== null) { ld('train').then(t => { this.line = { at: v => [v, this.C[1], this.C[2]], dir: () => [1, 0, 0] }; this.train = new Train(t, this.line); this.train.s.on = true; }); }
     for (const n in q.cast) ld(n).then(c => { c.on = false; const p = this.ps[n] = new Puppet(c, n); p.d = .5 + Object.keys(this.ps).length * .16; });
     return this;
   }
-  resize() { const c = this.c, W = c.clientWidth, H = c.clientHeight; if (W) { this.w.size(W, H, this.maxDpr * this.scale); let r = 0; const g = document.createRange(); document.querySelectorAll('.dio .talk > *').forEach(n => { g.selectNodeContents(n); for (const b of g.getClientRects()) r = Math.max(r, b.right); }); this.text = 2 * r / W - 1; } }
+  resize() { const c = this.c, W = c.clientWidth, H = c.clientHeight; if (W) { this.w.size(W, H, this.maxDpr * this.scale); let r = 0; const g = document.createRange(), t = document.querySelector('.dio .talk'), x0 = t ? t.getBoundingClientRect().left : 0; if (t) { const B = t.querySelectorAll('h1 .blk'); B.forEach(b => r = Math.max(r, x0 + b.offsetLeft + b.offsetWidth)); t.querySelectorAll((B.length ? '' : 'h1, ') + '.lede, .row > *').forEach(n => { g.selectNodeContents(n); for (const b of g.getClientRects()) r = Math.max(r, b.right); }); } this.text = 2 * r / W - 1; } }
   /* how far right the island has to sit so the words have clear sky behind them */
-  beside(W, a, v) { if (v.sx || !this.half || !(this.text > -1)) return [clamp((v.sx ?? .37) * (a / 1.7), .26, .48), W]; const y = v.yaw * Math.PI / 180, h = Math.hypot(this.half[0] * Math.cos(y), this.half[1] * Math.sin(y)) * 2, want = this.text + .05; let w = W, k = h / w, x = want + k; const lim = () => 1.08 - k * .74; for (let i = 0; i < 8 && x > lim(); i++) { w *= 1.025; k = h / w; x = want + k; } return [clamp(Math.min(x, lim()), .2, .62), w]; }
+  beside(W, a, v) {
+    if (v.sx || !this.parts || !(this.text > -1)) return [clamp((v.sx ?? .37) * (a / 1.7), .26, .48), W];
+    const key = [W, a, this.text].join(); if (key === this.fitKey) return this.fit; const y = v.yaw * Math.PI / 180, c = Math.cos(y), s = Math.sin(y), t = Math.tan(13.5 * Math.PI / 180) * a;
+    const ends = W => { const D = W / 2 / t; let lo = 0, hi = 0; for (const [x, z] of this.parts) { const X = x - (v.x || 0), Z = z - (v.z || 0), n = (X * c - Z * s) / (W / 2) * D / (D - X * s - Z * c); lo = Math.min(lo, n); hi = Math.max(hi, n); } return [lo, hi]; };
+    const from = this.text + .045; let w = W, e = ends(w); for (let i = 0; i < 16 && from - e[0] + e[1] > 1.16; i++) { w *= 1.025; e = ends(w); } this.fitKey = key; return this.fit = [clamp(from - e[0], .2, .8), w];
+  }
   frame(now, still) {
     const w = this.w, dt = clamp((now - (this.now || now)) / 1000, 0, .05); this.now = now; this.t += dt; if (!this.ready) return; const t = this.t, q = this.q, e = this.e, v = q.view, a = w.w / Math.max(1, w.h), tall = a < .9, C = this.C;
     this.k = still ? this.goal : damp(this.k, this.goal, 6, dt); const k = this.k; e.k = Math.min(1, e.k + dt / 2.1); e.s.build[0] = this.reduced || still ? 1 : e.k; if (q.tick) q.tick(e, this.reduced ? 2 : t, 0, this, dt);
@@ -30,7 +35,7 @@ class Diorama extends Ride {
     if (this.train) { this.speed = 0; const s = C[0] + q.train - (this.reduced ? 0 : (1 - smooth(0, 1, clamp((t - this.born) / 3.2))) * 60); this.speed = damp(this.speed0 || 0, (s - (this.s0 ?? s)) / Math.max(dt, .008), 6, dt); this.speed0 = this.speed; this.s0 = s; this.train.place(s, t, this.speed); this.steam(dt, this.speed); }
     this.stepPuffs(dt); w.cubeShadows = 0; const R = big ? 110 : 74; for (const c of this.cl) { const i = c.i, an = (i / 10) * Math.PI * 1.5 - Math.PI * .25 + yaw + Math.PI + t * .0016 * c.v, r = R + (i * 37 % 46); c.s.list[0].m = M.chain(M.t(C[0] + Math.sin(an) * r, C[1] + (i * 23 % 34) - (big ? 6 : 12), C[2] + Math.cos(an) * r), M.ry(an), M.s((big ? .9 : .62) + (i * .29 % .4))); }
     if (q.light) q.light(e, t, this); else for (const l of w.lights) l.c = [0, 0, 0];
-    const E = Object.assign({}, ENV[q.env]); E.wind = [.35 + Math.sin(t * .4) * .25, 0, .12]; if (this.reduced) E.petals = null; E.shR = q.shR || 36; w.render(t, { eye, at, fov, shift: sh, focus: at, dof: 0 }, E); if (!this.reduced) this.pace(dt);
+    const E = Object.assign({}, ENV[q.env]); E.wind = [.35 + Math.sin(t * .4) * .25, 0, .12]; if (this.reduced) E.petals = null; E.shR = q.shR || 36; E.fogStart = Math.max(E.fogStart, D - 34); w.render(t, { eye, at, fov, shift: sh, focus: at, dof: 0 }, E); if (!this.reduced) this.pace(dt);
   }
 }
 const d = document, box = d.querySelector('.dio[data-scene]'); let dio = null;

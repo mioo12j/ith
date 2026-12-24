@@ -154,6 +154,8 @@ export class World {
     for (const ob of head.objs) for (const r of ob.r) for (let i = r[2]; i < r[2] + r[3]; i++) U[i * 32 + 6] = r[1];
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, B, gl.STATIC_DRAW);
     const s = Object.assign({ at: [0, 0, 0], build: [1, 0, 0, 0], on: true, objs: {}, list: [], head }, opt);
+    /* the island's outline seen from above, for placing it beside words */
+    if (opt && opt.outline) { const st = head.objs.find(o => o.n === 'still'), K = 40, best = new Float64Array(K).fill(-1e9), P = Array(K), cs = Array.from({ length: K }, (_, k) => [Math.cos(k / K * 6.28319), Math.sin(k / K * 6.28319)]); if (st) for (const r of st.r) for (let i = r[2]; i < r[2] + r[3]; i += 2) { const x = S[i * 16] / 16, z = S[i * 16 + 2] / 16; for (let k = 0; k < K; k++) { const v = x * cs[k][0] + z * cs[k][1]; if (v > best[k]) { best[k] = v; P[k] = [x, z]; } } } s.outline = P.filter(Boolean); }
     const vao = off => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, buf); const I = (i, c, t, o) => { gl.enableVertexAttribArray(i); gl.vertexAttribIPointer(i, c, t, 32, off * 32 + o); gl.vertexAttribDivisor(i, 1); }, F = (i, o) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.UNSIGNED_BYTE, true, 32, off * 32 + o); gl.vertexAttribDivisor(i, 1); }; I(0, 3, gl.SHORT, 0); I(1, 2, gl.UNSIGNED_BYTE, 6); I(2, 4, gl.UNSIGNED_BYTE, 8); I(3, 4, gl.UNSIGNED_BYTE, 12); F(4, 16); F(5, 20); F(6, 24); I(7, 2, gl.UNSIGNED_SHORT, 28); return a; };
     let qv = null; const nq = head.nq; let qb;
     if (nq) {
