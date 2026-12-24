@@ -9,7 +9,7 @@
 
 const MAX_RUPEES = 500000;   // Razorpay per-order ceiling we allow
 // Registrations close at this moment (IST). Override with REG_CLOSES env var.
-const REG_CLOSES_DEFAULT = "2027-01-05T23:59:59+05:30";
+const REG_CLOSES_DEFAULT = "2027-01-10T23:59:59+05:30";
 
 function json(obj, status) {
   return new Response(JSON.stringify(obj), {
