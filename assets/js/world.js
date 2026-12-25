@@ -98,6 +98,11 @@ void main(){ int f=gl_VertexID/6,k=gl_VertexID%6; vec3 n=F[f],u=n.yzx,v=cross(n,
 const FCUBE = SKYF + `in vec3 vN,vW,vL; in vec4 vC; flat in float vE,vK; uniform vec3 uEye,uAmbT,uAmbH,uAmbB; uniform vec4 uFog,uK; uniform vec2 uFade; out vec4 o; void main(){ vec3 N=normalize(vN); vec3 amb=N.y>0.?mix(uAmbH,uAmbT,N.y):mix(uAmbH,uAmbB,-N.y); vec3 al=vC.rgb; if(vK>=1.){ vec3 g=floor((vL+.5)*7.999); al*=1.+(h31(g+vK*91.)-.5)*.10; vec3 e=abs(vL); vec3 m=step(e,vec3(.4999)); vec3 q=vec3(e.x*m.x,e.y*m.y,e.z*m.z); if(max(q.x,max(q.y,q.z))>.44)al*=1.08; }
  vec3 c=al*(uSunC*max(dot(N,uSun)*.62+.38,0.)*.8+amb*uK.x); c=mix(c,vC.rgb*3.2,vE); vec3 V=vW-uEye; float d=length(V); float f=(1.-exp(-pow(max(0.,d-uFog.y)*uFog.x,1.35)))*(1.-vE*.7); c=mix(c,sky(V/d),saturate(f)); o=vec4(c*uFade.x,vC.a); }`;
 const FNONE = `void main(){}`;
+/* the same colour finish as the last pass below, done per surface: used when the scene is drawn straight to the screen */
+const DIRECT = `
+uniform float uDirect; uniform vec3 uFin,uLiftD; vec3 toneD(vec3 c){ float x=min(c.r,min(c.g,c.b)); float off=x<.08?x-6.25*x*x:.04; c-=off; float p=max(c.r,max(c.g,c.b)); const float s=.74; if(p<s)return c; float d=1.-s; float n=1.-d*d/(p+d-s); c*=n/p; float g=1.-1./(.13*(p-n)+1.); return mix(c,vec3(n),g); }
+void main(){ scene(); if(uDirect>.5){ vec3 c=pow(toneD(max(o.rgb*uFin.x,0.)),vec3(1./2.2)); float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,uFin.y); c=(c-.5)*uFin.z+.5; o.rgb=clamp(c+uLiftD*(1.-l)*(1.-l),0.,1.); } }`;
+const direct = f => f.replace('void main()', 'void scene()') + DIRECT;
 /* petals: an endless drift that travels with the camera. The same trick, stretched and hurried, makes rain (a negative size asks for it) */
 const VPETAL = `uniform mat4 uVP; uniform vec3 uEye,uBox,uFwd; uniform float uT; uniform vec4 uP; out vec2 vQ; flat out float vH; out float vD;
 void main(){ float i=float(gl_InstanceID); vec3 r=h13(i+1.),r2=h13(i+77.); vH=r2.x; vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1); vQ=q;
@@ -130,7 +135,7 @@ export class World {
     this.scenes = []; this.cubes = []; this.lights = [0, 1, 2, 3].map(() => ({ p: [0, -999, 0], r: 1, c: [0, 0, 0] })); this.progs = {}; this.w = this.h = 0; this.stats = {};
     this.cube = { n: 0, max: this.q.cubes || 3600 }; this.cube.d = new Float32Array(16 * this.cube.max);
     const P = (n, v, f, def = '') => this.progs[n] = this.prog(def + v, f);
-    P('face', VFACE, FLIT); P('quad', VQUAD, FLIT); P('sface', VFACE, FSHAD); P('squad', VQUAD, FSHAD); P('sky', VTRI, FSKY); P('cube', VCUBE, FCUBE); P('scube', VCUBE, FNONE); P('petal', VPETAL, FPETAL); P('down', VTRI, FDOWN); P('up', VTRI, FUP); P('comp', VTRI, FCOMP);
+    P('face', VFACE, direct(FLIT)); P('quad', VQUAD, direct(FLIT)); P('sface', VFACE, FSHAD); P('squad', VQUAD, FSHAD); P('sky', VTRI, direct(FSKY)); P('cube', VCUBE, direct(FCUBE)); P('scube', VCUBE, FNONE); P('petal', VPETAL, direct(FPETAL)); P('down', VTRI, FDOWN); P('up', VTRI, FUP); P('comp', VTRI, FCOMP);
     this.nil = gl.createVertexArray(); this.cbuf = gl.createBuffer(); this.cvao = gl.createVertexArray(); gl.bindVertexArray(this.cvao); gl.bindBuffer(gl.ARRAY_BUFFER, this.cbuf); gl.bufferData(gl.ARRAY_BUFFER, this.cube.d.byteLength, gl.DYNAMIC_DRAW); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null);
     this.shadowMap();
   }
@@ -169,6 +174,8 @@ export class World {
     for (const ob of head.objs) { const o = { n: ob.n, p: ob.p, m: null, on: true, r: ob.r.map(r => ({ ps: r[0], d: r[1], n: r[3], a: r.slice(4, 7), b: r.slice(7, 10), v: vao(r[2]) })), q: ob.q[1] ? { v: qv(ob.q[0]), n: ob.q[1] } : null }; s.list.push(o); s.objs[ob.n] = o; }
     gl.bindVertexArray(null); this.scenes.push(s); return s;
   }
+  /* the lighter version, for machines that struggle: no glow or smoothing, smaller shadows, fewer petals */
+  lean() { const q = this.q; if (q.lean) return; q.lean = true; q.post = false; q.shadow = 1024; q.petals = Math.round(q.petals * .45); this.shadowMap(); }
   drop(s) { const i = this.scenes.indexOf(s); if (i >= 0) this.scenes.splice(i, 1); }
   size(w, h, dpr) {
     const gl = this.gl; w = Math.max(2, Math.round(w * dpr)); h = Math.max(2, Math.round(h * dpr)); if (w === this.w && h === this.h && this.post === this.q.post) return; this.w = this.c.width = w; this.h = this.c.height = h; this.post = this.q.post;
@@ -199,7 +206,7 @@ export class World {
     // shadow box follows what the camera is looking at, locked to whole texels
     const R = env.shR || 60, f = cam.focus || cam.at, L = M.look(add(f, mul(sun, 160)), f), c = M.pt(L, f), tx = 2 * R / this.sh.n; const ax = [L[0], L[4], L[8]], ay = [L[1], L[5], L[9]], u = dot(ax, f), v = dot(ay, f), du = Math.round(u / tx) * tx - u, dv = Math.round(v / tx) * tx - v, f2 = add(f, add(mul(ax, du), mul(ay, dv))); const LM = this.LM = M.mul(M.ortho(R, 1, 400), M.look(add(f2, mul(sun, 200)), f2));
     const fr = env.frame || {}; const foc = cam.focal || Math.hypot(...sub(cam.at, eye));
-    const U = this.uni = { uVP: VP, uT: t, uWind: env.wind || [.4, 0, .1], uEye: eye, uSun: sun, uSunC: env.sunC, uZen: env.zen, uMid: env.mid, uHor: env.hor, uLow: env.low, uGlowC: env.glowC, uSky: [env.stars || 0, env.disc ?? .05, env.glow ?? 1, env.moon ? 1 : 0], uAmbT: env.ambT, uAmbH: env.ambH, uAmbB: env.ambB, uK: [env.sky ?? 1, env.bnc ?? 1, env.lamp ?? 1, env.em ?? 1], uFog: [env.fog ?? .004, env.fogStart ?? 20, env.sea ?? 0, env.seaY ?? -30], uFocus: [foc, cam.dof ? cam.dof : 1e5, cam.sharp ?? .35, cam.far0 ?? .8], uLight: LM, uFr: this.names.grass_fringe, uDirt: this.names.dirt, uPaint: this.names.paint ?? -1, uShOn: env.shadows === false ? 0 : 1, uMood: [env.grey || 0, 0, 0, 0], uFade: [env.fade ?? 1, this.opt.alpha ? 1 : 0], uDirect: 0 };
+    const U = this.uni = { uVP: VP, uT: t, uWind: env.wind || [.4, 0, .1], uEye: eye, uSun: sun, uSunC: env.sunC, uZen: env.zen, uMid: env.mid, uHor: env.hor, uLow: env.low, uGlowC: env.glowC, uSky: [env.stars || 0, env.disc ?? .05, env.glow ?? 1, env.moon ? 1 : 0], uAmbT: env.ambT, uAmbH: env.ambH, uAmbB: env.ambB, uK: [env.sky ?? 1, env.bnc ?? 1, env.lamp ?? 1, env.em ?? 1], uFog: [env.fog ?? .004, env.fogStart ?? 20, env.sea ?? 0, env.seaY ?? -30], uFocus: [foc, cam.dof ? cam.dof : 1e5, cam.sharp ?? .35, cam.far0 ?? .8], uLight: LM, uFr: this.names.grass_fringe, uDirt: this.names.dirt, uPaint: this.names.paint ?? -1, uShOn: env.shadows === false ? 0 : 1, uMood: [env.grey || 0, 0, 0, 0], uFade: [env.fade ?? 1, this.opt.alpha ? 1 : 0], uDirect: this.q.post ? 0 : 1, uFin: [env.exp ?? 1, env.sat ?? 1.06, env.con ?? 1.03], uLiftD: env.lift || [.012, .008, .03] };
     const pl = planes(VP); this.shBound = false; const nc = this.cube.n; if (nc) { gl.bindBuffer(gl.ARRAY_BUFFER, this.cbuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.cube.d, 0, nc * 16); } gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     if (env.shadows !== false) { gl.bindFramebuffer(gl.FRAMEBUFFER, this.sh.f); gl.viewport(0, 0, this.sh.n, this.sh.n); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); this.draw('s', 0, eye, planes(LM)); if (nc && this.cubeShadows) { gl.enable(gl.CULL_FACE); this.use('scube', { uVP: LM }); gl.bindVertexArray(this.cvao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, this.cubeShadows === true ? nc : Math.min(nc, this.cubeShadows)); } gl.disable(gl.POLYGON_OFFSET_FILL); }
     this.shBound = true; const post = this.q.post; gl.bindFramebuffer(gl.FRAMEBUFFER, post ? this.tg[0].f : null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

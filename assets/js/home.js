@@ -25,19 +25,24 @@ async function start() {
   $$('a[href="#science"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go[0].click(); }));
   const save = navigator.connection && navigator.connection.saveData;
   try {
-    if (save || !window.DecompressionStream) throw Error('light'); const t = d.createElement('canvas').getContext('webgl2'); if (!t) throw Error('no webgl2');
+    let slow = 0; try { slow = +sessionStorage.getItem('ith_slow'); } catch (e) {} if (save || !window.DecompressionStream || (slow > 1 && !window.ITH_KEEP_3D)) throw Error('light'); const t = d.createElement('canvas').getContext('webgl2'); if (!t) throw Error('no webgl2');
     const { Ride } = await import('./ride.js?v=1'); ride = new Ride(cv, { base: 'assets/world/' }); ride.reduced = calm; ride.touch = matchMedia('(hover: none)').matches;
-    ride.o.onready = () => { root.classList.add('gl'); if (!calm) { how.classList.add('live'); measure(); } box.classList.add('on'); ride.resize(); tick(); }; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); }); scene(); if (ride.goal > .5) ride.u = ride.goal; await ride.start();
+    ride.o.onready = () => { root.classList.add('gl'); if (!calm) { how.classList.add('live'); measure(); } box.classList.add('on'); ride.resize(); tick(); }; ride.o.giveup = aside; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (ride) aside(); }); scene(); if (ride.goal > .5) ride.u = ride.goal; await ride.start();
   } catch (e) { if (!/light|webgl/i.test(e.message)) console.error(e); flat(); return; }
   d.addEventListener('visibilitychange', () => { if (!d.hidden && !away) tick(); });
-  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { ride.point(e.clientX / innerWidth, e.clientY / innerHeight); } }, { passive: true });
+  addEventListener('pointermove', e => { if (ride && e.pointerType !== 'touch') { ride.point(e.clientX / innerWidth, e.clientY / innerHeight); } }, { passive: true });
   const LINES = { orin: ['I can see the next stop from here.', 'Look far. Start small.', 'Whoo’s ready?'], pip: ['Hello! Yes, you!', 'Pick the one that makes you nervous.', 'All aboard!'], moss: ['I read the rules. Twice.', 'Slow is fine. Stopping isn’t.', 'Checked, and checked again.'], sol: ['Express delivery!', 'Can’t stop, letters to post.', 'Bzzz.'], coon: ['Is that snack for everyone?', 'Best seat on the train.', 'Again! Again!'], cub: ['…hi.', 'It’s snowing petals.', 'Five more minutes.'] }, n = {};
-  addEventListener('click', e => { if (away || e.target.closest('a, button, .hot, dialog, input, .sec:not(.how)')) return; const r = ride.tap(e.clientX / innerWidth, e.clientY / innerHeight); if (!r) return; const p = ride.where(r), L = LINES[r]; ITHSay(L[n[r] = ((n[r] ?? -1) + 1) % L.length], p[0] * innerWidth, p[1] * innerHeight); });
-  addEventListener('pointermove', e => { if (e.pointerType === 'touch' || away) return; const p = ride.ps && Object.keys(ride.ps).some(k => { const q = ride.where(k); return q && Math.hypot(q[0] * innerWidth - e.clientX, q[1] * innerHeight + 40 - e.clientY) < 46; }); box.style.cursor = d.body.style.cursor = p ? 'pointer' : ''; }, { passive: true });
-  if (d.body.classList.contains('riding')) $('.brand').addEventListener('click', e => { if (scrollY < 40) { e.preventDefault(); ride.whistle(); } });
+  addEventListener('click', e => { if (!ride || away || e.target.closest('a, button, .hot, dialog, input, .sec:not(.how)')) return; const r = ride.tap(e.clientX / innerWidth, e.clientY / innerHeight); if (!r) return; const p = ride.where(r), L = LINES[r]; ITHSay(L[n[r] = ((n[r] ?? -1) + 1) % L.length], p[0] * innerWidth, p[1] * innerHeight); });
+  addEventListener('pointermove', e => { if (!ride || e.pointerType === 'touch' || away) return; const p = ride.ps && Object.keys(ride.ps).some(k => { const q = ride.where(k); return q && Math.hypot(q[0] * innerWidth - e.clientX, q[1] * innerHeight + 40 - e.clientY) < 46; }); box.style.cursor = d.body.style.cursor = p ? 'pointer' : ''; }, { passive: true });
+  if (d.body.classList.contains('riding')) $('.brand').addEventListener('click', e => { if (ride && scrollY < 40) { e.preventDefault(); ride.whistle(); } });
 }
 /* stills of the islands stand in when the ride can't run */
-function flat() { ride = null; root.classList.remove('gl'); d.body.classList.add('flat'); how.classList.remove('live'); const K = ['hero', 'science', 'maths', 'writing', 'art', 'coding', 'quiz', 'ideas', 'speaking', 'utsav']; stops.forEach((s, i) => { s.style.backgroundImage = `url(assets/world/still/${K[i]}.webp)`; s.classList.add('in'); }); measure(); }
+function flat() { ride = null; root.classList.remove('gl'); d.body.classList.add('flat'); how.classList.remove('live'); stops.forEach(s => s.classList.add('in')); measure(); }
+/* the ride turned out too heavy for this device: swap in the pictures without losing the reader's place */
+function aside() {
+  const y = innerHeight * .4, e = $$('main > section').find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }), r = e && e.getBoundingClientRect(), k = r ? (y - r.top) / r.height : 0, gl = ride && ride.w.gl; box.style.cursor = d.body.style.cursor = ''; flat();
+  if (e) { const q = e.getBoundingClientRect(); scrollTo({ top: stops.includes(e) ? scrollY + q.top : scrollY + q.top + q.height * k - y, behavior: 'instant' }); } const x = gl && gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+}
 start();
 
 /* ---- countdown ---- */

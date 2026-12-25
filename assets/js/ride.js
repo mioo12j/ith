@@ -14,11 +14,13 @@ function curve(K, f) {
   for (let i = 0; i < n; i++) { m.push([]); for (let d = 0; d < dim; d++) { if (!i || i === n - 1) { m[i].push(0); continue; } const a = (g(i, d) - g(i - 1, d)) / (U[i] - U[i - 1]), b = (g(i + 1, d) - g(i, d)) / (U[i + 1] - U[i]); m[i].push(a * b <= 0 ? 0 : 2 * a * b / (a + b)); } }
   return u => { if (u <= U[0]) return v[0]; if (u >= U[n - 1]) return v[n - 1]; let i = 0; while (U[i + 1] < u) i++; const h = U[i + 1] - U[i], t = (u - U[i]) / h, t2 = t * t, t3 = t2 * t, o = []; for (let d = 0; d < dim; d++) o.push((2 * t3 - 3 * t2 + 1) * g(i, d) + (t3 - 2 * t2 + t) * h * m[i][d] + (3 * t2 - 2 * t3) * g(i + 1, d) + (t3 - t2) * h * m[i + 1][d]); return arr ? o : o[0]; };
 }
+/* how this device did with the 3D, kept until the tab closes: 1 = give it the lighter version, 2 = show the pictures instead */
+export const heavy = { get() { try { return +sessionStorage.getItem('ith_slow') || 0; } catch (e) { return 0; } }, set(n) { try { sessionStorage.setItem('ith_slow', n); } catch (e) {} } };
 export class Ride {
   constructor(canvas, opt = {}) {
-    this.c = canvas; this.o = opt; this.u = 0; this.goal = 0; this.t = 0; this.mx = this.my = 0; this.px = this.py = 0; this.isl = {}; this.via = {}; this.ps = {}; this.puffs = []; this.sparks = []; this.boom = 0; this.intro = 0; this.scale = 1; this.ft = 12; this.fast = 0; this.born = 0; this.clicked = {}; this.debug = !!opt.debug;
+    this.c = canvas; this.o = opt; this.u = 0; this.goal = 0; this.t = 0; this.mx = this.my = 0; this.px = this.py = 0; this.isl = {}; this.via = {}; this.ps = {}; this.puffs = []; this.sparks = []; this.boom = 0; this.intro = 0; this.scale = 1; this.rec = []; this.fast = this.drag = 0; this.born = 0; this.clicked = {}; this.debug = !!opt.debug;
     const small = Math.min(innerWidth, innerHeight) < 560, q = this.tier = small ? { shadow: 1536, msaa: 2, petals: 260, cubes: 2600 } : { shadow: 2560, msaa: 4, petals: 560, cubes: 3800 };
-    this.maxDpr = Math.min(devicePixelRatio || 1, small ? 2 : 2); this.w = new World(canvas, { keep: !!opt.keep, quality: q });
+    this.maxDpr = Math.min(devicePixelRatio || 1, small ? 2 : 2); this.w = new World(canvas, { keep: !!opt.keep, quality: q }); if (window.ITH_KEEP_3D) opt.fixed = true; if (heavy.get() && !opt.fixed) { this.w.lean(); this.scale = .6; }
   }
   async start() {
     const w = this.w, b = this.o.base || '/assets/world/'; const boot = w.init(b), ride = w.load.bind(w); w.base = b;
@@ -96,7 +98,7 @@ export class Ride {
   resize() { const c = this.c, W = c.clientWidth, H = c.clientHeight; if (!W) return; if (this.line && Math.abs(W / H - this.asp) > .004) this.keys(); this.w.size(W, H, this.maxDpr * this.scale); }
   /* ---- every frame ---- */
   frame(now, still) {
-    const dt = clamp((now - (this.now || now)) / 1000, 0, .05); this.now = now; this.t += dt; const t = this.t; if (!this.line) return; const w = this.w, last = this.u;
+    const ms = now - (this.now || now), dt = clamp(ms / 1000, 0, .05); this.now = now; this.t += dt; const t = this.t; if (!this.line) return; const w = this.w, last = this.u;
     this.u = still ? this.goal : damp(this.u, this.goal, 5.2, dt || .016); const u = clamp(this.u, 0, STOPS.length - 1 + .5), i = clamp(Math.floor(u + .30), 0, STOPS.length - 1), near = clamp(Math.round(u), 0, STOPS.length - 1);
     if (this.ready) { this.island(Math.min(STOPS.length - 1, Math.floor(u + 1.15))); if (u > .4) this.island(near - 1); }
     for (const k in this.isl) { const e = this.isl[k]; if (!e.s) continue; const d = u - e.i; e.s.on = d > -.93 && d < .95; const goal = still ? 1 : e.i === 0 ? 1 : smooth(-.80, -.14, d); e.k = still ? 1 : e.i === 0 ? Math.min(1, e.k + dt / 2.7) : Math.max(e.k, Math.min(goal, e.k + dt / 1.1)); e.s.build[0] = e.k; if (e.s.on && e.st.tick) e.st.tick(e, t, d, this, dt); }
@@ -114,10 +116,23 @@ export class Ride {
     const st = this.isl[i] && this.isl[i].s && this.isl[i].st; if (st && st.light) st.light(this.isl[i], t, this); else for (const l of w.lights) l.c = [0, 0, 0];
     e.wind = [.35 + Math.sin(t * .4) * .25 + Math.min(1.4, Math.abs(this.speed) * .02), 0, .12]; if (this.reduced) e.petals = null; else if (e.petals) e.petals = Object.assign({}, e.petals, { vx: (e.petals.vx ?? 1.5) + clamp(this.speed * .02, -3, 3) });
     e.shR = SHOTS[STOPS[near].key].shR || (this.tall ? 58 : 64); w.render(t, { eye, at, fov, shift: sh, focus: mix3(at, this.train ? this.line.at(this.train.head - 14) : at, .3), dof: this.debug === 'dof' ? 60 : 0 }, e);
-    this.pace(dt);
+    this.pace(ms);
   }
-  /* keep it smooth: trade resolution for frame rate, never the other way round */
-  pace(dt) { if (!dt || this.o.fixed) return; this.ft = mix(this.ft, dt * 1000, .06); this.fast++; if (this.fast < 50) return; if (this.ft > 23 && this.scale > .5) { this.scale = Math.max(.5, this.scale * .85); this.fast = 0; this.resize(); } else if (this.ft < 17.6 && this.scale < 1 && this.fast > 260) { this.scale = Math.min(1, this.scale * 1.12); this.fast = 0; this.resize(); } }
+  /* keep it smooth: trade sharpness for speed, then the extras, and if the machine still can't, step aside for the picture.
+     It goes by the typical frame, so a hiccup while something loads doesn't count. */
+  pace(ms) {
+    if (!ms || ms > 1500 || this.o.fixed) return; const R = this.rec, q = this.w.q; R.push(ms); if (R.length > 30) R.shift(); this.fast++; if (R.length < (ms > 150 ? 4 : 6)) return;
+    const m = [...R].sort((a, b) => a - b)[R.length >> 1], set = s => { this.scale = s; this.fast = this.drag = R.length = 0; this.resize(); };
+    this.drag = m > 60 ? this.drag + ms : 0;
+    if (this.drag > (q.lean ? 2600 : 1200)) { if (q.lean || m > 200) { heavy.set(2); this.drag = 0; return this.o.giveup && this.o.giveup(); } heavy.set(1); this.w.lean(); return set(.5); }
+    if (this.fast < 50 || this.capped) return;
+    if (m > 23) {
+      if (this.scale > .5) { if (this.scale === 1) this.was = m; this.ceil = this.scale; return set(this.scale > .72 && m < 31 ? .7 : .5); }
+      /* a quarter of the pixels made no difference: the screen itself is running at 30, as phones do to save the battery */
+      if (this.was && m > this.was * .9 && m < 36) { this.capped = true; return set(1); }
+      if (!q.lean && m > 30) { heavy.set(1); this.w.lean(); return set(.5); }
+    } else if (m < 17.6 && this.fast > 260 && this.scale < 1) { const s = Math.min(1, this.scale * 1.2); if (!this.ceil || s < this.ceil) { this.was = 0; set(s); } }
+  }
 }
 function fit(k, asp, tall) { let fov = k.fov || 34, eye = k.eye, at = k.at, sx = k.sx || 0, sy = k.sy ?? (tall ? 0 : .07); const want = k.w || 1.6; if (asp < want) { const h = Math.tan(fov * Math.PI / 360) * want / asp, m = Math.min(1, h); if (tall) { const nf = 2 * Math.atan(Math.min(h, Math.tan(27 * Math.PI / 180))) * 180 / Math.PI, g = h / Math.tan(nf * Math.PI / 360), d = sub(eye, at), z = k.zoom || .62; fov = nf; eye = add(at, mul(d, Math.max(1, g * z))); sx = k.tall ? sx : 0; sy = k.tall && k.tall.sy !== undefined ? sy : .30; } else fov = 2 * Math.atan(h) * 180 / Math.PI; } return { eye, at, fov, sx, sy }; }
 function proj(m, p) { const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; const q = M.pt(m, p); return [q[0] / w, q[1] / w, w]; }

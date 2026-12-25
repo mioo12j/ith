@@ -78,5 +78,17 @@
 @media (max-width: 860px) and (max-height: 600px) { .stop:not(.hero) .line-1 { display: none; } }
 @media (min-width: 861px) and (max-height: 760px) { .talk .d1 { --k: 5; } .fares li:nth-child(n+5) { display: none; } .line-1 { margin: 14px 0; } }
 /* without the ride (no JavaScript, or no WebGL) each stop shows a still of its island */
-html:not(.js) .stop, .flat .stop { height: auto; pointer-events: auto; background: #cfe6fb 50% / cover; } html:not(.js) .hold, .flat .hold { position: relative; min-height: 100vh; height: auto; } html:not(.js) .hot, html:not(.js) .ride, .flat .ride { display: none; }
+html:not(.js) .stop, .flat .stop { height: auto; pointer-events: auto; background: #cfe6fb 50% / cover; } html:not(.js) .hold, .flat .hold { position: relative; min-height: 100vh; height: auto; } html:not(.js) .hot, html:not(.js) .ride, html:not(.js) .count, .flat .ride { display: none; }
+html:not(.js) #start, .flat #start { background-image: url(../world/still/hero.webp); } html:not(.js) #science, .flat #science { background-image: url(../world/still/science.webp); } html:not(.js) #maths, .flat #maths { background-image: url(../world/still/maths.webp); } html:not(.js) #writing, .flat #writing { background-image: url(../world/still/writing.webp); } html:not(.js) #art, .flat #art { background-image: url(../world/still/art.webp); } html:not(.js) #coding, .flat #coding { background-image: url(../world/still/coding.webp); } html:not(.js) #quiz, .flat #quiz { background-image: url(../world/still/quiz.webp); } html:not(.js) #ideas, .flat #ideas { background-image: url(../world/still/ideas.webp); } html:not(.js) #speaking, .flat #speaking { background-image: url(../world/still/speaking.webp); } html:not(.js) #utsav, .flat #utsav { background-image: url(../world/still/utsav.webp); }
+html:not(.js) .sky-title, .flat .sky-title { --k: 7; top: 13%; color: var(--ink); text-shadow: 0 4px 0 #ffffffb0; }
+/* and each picture gets the same soft fade behind its words that the ride has */
+html:not(.js) .stop::before, .flat .stop::before { content: ""; position: absolute; inset: 0; --mz: 255 244 248; background: linear-gradient(90deg, rgb(var(--mz) / .93), rgb(var(--mz) / .84) 28%, rgb(var(--mz) / .5) 42%, rgb(var(--mz) / 0) 58%); }
+html:not(.js) .stop.right::before, .flat .stop.right::before { transform: scaleX(-1); } html:not(.js) .stop[data-tone=dark]::before, .flat .stop[data-tone=dark]::before { --mz: 46 30 106; }
+html:not(.js) .stop.hero::before, .flat .stop.hero::before { background: linear-gradient(0deg, rgb(255 246 250 / .96), rgb(255 246 250 / .88) 15%, rgb(255 246 250 / .3) 25%, rgb(255 246 250 / 0) 33%); }
+@media (max-width: 860px) {
+  html:not(.js) .stop, .flat .stop { background-size: auto 68%; background-position: 50% 0; background-repeat: no-repeat; background-color: #fff4f8; } html:not(.js) .stop[data-tone=dark], .flat .stop[data-tone=dark] { background-color: #2e1e6a; }
+  html:not(.js) .stop:not(.hero)::before, .flat .stop:not(.hero)::before { transform: none; background: linear-gradient(0deg, rgb(var(--mz)), rgb(var(--mz)) 33%, rgb(var(--mz) / .9) 46%, rgb(var(--mz) / .6) 56%, rgb(var(--mz) / 0) 68%); }
+  html:not(.js) .sky-title, .flat .sky-title { --k: 4; top: 14%; }
+  html:not(.js) .stop.hero::before, .flat .stop.hero::before { background: linear-gradient(0deg, rgb(255 244 248), rgb(255 244 248) 32%, rgb(255 244 248 / .6) 40%, rgb(255 244 248 / 0) 52%); }
+}
 @media (max-width: 350px) { .led-top .d1 { --k: 2.5; } .count { gap: 8px; } .count div { min-width: 0; flex: 1 1 0; } .count dd { font-size: 56px; line-height: 44px; } .count dt { font-size: 21px; } }

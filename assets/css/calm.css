@@ -30,6 +30,7 @@ html.calm .dr .face, html.calm .dr .files, html.calm .dr.odd img, html.calm .lea
 html.calm.js .brolly .um, html.calm.js .pop img { transform: none; }
 html.calm.js .pop img.flip { transform: scaleX(-1); }
 html.calm.js .brolly .ic, html.calm.js .rub { opacity: 1; }
+html.calm.js .in .rub { animation: none; }
 html.calm .um.mine { display: none; }
 html.calm .xing.stop .post::before { animation: none; background: #ff4a4a; }
 html.calm .xing.stop .post::after { animation: none; }

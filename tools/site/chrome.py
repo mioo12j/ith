@@ -42,7 +42,7 @@ def head(p):
 def brand(p): return '<a class="brand" href="./"%s aria-label="Inspire Talent Hub, home"><i class="mark"></i><span><span>Inspire</span><span>Talent Hub</span></span></a>'%cur(p,'index.html')
 def top(p,dark=False):
     n=''.join('<a href="%s"%s>%s</a>'%(h,cur(p,h),t) for t,h in NAV)
-    return '''<a class="skip" href="#main">Skip to content</a>
+    return '''<a class="skip" href="#main">Skip to content</a><noscript><p class="nojs">JavaScript is off, so the parts you’d click or play with won’t respond. Everything you’d read is here.</p></noscript>
 <header class="top%s">%s
 <nav class="nav" aria-label="Main">%s</nav>
 <a class="btn btn-s btn-gold" href="talent-utsav.html">Register</a>
