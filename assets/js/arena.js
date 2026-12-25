@@ -17,7 +17,7 @@
   form.addEventListener('submit', async e => {
     e.preventDefault(); const L = deal(); if (!L.length) return count(); const t = all('topic'), label = (t.length && t.length < 6 ? t.map(x => NAME[x]).join(', ') : 'A bit of everything');
     await swap(() => { setup.hidden = true; play.hidden = false; tell({ at: 0 });
-      ITHQuiz.start(L, { root: play, home: true, timed: form.elements.timed.checked, label, again: 'Climb again', back: 'Change the questions', onRetry: deal, onStart: () => { tell({ at: 0 }); scrollTo({ top: 0, behavior: 'instant' }); },
+      ITHQuiz.start(L, { root: play, home: true, level: 1, timed: form.elements.timed.checked, label, again: 'Climb again', back: 'Change the questions', onRetry: deal, onStart: () => { tell({ at: 0 }); scrollTo({ top: 0, behavior: 'instant' }); },
         title: (p, ok) => p === 100 ? 'You’re at the top!' : p >= 80 ? 'Nearly at the top.' : p >= 50 ? 'More than halfway up.' : ok ? 'A start. The stairs will wait.' : 'Nought. It happens to owls too.',
         onAsk: () => { scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' }); },
         onStep: x => tell({ at: x.right / x.n, last: x.end ? null : x.ok ? 'yes' : 'no', pick: x.end ? null : x.at, end: !!x.end }),

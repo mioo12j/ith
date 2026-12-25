@@ -8,4 +8,4 @@ if(o.print){await p.emulateMedia({media:'print'});await p.pdf({path:OUT+'ticket.
 if(o.ics){const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-ics]')]);await d.saveAs(OUT+'t.ics');console.log(d.suggestedFilename());console.log('left in localStorage:',await p.evaluate(()=>localStorage.getItem('mm_order')),'title:',await p.title());await p.reload();console.log('after a refresh:',await p.locator('.txn').innerText())}
 await p.screenshot({path:OUT+out+'.png',fullPage:!!o.full});await c.close()};
 await Promise.all([shot('1440x810','tk-d',{go:'.printer',ics:true}),shot('375x800m','tk-m',{go:'.slot-top'}),shot('1440x810','tk-0',{go:'.slot-top',wait:900}).then(()=>shot('1440x810','tk-1',{go:'.slot-top'})),shot('1440x810','tk-h',{empty:true,hash:'#pay_ABC123XYZ789',go:'.printer'})]);
-await shot('1440x810','tk-p',{print:true});await b.close();console.log('pictures and the printed ticket are in '+OUT);console.log([...E].join('\n')||'no errors')})()
+await shot('1440x810','tk-p',{print:true});await b.close();console.log('pictures and the printed ticket are in '+OUT);console.log([...E].join('\n')||'no errors');process.exit(E.size?1:0)})()

@@ -36,3 +36,4 @@ if __name__=='__main__':
     print('%d of %d pages %s'%(n,k,'differ' if '--check' in sys.argv else 'written'))
     bad=[f for f in glob.glob(os.path.join(ROOT,'*.html')) if re.search(r'<link[^>]*calm\.css',open(f,encoding='utf-8').read())]
     if bad: sys.exit('calm.css would switch the animations off for everybody on: '+', '.join(map(os.path.basename,bad)))
+    if n and '--check' in sys.argv: sys.exit(1)

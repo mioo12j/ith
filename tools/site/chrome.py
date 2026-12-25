@@ -34,12 +34,12 @@ def head(p):
     o.append('<meta name="theme-color" content="%s">'%p.get('theme','#cfe6fb'))
     o.append('<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">')
     o.append('<meta property="og:type" content="website"><meta property="og:site_name" content="Inspire Talent Hub"><meta property="og:locale" content="en_IN">\n<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n<meta property="og:url" content="%s"><meta property="og:image" content="%sassets/%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">'%(t,d,url,SITE,og(p['path']),e(ALT[og(p['path'])=='og-cover.jpg'])))
-    o.append('<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>')
+    o.append(''.join(f'<link rel="preload" href="assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in ('jersey-10', 'jersey-15', 'anek-latin')))
     o.append('<link rel="stylesheet" href="assets/css/ith.css?v=%s">'%V+''.join('<link rel="stylesheet" href="assets/css/%s.css?v=%s">'%(c,V) for c in p.get('css',[])))
     o.append('<script>%s</script>'%START.replace('VER',V))
     o.append('<script src="assets/js/site.js?v=%s" defer></script>'%V)
     return '\n'.join(o)
-def brand(p): return '<a class="brand" href="./"%s aria-label="Inspire Talent Hub, home"><i class="mark"></i><span><span>Inspire</span><span>Talent Hub</span></span></a>'%cur(p,'index.html')
+def brand(p): return '<a class="brand" href="./"%s aria-label="Inspire Talent Hub, home"><i class="mark"></i><span><span>Inspire</span> <span>Talent Hub</span></span></a>'%cur(p,'index.html')
 def top(p,dark=False):
     n=''.join('<a href="%s"%s>%s</a>'%(h,cur(p,h),t) for t,h in NAV)
     return '''<a class="skip" href="#main">Skip to content</a><noscript><p class="nojs">JavaScript is off, so the parts you’d click or play with won’t respond. Everything you’d read is here.</p></noscript>

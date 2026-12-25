@@ -3,13 +3,14 @@
   const d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, ist = o => new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', ...o });
   const led = $('.led'), rows = $$('.led-rows li');
   if (led && rows.length) {
-    const more = $('.led-more'), cls = $('[data-class]'), team = $('[data-team]'), btn = $$('.filters button[data-f]'), cars = $$('[data-arena]'), all = $('.led-pick'), CUT = +led.dataset.cut || 10, AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; let cat = 'all', arena = '';
+    const more = $('.led-more'), cls = $('[data-class]'), team = $('[data-team]'), btn = $$('.filters button[data-f]'), cars = $$('button[data-arena]'), all = $('.led-pick'), CUT = +led.dataset.cut || 10, AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; let cat = 'all', arena = '';
     rows.forEach(r => { r.t = $('.nm', r).textContent; });
-    /* names roll through the alphabet before they settle */
-    const spell = (r, w) => { if (calm) return; const e = $('.nm', r), t = r.t, t0 = performance.now() + w, id = r.id2 = (r.id2 || 0) + 1; const f = n => { if (r.id2 !== id) return; const k = Math.floor((n - t0) / 13); if (k < t.length + 7) { e.textContent = [...t].map((c, i) => i < k - 6 ? c : i < k && c !== ' ' ? AZ[(i * 7 + k * 5) % 36] : i < k ? c : '\u00a0').join(''); requestAnimationFrame(f); } else e.textContent = t; }; e.textContent = '\u00a0'; requestAnimationFrame(f); };
+    /* names roll through the alphabet before they settle. What is still to come is there, only not shown, and a name keeps its height meanwhile, so nothing below it jumps */
+    const spell = (r, w, h) => { const e = $('.nm', r), t = r.t, t0 = performance.now() + w, id = r.id2 = (r.id2 || 0) + 1, on = new Text(), yet = d.createElement('span'); yet.className = 'yet'; yet.textContent = t; e.replaceChildren(on, yet); e.style.height = h + 'px'; const f = n => { if (r.id2 !== id) return; const k = Math.max(0, Math.floor((n - t0) / 13)); if (k < t.length + 7) { on.data = [...t.slice(0, k)].map((c, i) => i < k - 6 || c === ' ' ? c : AZ[(i * 7 + k * 5) % 36]).join(''); yet.textContent = t.slice(k); requestAnimationFrame(f); } else { e.textContent = t; e.style.height = ''; } }; requestAnimationFrame(f); };
     const draw = anim => {
-      const c = +(cls && cls.value) || 0, m = team ? team.value : ''; let n = 0;
-      rows.forEach(r => { const q = r.dataset, ok = (cat === 'all' || q.cat === cat) && (!arena || q.arena === arena) && (!c || (c >= +q.lo && c <= +q.hi)) && (!m || (+m >= +q.min && +m <= +q.max)); r.hidden = !ok; if (ok) { n++; r.classList.toggle('cutoff', n > CUT); if (anim && n <= CUT) spell(r, n * 45); } });
+      const c = +(cls && cls.value) || 0, m = team ? team.value : '', roll = []; let n = 0;
+      rows.forEach(r => { const q = r.dataset, ok = (cat === 'all' || q.cat === cat) && (!arena || q.arena === arena) && (!c || (c >= +q.lo && c <= +q.hi)) && (!m || (+m >= +q.min && +m <= +q.max)); r.hidden = !ok; if (ok) { n++; r.classList.toggle('cutoff', n > CUT); if (anim && n <= CUT && !calm) roll.push([r, n * 45]); } });
+      roll.forEach(([r]) => { const e = $('.nm', r); e.textContent = r.t; e.style.height = ''; }); roll.map(([r]) => $('.nm', r).offsetHeight).forEach((h, i) => spell(...roll[i], h));
       let none = $('.led-none', led); if (!n) { if (!none) { none = d.createElement('p'); none.className = 'led-none'; none.textContent = 'Nothing on this line for that class or team size. Try another carriage.'; $('.led-rows', led).after(none); } } else if (none) none.remove();
       more.hidden = n <= CUT; if (!led.classList.contains('all')) more.textContent = `Show ${n - CUT} more`; if (all) { all.hidden = !arena; }
       const live = $('.led-live', led); if (live && anim) live.textContent = `${n} competition${n === 1 ? '' : 's'} on the board`;

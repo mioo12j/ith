@@ -439,7 +439,13 @@ react, not as wallpaper.
 
 **Type.** Jersey 10 for titles, Jersey 15 for labels and numbers, Anek Latin for reading. The two pixel fonts are only
 sharp at certain sizes: Jersey 10 at multiples of 18.67 px, Jersey 15 at 27 px (24, 21 or 18 where space is tight).
-The certificate has its own fonts, and they belong to the certificate alone.
+The certificate has its own fonts, and they belong to the certificate alone. Until a font has arrived, words are
+drawn in one every device has, scaled to the same width (`Stand-in 10`, `Stand-in 15`, `Stand-in Anek` in `ith.css`), so
+nothing jumps when it does. A new font needs a new scale.
+
+**Words on 3D.** Islands are bright and busy, so words over them sit on a soft wash: `.mist` on the ride, `.dio::after` on
+inside pages, a haze under the header. Text needs a contrast of 4.5 to 1 against what is really behind it, also after you
+move a camera or change a sky.
 
 **Colour** (`:root` in `ith.css`): `--ink #12284f`, `--paper #fff8f2`, `--pink #ff9fc0`, `--rose #b8285f`, `--gold #f3b73c`,
 `--teal`, `--navy`, `--night #101237`. Text on paper is `--ink` or `--rose`; `--pink` is for blossom, never for words on white.
@@ -568,7 +574,7 @@ rewritten every time and must come out the same unless you changed `tex.py` or `
 The checks drive a real browser with [Playwright](https://playwright.dev) (Node). Nothing else is needed.
 
 ```
-node tools/check/run.js                     everything, about four minutes
+node tools/check/run.js                     everything, under four minutes on four cores
 node tools/check/run.js heads               titles, FAQ data, shared parts, prices, exam papers (seconds)
 node tools/check/run.js pages               every page: desktop, phone, reduced motion, no JavaScript
 node tools/check/run.js forms               registration and payment, results, verify, records office, the ticket
@@ -579,6 +585,7 @@ node tools/check/run.js "node tools/check/pages.js 375x812 0/4"      or any comm
 | Check | What it promises |
 |---|---|
 | `pages.js` | No script errors, nothing wider than the screen, no broken links or anchors, one `<h1>`, labels on fields, alt text, 44 px targets on a phone, nothing left invisible after scrolling, no request to anybody outside |
+| `jumps.js` | Nothing moves under the reader's eyes while a page loads (with the fonts arriving late) or is scrolled. Google calls this CLS |
 | `tickets.js` | The whole registration with the **real** payment functions and a stand-in for Razorpay, including a tampered price, a blocked window, a school order and the closing time |
 | `results.js` | Results, verify (typed, camera, photo), certificate and records office, with an invented register |
 | `study.js`, `arena.js` | Every way of studying, saved progress, printing, search, keyboard, no storage |
@@ -586,6 +593,12 @@ node tools/check/run.js "node tools/check/pages.js 375x812 0/4"      or any comm
 | `unused.py` | Files no page uses |
 
 The tests never contact Razorpay or FormSubmit, and they never read the real register: they swap it for one with made-up people. Keep it that way.
+
+For accessibility there is an outside opinion, [axe-core](https://github.com/dequelabs/axe-core) (`npm i axe-core` in a
+folder outside this repo, then run it in the page). Its one standing complaint is the header's contrast on `404.html` and
+`admin.html`: it can't see the dark picture behind it.
+
+The last line says `Everything passed`, or names the commands to look at.
 
 They can't tell you whether something looks right. After a visual change, look at it: 1440, 1024 and 375 px wide, by scrolling as a person would.
 

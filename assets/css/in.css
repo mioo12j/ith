@@ -8,8 +8,8 @@
 .dio h1 { --k: 5; margin-left: -4px; } .dio .lede { margin: 20px 0 0; max-width: 23em; color: var(--ink); font-weight: 480; font-size: clamp(19px, 1.5vw, 23px); } .dio .row { margin-top: 28px; }
 .dio.dark h1, .dio.dark .lede, .dio.dark .link { color: var(--cream); }
 /* the evening sky is too light for cream words, so it gets deeper on the side they're on */
-.dio.dusk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #4110526b 0 34%, #41105200 66%); } .dio:not(.dark) .row .link { color: var(--ink); }
-.dio.wide h1 { --k: 6; }
+.dio.dusk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#41105285, #41105270 64px, #41105200 190px), linear-gradient(90deg, #4110526b 0 34%, #41105200 66%); } .dio:not(.dark) .row .link { color: var(--ink); }
+.dio.wide h1 { --k: 6; } .dio[data-scene=camp] h1 { max-width: 5.6em; }
 .flat .view { display: none; } .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%; } 
 /* a page without an island: big type on a strip of blossom */
 .plain { position: relative; padding: clamp(130px, 21vh, 210px) 0 230px; background: linear-gradient(#f3cfdd, #fbe9ee 70%, #fdf0ee); overflow: clip; } .plain h1 { --k: 5; } .plain .lede { color: var(--ink); font-weight: 480; } .plain .trees { position: absolute; left: 0; right: 0; bottom: 40px; height: 200px; background: url(../art/trees.webp) 0 100% / auto 200px repeat-x; } .plain .who { position: absolute; right: max(var(--pad), calc(50% - 560px)); bottom: 44px; height: clamp(120px, 21vw, 230px); width: auto; z-index: 1; }
