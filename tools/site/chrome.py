@@ -4,7 +4,7 @@
 
 Pages are ordinary HTML files. Edit the words in them directly; only the bits
 between <!--chrome:x--> and <!--/chrome:x--> are looked after from here."""
-import html,re
+import os,html,re
 SITE='https://inspiretalenthub.in/'
 V='1'                                   # raise this when the css or js changes, so browsers fetch it again
 LINES=[
@@ -21,6 +21,8 @@ START='''(d=>{const r=d.documentElement;r.classList.add('js');try{const p=JSON.p
 SWITCHES='<div class="switches"><button type="button" role="switch" aria-checked="false" data-pref="calm"><i></i>Less movement</button><button type="button" role="switch" aria-checked="false" data-pref="plain"><i></i>Plainer letters</button></div>'
 e=lambda s: html.escape(s,quote=True)
 def cur(p,h): return ' aria-current="page"' if p==h else ''
+def og(path):
+    n='og/%s.jpg'%path.replace('.html','').lower(); return n if os.path.exists(os.path.join(os.path.dirname(__file__),'..','..','assets',n)) else 'og-cover.jpg'
 def head(p):
     """p: dict(path,title,desc,robots,ld,css,js,pre,type)"""
     url=SITE+('' if p['path']=='index.html' else p.get('canon',p['path'])); t,d=e(p['title']),e(p['desc']); o=[]
@@ -30,7 +32,7 @@ def head(p):
     if 'noindex' not in p.get('robots',''): o.append('<link rel="canonical" href="%s">'%url)
     o.append('<meta name="theme-color" content="%s">'%p.get('theme','#cfe6fb'))
     o.append('<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">')
-    o.append('<meta property="og:type" content="website"><meta property="og:site_name" content="Inspire Talent Hub"><meta property="og:locale" content="en_IN">\n<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n<meta property="og:url" content="%s"><meta property="og:image" content="%sassets/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Blossom Express crossing a blocky island of cherry trees, with the words Your talent is going places">\n<meta name="twitter:card" content="summary_large_image">'%(t,d,url,SITE))
+    o.append('<meta property="og:type" content="website"><meta property="og:site_name" content="Inspire Talent Hub"><meta property="og:locale" content="en_IN">\n<meta property="og:title" content="%s"><meta property="og:description" content="%s">\n<meta property="og:url" content="%s"><meta property="og:image" content="%sassets/%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A blocky island of cherry trees, seen from the Blossom Express">\n<meta name="twitter:card" content="summary_large_image">'%(t,d,url,SITE,og(p['path'])))
     o.append('<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>')
     o.append('<link rel="stylesheet" href="assets/css/ith.css?v=%s">'%V+''.join('<link rel="stylesheet" href="assets/css/%s.css?v=%s">'%(c,V) for c in p.get('css',[])))
     o.append('<script>%s</script>'%START.replace('VER',V))

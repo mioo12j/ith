@@ -5,6 +5,9 @@ html.calm.js .r, html.calm.js .blk i { opacity: 1; transform: none; }
 html.calm.js .cut { clip-path: none; }
 html.calm.js .rack button { clip-path: none; }
 html.calm.js .train, html.calm.js .train.b { transform: none; }
+html.calm .lights, html.calm .signs li, html.calm .marq::before, html.calm .marq::after, html.calm .yay .win .b, html.calm .got li.new, html.calm .seats .car i.on, html.calm .tk.hit { animation: none; }
+html.calm .tk.hit { box-shadow: 0 0 0 8px var(--gold); }
+html.calm .booth { transition: none !important; }
 html.calm.js .chat img, html.calm.js .chat blockquote { opacity: 1; translate: none; scale: 1; }
 html.calm.js .next .loco { transform: none; }
 html.calm .petals { display: none; }

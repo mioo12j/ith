@@ -169,4 +169,4 @@ small, .small { font-size: 15.5px; line-height: 1.55; }
   .crew img { height: 68px; } .crew .fly img { height: 38px; } .ground { margin-top: 122px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; } .js .r, .js .blk i { opacity: 1; transform: none; } .js .cut { clip-path: none; } }
-@media print { .top, .ground, .map, .skip, canvas { display: none !important; } body { background: #fff; } .js .r, .js .blk i { opacity: 1 !important; transform: none !important; } .js .cut { clip-path: none !important; } }
+@media print { .top, .ground, .map, .skip, canvas { display: none !important; } html, body { background: #fff !important; } .js .r, .js .blk i { opacity: 1 !important; transform: none !important; } .js .cut { clip-path: none !important; } }

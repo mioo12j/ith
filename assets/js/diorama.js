@@ -47,7 +47,7 @@ export async function stage(box) {
     const v = box.dataset, view = {}; for (const k of ['yaw', 'pitch', 'w', 'tw', 'sx', 'y']) if (v[k]) view[k] = +v[k];
     const y = new Diorama(cv, { base: 'assets/world/' }); y.o.look = { env: v.env, cast: v.cast, view }; dio = y; y.reduced = calm; y.touch = matchMedia('(hover: none)').matches;
     const tick = () => { if (busy) return; busy = true; requestAnimationFrame(function f(now) { if (!on || d.hidden || !dio) { busy = false; return; } y.frame(now); if (calm && y.t > 0 && Object.keys(y.ps).length === Object.keys(y.q.cast).length && (y.stop = (y.stop || 0) + 1) > 20) { busy = false; return; } requestAnimationFrame(f); }); };
-    const scroll = () => { const h = box.offsetHeight, s = scrollY; y.goal = clamp(s / h); const o = s < h + 40; if (o !== on) { on = o; cv.parentNode.classList.toggle('gone', !o); if (o) tick(); } };
+    const scroll = () => { const h = box.offsetHeight, s = scrollY; y.goal = clamp(s / h); const o = h > 0 && s < h + 40; if (o !== on) { on = o; cv.parentNode.classList.toggle('gone', !o); if (o) tick(); } };
     y.o.onready = () => { root.classList.add('gl'); box.classList.add('on'); y.resize(); scroll(); tick(); }; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });
     addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', () => { y.resize(); y.stop = 0; tick(); }); d.addEventListener('visibilitychange', () => { if (!d.hidden) tick(); });
     addEventListener('apart', e => { y.pull = e.detail; y.stop = 0; tick(); });
