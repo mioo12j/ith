@@ -1,0 +1,28 @@
+// The checks. They need Playwright (npm i -g playwright, or have it on NODE_PATH); the site itself needs nothing.
+//
+//   node tools/check/run.js                    everything, a few at a time (about five minutes)
+//   node tools/check/run.js pages              one group: pages, forms, study, prices
+//   node tools/check/run.js "node ..." "..."   any commands, side by side
+//
+// The site is served on http://localhost:8099 while they run, the way Cloudflare Pages serves it, and at no other time.
+const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process'), R = path.join(__dirname, '..', '..');
+const parts = (size, mode = '') => [0, 1, 2, 3].map(i => `node tools/check/pages.js ${size} ${i}/4 ${mode}`.trim());
+const GROUPS = {
+  heads: [['python3 tools/check/heads.py', 'python3 tools/site/stamp.py --check', 'node tools/check-prices.mjs', 'node tools/site/check-papers.mjs 1']],
+  pages: [parts('1440x900'), parts('375x812'), parts('375x812', 'calm'), parts('1440x900', 'nojs')],
+  forms: [['node tools/check/tickets.js', 'node tools/check/results.js', 'node tools/check/ticket.js']],
+  study: [["node tools/check/study.js 'routes|turning|tools|cards|match|home'", "node tools/check/study.js 'test|paper|offline|plain|phone'"], ['node tools/check/arena.js']],
+};
+const T = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2', bin: 'application/octet-stream', xml: 'application/xml', txt: 'text/plain; charset=utf-8', pdf: 'application/pdf' };
+const S = http.createServer((q, r) => {
+  let u; try { u = decodeURIComponent(q.url.split(/[?#]/)[0]); } catch { r.writeHead(400); return r.end(); }
+  let f = path.normalize(path.join(R, u)); if (!f.startsWith(R)) { r.writeHead(403); return r.end(); }
+  if (u.endsWith('/')) f = path.join(f, 'index.html'); if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
+  fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': e ? T.html : T[f.split('.').pop()] || T.bin, 'cache-control': 'no-store' }); r.end(e ? fs.readFileSync(path.join(R, '404.html')) : d); });
+});
+S.on('error', e => { console.log('Port 8099:', e.message); process.exit(1); });
+S.listen(8099, async () => {
+  const a = process.argv.slice(2), named = a.length && a.every(x => GROUPS[x]), sets = !a.length ? Object.values(GROUPS).flat() : named ? a.flatMap(x => GROUPS[x]) : [a]; let bad = 0;
+  for (const L of sets) await Promise.all(L.map(c => new Promise(done => { const p = spawn('sh', ['-c', c], { cwd: R }); let s = ''; p.stdout.on('data', d => s += d); p.stderr.on('data', d => s += d); p.on('close', n => { if (n) bad++; const quiet = s.split('\n').filter(l => !/^ok\b/.test(l)).join('\n').trim(); console.log(`$ ${c}\n${quiet}${n ? '\n(exit ' + n + ')' : ''}\n`); done(); }); })));
+  S.close(); process.exit(bad ? 1 : 0);
+});

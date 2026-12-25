@@ -12,3 +12,13 @@
   X-Robots-Tag: noindex
 /assets/felicitation.jpg
   X-Robots-Tag: all
+
+# The 3D islands, pixel art and fonts hardly ever change. Browsers may reuse them
+# for a day, then refresh them in the background. After re-baking an island, people
+# who visited yesterday can see the old one for up to a day.
+/assets/world/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/art/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
