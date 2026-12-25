@@ -93,7 +93,7 @@ html.dark .top,.top.on-dark{color:var(--cream)}html.dark .pair .x{color:#e7988b}
 .bq.thud .uf,.bq.thud .ub{animation:thud .5s var(--e)}@keyframes thud{30%{transform:translateY(3px) rotate(-1.2deg)}65%{transform:rotate(.8deg)}}
 
 /* ---- the foot: kraft paper, sewn on ---- */
-.foot{position:relative;z-index:4;padding:5.5rem 0 2.4rem;background:var(--tile) var(--grain),var(--kraft);background-blend-mode:multiply;color:#1f1409}
+.foot{position:relative;z-index:4;overflow-x:clip;padding:5.5rem 0 2.4rem;background:var(--tile) var(--grain),var(--kraft);background-blend-mode:multiply;color:#1f1409}
 .foot::before{content:"";position:absolute;left:0;right:0;top:1.2rem;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 15px,transparent 15px 24px);opacity:.9;filter:drop-shadow(0 1px 0 rgba(60,20,10,.5))}
 .foot .in{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:2.5rem 4vw;align-items:start}
 .foot .em{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.2rem}.foot .em img{height:6.4rem;width:auto;filter:drop-shadow(0 5px 5px rgba(66,38,12,.4))}.foot .em span{font:400 2rem/1 var(--fell)}

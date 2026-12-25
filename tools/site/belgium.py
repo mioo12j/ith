@@ -127,7 +127,11 @@ BED=[('impossible-bouquet',.80,-4),('a-thousand-flowers',.62,3),('one-page-two-w
 def names(): return '<ul class="names">'+''.join(f'<li><a href="#{c["id"]}" data-id="{c["id"]}">{E(c["name"])}</a></li>' for c in programme()['C'])+'</ul>'
 def bed():
     C={c['id']:c for c in programme()['C']}; return '<div class="bed" aria-hidden="true">'+''.join('<a href="#%s" data-id="%s" tabindex="-1" style="--x:%.3f;--h:%s;--r:%s;--rt:%s;--i:%d;--g:%.2f">%s</a>'%(I,I,.068+j*.868/13,h,r,FL[C[I]['flower']][2],(j*5)%14,.7+h*.8,flower(C[I]['flower']).replace('loading="lazy" ','')) for j,(I,h,r) in enumerate(BED))+'</div>'
-MADE={'houses':houses,'names':names,'bed':bed}
+def rooms():
+    import belgium_street as S; return S.rooms({c['id']:c['name'] for c in programme()['C']})
+def strip():
+    import belgium_street as S; return S.strip()
+MADE={'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip}
 def stamp(p):
     f=os.path.join(DIR,p+'.html'); s=old=open(f,encoding='utf-8').read()
     for k,fn in (('head',head),('top',top),('foot',foot)):
