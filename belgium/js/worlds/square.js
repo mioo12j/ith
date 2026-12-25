@@ -32,12 +32,18 @@ void main(){ int c=gl_VertexID&3; vec2 q=vec2((c==1||c==2)?1.:-1.,c>1?1.:-1.); v
 const FF = LIGHT + NOISE + `uniform sampler2D uPap,uTex; in vec3 vP,vN; in vec2 vT,vQ; in vec4 vS; flat in vec3 vC; flat in float vF; out vec4 o;
 void main(){ vec4 t=texture(uTex,vT); float a=t.a, g=texture(uPap,vP.xz*2.3+vQ*.05).r; float sh=vF>.5?0.:textureLod(uTex,vT+vec2(-.014,-.026)*vec2(.4,1.),3.2).a*.55*smoothstep(1.,.80,max(abs(vQ.x),abs(vQ.y))); if(max(a,sh)<.02) discard; vec3 N=normalize(vN); if(vF>.5&&!gl_FrontFacing) N=-N; float nl=max(dot(N,uL),0.), s=shade(vS); vec3 al=vC*vC*(1.+(g-.5)*.5); al*=mix(.72,1.05,smoothstep(1.,.1,length(vQ))); al=mix(al,vec3(.012,.009,.007),(1.-t.r)*.86); vec3 x=al*(mix(uAg,uAs,.8)+uLc*(.30+.70*nl)*mix(.46,1.,s))*1.06; float A=max(a,sh); o=vec4(mix(vec3(.20,.14,.09),sqrt(max(x,0.)),a/max(A,.01)),A); }`;
 
-export default {
-  need: [...Kit.need], turn: 0, thread: 1, floor: .012,
-  build(E) { const K = this.k = new Kit(E), v = [], id = []; const put = (x, z, s, c, birth, rot, tile, seed) => { const b = v.length / 8; for (let i = 0; i < 4; i++) v.push(x, z, s, c, birth, rot, tile, seed); id.push(b, b + 1, b + 2, b, b + 2, b + 3); };
+/* the carpet by itself: the confirmation page lays it too */
+export const carpet = {
+  sow(w, E) { const v = [], id = []; const put = (x, z, s, c, birth, rot, tile, seed) => { const b = v.length / 8; for (let i = 0; i < 4; i++) v.push(x, z, s, c, birth, rot, tile, seed); id.push(b, b + 1, b + 2, b, b + 2, b + 3); };
     let n = 0; for (let r = .345; r < 1.60; r += r > 1.48 ? .09 : .074) { const m = Math.round(TAU * r / (r > 1.48 ? .072 : .078) / 12) * 12, day = Math.min(9, Math.floor((r - .34) / 1.18 * 10)); for (let i = 0; i < m; i++) { const a = (i + (n % 2) * .5) / m * TAU + (rnd(i, n) - .5) * .02, q = rnd(i * 3.1, n + 5), R = r + (rnd(i, n + 9) - .5) * .014, [c, k, s] = pick(a, r, q); const leaf = k === 6; put(Math.sin(a) * R, -Math.cos(a) * R, s * (.94 + .14 * q), c, .028 + day * .0235 + rnd(i, n + 2) * .018, leaf ? Math.PI + a + (r < .42 ? 0 : (q - .5) * .8) : q * TAU, k, rnd(i, n + 3)); } n++; }
     for (let i = 0; i < 54; i++) put((rnd(i, 21) - .5) * 5.4, (rnd(i, 22) - .5) * 3.8 + .3, .030 + .018 * rnd(i, 23), [4, 0, 8, 1, 9, 4][i % 6], -1, 0, 8, rnd(i, 24));
-    this.fm = E.mesh(v, id); this.fp = E.program('carpet', FV, FF); this.ft = blossoms(E, E.small ? 128 : 224); this.pal = PAL.flatMap(h => hex(h));
+    w.fm = E.mesh(v, id); w.fp = E.program('carpet', FV, FF); w.ft = blossoms(E, E.small ? 128 : 224); w.pal = PAL.flatMap(h => hex(h)); },
+  draw(w, E, uT, uTm, uDrift) { E.add({fn: () => E.pass(w.fp, {uPap: E.tex('paper'), uTex: w.ft, uT, uTm, uDrift, uPal: w.pal}, w.fm, {depth: true, nowrite: true, blend: true})}); }
+};
+
+export default {
+  need: [...Kit.need], turn: 0, thread: 1, floor: .012,
+  build(E) { const K = this.k = new Kit(E); carpet.sow(this, E);
     this.hs = PLACE.map(p => house(K, p.i, Burin));
     /* the nest: twigs in three colours, then the thread */
     const twig = (i, k) => { const P = [], a0 = rnd(i, k) * TAU, len = 1.1 + 1.7 * rnd(i, k + 1), lift = rnd(i, k + 2), y0 = .02 + .17 * lift, r0 = NR * (.66 + .40 * Math.sqrt(lift)) + (rnd(i, k + 3) - .5) * .04, out = rnd(i, k + 4) > .74 ? .11 : .02, n = 16; for (let j = 0; j <= n; j++) { const u = j / n, a = a0 + len * (u - .5) * (i % 2 ? 1 : -1), r = r0 + out * Math.pow(Math.abs(u * 2 - 1), 3) + .012 * Math.sin(u * 17 + i); P.push([Math.sin(a) * r, y0 + .035 * Math.sin(u * 5 + i * 2.1) + out * .35 * Math.pow(u, 4), Math.cos(a) * r]); } return P; };
@@ -59,7 +65,7 @@ export default {
     /* flags */
     const fl = back(prog(t, .425, .49)) * (1 - gh); if (fl > .01) { const m = M.T(0, (1 - Math.min(1, fl)) * .5, 0), op = clamp(fl); K.ropesDraw(this.linem, .010, {op}); if (op > .5) this.flags.forEach((f, i) => K.sheet({mesh: f.m, m: M.chain(m, M.T(0, 0, .004 * Math.sin(T * 1.7 + i))), paper: f.c, gr: K.gr(.6), cast: false, op})); }
     /* the carpet */
-    E.add({fn: () => E.pass(this.fp, {uPap: E.tex('paper'), uTex: this.ft, uT: t, uTm: T, uDrift: step(t, .40, .55), uPal: this.pal}, this.fm, {depth: true, nowrite: true, blend: true})});
+    carpet.draw(this, E, t, T, step(t, .40, .55));
     /* the nest */
     const g = prog(t, .462, .64); if (g > 0) { ['6b4d34', '9a7850', 'b89a68'].forEach((c, k) => K.ropesDraw(this.tw[k], k ? .011 : .014, {color: c, grow: g * 1.15 * (E.small ? 34 : 58)})); const w = prog(t, .478, .625), n = Math.floor(w * 300); K.ropesDraw(this.red, .0165, {grow: w}); if (w > 0 && w < 1 && S.beak) K.rope('weave', K.hang(this.tl[n], S.beak, .03, 14, .012, T), .0165); K.disc && K.sheet({mesh: K.disc(41), m: M.chain(M.T(0, .035, 0), M.X(-Math.PI / 2), M.S(NR * .74)), paper: '5d4531', gr: K.gr(.5), cast: false, op: step(g, .05, .3)}); }
     /* the second bird */

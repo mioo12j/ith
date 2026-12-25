@@ -47,6 +47,13 @@ i,em,cite{font-style:italic}
 .lnk{border:0;background:none;padding:.35em 0;font:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:.2em}
 .row{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
 
+/* ---- going to another page: the top sheet is taken off the pile ---- */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
+::view-transition{background:#cbb588}::view-transition-group(root),::view-transition-group(letter){animation-duration:.72s;animation-timing-function:cubic-bezier(.55,.05,.25,1)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.72s;animation-timing-function:cubic-bezier(.62,.02,.3,1);animation-fill-mode:both}
+::view-transition-old(root){z-index:2;transform-origin:30% 0;animation-name:sheet-off;box-shadow:0 12px 44px rgba(66,42,18,.6)}::view-transition-new(root){animation-name:sheet-under}
+@keyframes sheet-off{to{transform:translateY(-106%) rotate(-1.6deg)}}@keyframes sheet-under{from{filter:brightness(.74)}}}
+
 /* ---- the top of every page ---- */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:1.6rem;padding:.85rem var(--pad) .7rem;color:var(--ink);transition:transform .45s var(--e),color .5s;pointer-events:none}
 html:not(.js) .top{position:absolute;top:2.8rem}.top>*{pointer-events:auto}.top.up{transform:translateY(-110%)}
@@ -76,6 +83,14 @@ html.dark .top,.top.on-dark{color:var(--cream)}html.dark .pair .x{color:#e7988b}
 .fold li a:hover,.fold li a[aria-current]{color:var(--red)}
 .fold .sm li a{font-size:1.2rem}.fold .sm ul{grid-template-columns:1fr 1fr;gap:.1rem 1rem}
 .fold .un{margin-bottom:auto}
+
+/* ---- the vase and what stands in it (js/vase.js) ---- */
+.bq{position:relative;width:var(--w,10rem);aspect-ratio:1/1.62;--ur:50%}
+.bq .ub,.bq .uf{position:absolute;left:25%;bottom:0;width:50%;height:auto}.bq .uf{z-index:12;filter:drop-shadow(5px 6px 5px rgba(66,42,18,.28))}.bq .ub{z-index:0}
+.bq .fw{position:absolute;bottom:31%;height:auto;max-width:none;transform:rotate(var(--a)) scale(.2) translateY(18%);opacity:0;transition:transform .8s cubic-bezier(.2,1.6,.4,1),opacity .2s;filter:drop-shadow(3px 4px 2px rgba(66,42,18,.24))}
+.bq .fw.in{transform:rotate(var(--a));opacity:1;animation:lean 6.5s ease-in-out calc(var(--s)*-6s) infinite alternate}.bq .fw.now{transition:none}.bq .fw.out{transform:rotate(var(--a)) translateY(-30%) scale(.9);opacity:0;transition:transform .4s,opacity .35s}
+@keyframes lean{from{rotate:-1.3deg}to{rotate:1.5deg}}
+.bq.thud .uf,.bq.thud .ub{animation:thud .5s var(--e)}@keyframes thud{30%{transform:translateY(3px) rotate(-1.2deg)}65%{transform:rotate(.8deg)}}
 
 /* ---- the foot: kraft paper, sewn on ---- */
 .foot{position:relative;z-index:4;padding:5.5rem 0 2.4rem;background:var(--tile) var(--grain),var(--kraft);background-blend-mode:multiply;color:#1f1409}
@@ -169,6 +184,7 @@ html.dark .top,.top.on-dark{color:var(--cream)}html.dark .pair .x{color:#e7988b}
 }
 @media(max-width:520px){.hero-t .row,.beat.end .row{flex-wrap:nowrap;gap:.7rem}.beat .hero-t .btn,.beat .row .btn{padding-inline:.95rem;font-size:1.02rem}.hero-t .lnk{font-size:1.02rem}.fold .sm ul{grid-template-columns:1fr}.foot .in{grid-template-columns:1fr}.vase-b span:not(.vh){display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+@media(prefers-reduced-motion:reduce){.bq .fw.in{animation:none}}
 @media print{.top,.foot,.helm,.knots,.stage,.skip{display:none!important}body{background:#fff}}
 
 /* the title is real text until the stage has set the same letters in the same place */

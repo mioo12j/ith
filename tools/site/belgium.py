@@ -25,7 +25,7 @@ PAGES={
  'credits':('Whose pictures these are: The Curiosity Exchange','Every engraving, painting, lace and flower on these pages, where it is kept, and who made it.','Credits','#eadcbc'),
 }
 # css files and script of a page, next to belgium.css and site.js
-OWN={'competitions':(['pick'],'pick')}
+OWN={'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept')}
 MENU=['competitions','collaboration','field-guide','stories']; SMALL=['rules','questions','credits','index']
 E=html.escape
 def url(p): return './' if p=='index' else p
