@@ -17,6 +17,10 @@ html.calm.js .coach { transform: none; }
 html.calm.js .hangers li { animation: none; }
 html.calm.js .comic li::before { display: none; }
 html.calm.js .comic .bub { transform: none; }
+html.calm .flip { transition: none; }
+html.calm.js .open .cert-viewport, html.calm.js .open .rod.low, html.calm .crew-l img, html.calm .won .crew-l .a, html.calm .won .crew-l .b, html.calm .sky i, html.calm .pile li, html.calm.js .cmp.in .off, html.calm .cab.look .dr, html.calm .scan-v::after { animation: none; }
+html.calm.js .cmp dl::after, html.calm.js .cmp .off::before { opacity: 1; animation: none; }
+html.calm .dr .face, html.calm .dr .files, html.calm .dr.odd img, html.calm .leaf { transition: none; }
 html.calm.js .brolly .um, html.calm.js .pop img { transform: none; }
 html.calm.js .pop img.flip { transform: scaleX(-1); }
 html.calm.js .brolly .ic, html.calm.js .rub { opacity: 1; }

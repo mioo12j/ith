@@ -48,9 +48,11 @@ export async function stage(box) {
     const y = new Diorama(cv, { base: 'assets/world/' }); y.o.look = { env: v.env, cast: v.cast, view }; dio = y; y.reduced = calm; y.touch = matchMedia('(hover: none)').matches;
     const tick = () => { if (busy) return; busy = true; requestAnimationFrame(function f(now) { if (!on || d.hidden || !dio) { busy = false; return; } y.frame(now); if (calm && y.t > 0 && Object.keys(y.ps).length === Object.keys(y.q.cast).length && (y.stop = (y.stop || 0) + 1) > 20) { busy = false; return; } requestAnimationFrame(f); }); };
     const scroll = () => { const h = box.offsetHeight, s = scrollY; y.goal = clamp(s / h); const o = h > 0 && s < h + 40; if (o !== on) { on = o; cv.parentNode.classList.toggle('gone', !o); if (o) tick(); } };
-    y.o.onready = () => { root.classList.add('gl'); box.classList.add('on'); y.resize(); scroll(); tick(); }; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });
+    y.o.onready = () => { if (v.cue) { y.cue = v.cue; y.cueAt = y.t + 1.3; } root.classList.add('gl'); box.classList.add('on'); y.resize(); scroll(); tick(); }; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });
     addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', () => { y.resize(); y.stop = 0; tick(); }); d.addEventListener('visibilitychange', () => { if (!d.hidden) tick(); });
     addEventListener('apart', e => { y.pull = e.detail; y.stop = 0; tick(); });
+    /* something happened on the page: a certificate was found, or it wasn't */
+    addEventListener('cue', e => { if (!y.ready) return; y.cue = e.detail; y.cueAt = y.t; y.stop = 0; tick(); });
     addEventListener('pointermove', e => { if (e.pointerType !== 'touch') y.point(e.clientX / innerWidth, e.clientY / innerHeight); }, { passive: true });
     const SAY = { orin: ['Look far. Start small.', 'I can see your stop from here.'], pip: ['Hello! Yes, you!', 'Come on, this way.'], moss: ['I read it twice. It checks out.', 'Slow is fine. Stopping isn’t.'], sol: ['Express delivery!', 'Bzzz.'], coon: ['Is that snack for everyone?', 'Again! Again!'], cub: ['…hi.', 'Five more minutes.'] }, n = {};
     box.addEventListener('click', e => { if (e.target.closest('a, button, input, select')) return; const r = y.tap(e.clientX / innerWidth, e.clientY / innerHeight); if (!r || !window.ITHSay) return; const p = y.where(r); ITHSay(SAY[r][n[r] = ((n[r] ?? -1) + 1) % SAY[r].length], p[0] * innerWidth, p[1] * innerHeight); });

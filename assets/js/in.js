@@ -3,7 +3,7 @@
   const d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
   /* letters drop in one after another; the plain words stay in the page for readers */
-  if (!calm) $$('.dio h1, .plain h1, [data-blk]').forEach(h => { h.querySelectorAll('br').forEach(b => b.replaceWith(' \u0001 ')); const words = h.textContent.trim().split(/\s+/), say = d.createElement('span'), show = d.createElement('span'); say.className = 'vh'; say.textContent = words.filter(w => w !== '\u0001').join(' '); show.setAttribute('aria-hidden', 'true'); let k = 0; words.forEach((w, i) => { if (w === '\u0001') { show.append(d.createElement('br')); return; } const s = d.createElement('span'); s.className = 'blk'; for (const c of w) { const b = d.createElement('i'); b.textContent = c; b.style.setProperty('--c', ++k); b.style.setProperty('--a', (k * 7 % 3 ? k * 5 % 4 ? -5 : 11 : -14) + 'deg'); s.append(b); } if (i) show.append(' '); show.append(s); }); h.replaceChildren(say, show); });
+  const blocks = h => { h.querySelectorAll('br').forEach(b => b.replaceWith(' \u0001 ')); const words = h.textContent.trim().split(/\s+/), say = d.createElement('span'), show = d.createElement('span'); say.className = 'vh'; say.textContent = words.filter(w => w !== '\u0001').join(' '); show.setAttribute('aria-hidden', 'true'); let k = 0; words.forEach((w, i) => { if (w === '\u0001') { show.append(d.createElement('br')); return; } const s = d.createElement('span'); s.className = 'blk'; for (const c of w) { const b = d.createElement('i'); b.textContent = c; b.style.setProperty('--c', ++k); b.style.setProperty('--a', (k * 7 % 3 ? k * 5 % 4 ? -5 : 11 : -14) + 'deg'); s.append(b); } if (i) show.append(' '); show.append(s); }); h.replaceChildren(say, show); }; window.ITHBlocks = h => calm || blocks(h); if (!calm) $$('.dio h1, .plain h1, [data-blk]').forEach(blocks);
 
   /* the rail */
   const paper = $('.paper'), marks = $$('[data-stop]'); let rail, car, stops = [];
@@ -17,9 +17,9 @@
   /* the header takes its colours from whatever is under it */
   const bar = $('.top');
   if (bar && 'IntersectionObserver' in window) {
-    const near = new Set(), tone = () => { let hit; near.forEach(e => { const r = e.getBoundingClientRect(); if (!hit || (r.top <= 40 && r.bottom > 40)) hit = e; }); if (hit) bar.classList.toggle('on-dark', hit.matches('.dio.dark, .sec.dark, .sec.earth, .pond, .mine, .night-room')); };
+    const near = new Set(), tone = () => { let hit; near.forEach(e => { const r = e.getBoundingClientRect(); if (!hit || (r.top <= 40 && r.bottom > 40)) hit = e; }); if (hit) bar.classList.toggle('on-dark', hit.matches('.dio.dark, .sec.dark, .sec.earth, .pond, .mine, .night-room, .gate')); };
     const io = new IntersectionObserver(L => { L.forEach(x => near[x.isIntersecting ? 'add' : 'delete'](x.target)); tone(); }, { rootMargin: '-3% 0px -92% 0px' });
-    $$('.dio, .plain, .sec, .pond, .next').forEach(e => io.observe(e));
+    $$('.dio, .plain, .sec, .pond, .next, .gate, .adm-top').forEach(e => io.observe(e));
   }
   const full = [...trips.map(o => o.t), ...$$('.pond, .coach-bay')], K = { far: .25, near: .6, turf: 1, rails: 1, soil: 1, turf2: 1 };
 

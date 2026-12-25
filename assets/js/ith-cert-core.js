@@ -111,6 +111,8 @@
       resultStatus: String(r.resultStatus || r.result || 'Participant').trim(),
       rank: String(r.rank || '').trim(),
       issueDate: String(r.issueDate || r.date || '').trim(),
+      // which event this certificate belongs to; empty means the event named in the dataset's meta
+      eventName: String(r.eventName || '').trim(),
       certificateAvailable: bool(r.certificateAvailable !== undefined ? r.certificateAvailable : r.certificate, true)
     };
     return rec;
@@ -225,6 +227,7 @@
     participationstatus: 'participationStatus', 'participation status': 'participationStatus', status: 'participationStatus',
     resultstatus: 'resultStatus', result: 'resultStatus', 'result status': 'resultStatus',
     rank: 'rank', position: 'rank',
+    eventname: 'eventName', 'event name': 'eventName',
     issuedate: 'issueDate', date: 'issueDate', 'issue date': 'issueDate',
     certificateavailable: 'certificateAvailable', certificate: 'certificateAvailable', 'certificate available': 'certificateAvailable'
   };
