@@ -69,7 +69,7 @@ html:not(.js) .top{position:absolute;top:2.8rem}.top>*{pointer-events:auto}.top.
 @keyframes pop{30%{transform:translateY(-7px) rotate(-9deg) scale(1.16)}60%{transform:rotate(6deg)}}
 .menu-b svg{width:1.55rem;height:1rem}
 html.dark .top,.top.on-dark{color:var(--cream)}html.dark .pair .x{color:#e7988b}
-.top.paper::before{content:"";position:absolute;inset:0 0 -9px;z-index:-1;background:var(--tile) var(--grain),var(--buff);background-blend-mode:multiply;filter:drop-shadow(0 6px 8px rgba(66,42,18,.22));clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),92% calc(100% - 2px),83% calc(100% - 7px),71% calc(100% - 3px),60% calc(100% - 6px),49% calc(100% - 1px),38% calc(100% - 6px),27% calc(100% - 3px),15% calc(100% - 7px),6% calc(100% - 2px),0 calc(100% - 5px))}
+.top.paper::before,.herdp .top::before{content:"";position:absolute;inset:0 0 -9px;z-index:-1;background:var(--tile) var(--grain),var(--buff);background-blend-mode:multiply;filter:drop-shadow(0 6px 8px rgba(66,42,18,.22));clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),92% calc(100% - 2px),83% calc(100% - 7px),71% calc(100% - 3px),60% calc(100% - 6px),49% calc(100% - 1px),38% calc(100% - 6px),27% calc(100% - 3px),15% calc(100% - 7px),6% calc(100% - 2px),0 calc(100% - 5px))}
 
 /* ---- the menu: a sheet that unfolds ---- */
 .fold{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(100%,33rem);max-width:none;background:none;color:var(--ink);overflow:visible;perspective:1700px}
