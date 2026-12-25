@@ -1,5 +1,5 @@
 /* Internal coverage report generator for a chapter question bank.
- * Usage: node coverage_report.js
+ * Usage: node data/coverage/_coverage_report.js [content key]
  * Loads the qbank files, then reports for the target chapter:
  *   - counts by type
  *   - difficulty distribution (foundational / intermediate / advanced)
@@ -9,10 +9,12 @@
  *   - Gold-Standard pass/fail summary against target ranges.
  */
 global.window = {};
-var files = ['', 'b', 'c', 'd', 'e', 'f'].map(function (x) { return '/home/user/ith/data/qbank-science-10' + x + '.js'; });
-files.push('/home/user/ith/data/qbank-science-10-cre-ext1.js');
-files.push('/home/user/ith/data/qbank-science-10-cre-ext2.js');
-files.push('/home/user/ith/data/qbank-science-10-cre-ext3.js');
+// the copies the pages load
+var DATA = require('path').join(__dirname, '..', '..', 'assets', 'official', 'data', 'qbank-science-10');
+var files = ['', 'b', 'c', 'd', 'e', 'f'].map(function (x) { return DATA + x + '.js'; });
+files.push(DATA + '-cre-ext1.js');
+files.push(DATA + '-cre-ext2.js');
+files.push(DATA + '-cre-ext3.js');
 files.forEach(function (f) { require(f); });
 
 var KEY = process.argv[2] || 'cbse|10|science|chemical-reactions-and-equations';

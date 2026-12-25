@@ -13,6 +13,14 @@
 /assets/felicitation.jpg
   X-Robots-Tag: all
 
+# Working files and the certificate register stay out of search results.
+/docs/*
+  X-Robots-Tag: noindex
+/tools/*
+  X-Robots-Tag: noindex
+/data/*
+  X-Robots-Tag: noindex
+
 # The 3D islands, pixel art and fonts hardly ever change. Browsers may reuse them
 # for a day, then refresh them in the background. After re-baking an island, people
 # who visited yesterday can see the old one for up to a day.

@@ -1,172 +1,123 @@
-# Inspire Talent Hub — Engineering & Product Handbook
+# Inspire Talent Hub: engineering and product handbook
 
-> **Read this first.** This document is the single source of truth for the entire
-> Inspire Talent Hub platform. It is written for a person or an AI agent arriving
-> with **zero prior context** — no memory of previous conversations, no knowledge
-> of the codebase. If you read this document top to bottom, you should understand
-> what this product is, why it exists, how every part of it works, which file does
-> what, what the rules are, and where the traps are.
+> **Read this first.** It is written for a person or an AI agent who arrives knowing nothing about this
+> repository. Read from the top and you will know what the product is, how each part works, which file does
+> what, which rules matter and where the traps are.
 >
-> It documents the **whole software**, not only the code: the product, the
-> content model, the operational workflows, the conventions, and the reasoning
-> behind the important decisions.
+> **Checked against the code:** December 2026, after the rebuild around the Blossom Express.
+> **Repository:** `mioo12j/ith`
 >
-> **Last verified against the codebase:** August 2026.
-> **Repository:** `mioo12j/ith` · **Working branch:** `claude/audit-incremental-improvements-xfe5bj`
+> The whole repository is published with the site, this file included. Don't write anything here that you
+> wouldn't put on a page: no names of students, no certificate IDs, no keys.
 
----
+## Contents
 
-## Table of contents
-
-1. [What this product is](#1-what-this-product-is)
-2. [Current operational status](#2-current-operational-status)
+1. [What this is](#1-what-this-is)
+2. [Where things stand](#2-where-things-stand)
 3. [Architecture in one page](#3-architecture-in-one-page)
 4. [Repository map](#4-repository-map)
-5. [Page inventory (all 48 pages)](#5-page-inventory-all-48-pages)
-6. [The JavaScript systems](#6-the-javascript-systems)
-7. [The data layer](#7-the-data-layer)
-8. [Subsystem deep-dives](#8-subsystem-deep-dives)
-9. [CSS architecture & design system](#9-css-architecture--design-system)
-10. [SEO and AI-discovery infrastructure](#10-seo-and-ai-discovery-infrastructure)
-11. [Invariants — rules that must not be broken](#11-invariants--rules-that-must-not-be-broken)
-12. [Traps and gotchas](#12-traps-and-gotchas)
-13. [Recipes — how to do common tasks](#13-recipes--how-to-do-common-tasks)
-14. [Testing and verification](#14-testing-and-verification)
+5. [The pages](#5-the-pages)
+6. [The scripts](#6-the-scripts)
+7. [The data](#7-the-data)
+8. [How the difficult parts work](#8-how-the-difficult-parts-work)
+9. [Design](#9-design)
+10. [Search engines and AI assistants](#10-search-engines-and-ai-assistants)
+11. [Rules that must not be broken](#11-rules-that-must-not-be-broken)
+12. [Traps](#12-traps)
+13. [Recipes](#13-recipes)
+14. [Testing](#14-testing)
 15. [Deployment](#15-deployment)
-16. [Known open issues](#16-known-open-issues)
-17. [Feature catalogue — what every feature does](#17-feature-catalogue--what-every-feature-does)
-18. [End-to-end user journeys](#18-end-to-end-user-journeys)
-19. [Forms, lead capture and communications](#19-forms-lead-capture-and-communications)
-20. [Operational runbooks](#20-operational-runbooks)
-21. [Decision log — why the software is like this](#21-decision-log--why-the-software-is-like-this)
+16. [Open issues](#16-open-issues)
+17. [Features](#17-features)
+18. [Journeys](#18-journeys)
+19. [Forms](#19-forms)
+20. [Runbooks](#20-runbooks)
+21. [Why it is like this](#21-why-it-is-like-this)
 22. [Glossary](#22-glossary)
 
 ---
 
-## 1. What this product is
+## 1. What this is
 
-**Inspire Talent Hub** is an Indian education platform with **two distinct products**
-under one brand. Understanding that this is *two products, not one* explains most
-of the codebase.
+Inspire Talent Hub is an Indian education platform with **two products** under one name.
 
-### Product A — National student competitions (the primary business)
+**A. National student competitions** (the business). Online academic and creative competitions for school
+students in Classes 6 to 12 across India. The promise is fairness: how entries are marked is published
+before anyone enters, entries are judged against those criteria, and everyone who takes part gets a
+certificate that anybody can check online.
 
-Online-first academic and creative competitions for **school students in Classes
-6–12** across India. The proposition is *fairness*: criteria are published before
-students compete, entries are judged independently against those criteria, and
-every participant receives a **certificate that anyone can verify online**.
+There are eight arenas: Science & STEM, Mathematics, Creative Writing, Art & Design, Coding & AI, Quiz & GK,
+Innovation & Projects, and Public Speaking. Competitions run in **seasons**: announced, open, held, judged,
+results, certificates. The site has to say correctly which season is open. That is what goes out of date first.
 
-Competitions run in **eight arenas**: Science & STEM, Mathematics, Creative
-Writing, Art & Design, Coding & AI, Quiz & GK, Innovation & Projects, and Public
-Speaking.
+**B. The Study Hub** (free). Notes, key words, formulas, flashcards, tests and printable 80-mark exam papers
+for CBSE and ICSE, Classes 6 to 12, in the browser and without an account.
 
-Competitions are organised into **seasons**. A season runs, concludes, results are
-published, certificates are issued, and then the next season is announced. The
-website must always accurately reflect *which* season is open, closed, or upcoming
-— this is the single most common source of factual drift on the site.
-
-### Product B — The Study Hub (a free supporting tool)
-
-A completely free, **login-free**, browser-based learning environment for CBSE and
-ICSE, Classes 6–12. It offers chapter notes, definitions, formula sheets,
-flashcards, a match game, timed practice tests, true/false and fill-in-the-blank
-drills, and **printable 80-mark competency-based examination papers with verified
-answer keys**.
-
-The Study Hub exists to serve the competitions business (prepared students are
-better competitors, and it gives the brand a reason to be visited year-round), but
-it is genuinely free and requires no account.
-
-### Who the audiences are
-
-Every page should make sense to at least one of these, and the site collectively
-serves all of them:
-
-| Audience | What they need from the site |
+| Who reads the site | What they need |
 |---|---|
-| **Students** (Classes 6–12) | What to enter, how to prepare, how to check results, free study tools |
-| **Parents / guardians** | Is this legitimate? Is it safe for my child? What does it cost? |
-| **Teachers / school coordinators** | How do I bring 40 students in at once? |
-| **School principals / administrators** | Institutional participation, recognition, reporting |
-| **Journalists / researchers** | What is this organisation, verifiably? |
-| **Search engines & AI assistants** | Structured, machine-readable facts about all of the above |
+| Students, Classes 6 to 12 | What to enter, how to prepare, results, study tools |
+| Parents | Is it real? Is it safe? What does it cost? |
+| Teachers, school coordinators | How do I bring forty students in at once? |
+| Principals | Taking part as a school, recognition |
+| Journalists, researchers | Facts they can check |
+| Search engines, AI assistants | The same facts, readable without JavaScript |
 
 ---
 
-## 2. Current operational status
+## 2. Where things stand
 
-**This section goes stale fastest. Verify it before trusting it.**
+**This section goes out of date fastest. Check it before you trust it.** Last updated 25 December 2026.
 
-- **Back to School Competition 2026** — **CONCLUDED** (July 2026). Winners were
-  felicitated, all participants certified. Its photographs and certificates are
-  real. The site presents it in the **past tense**.
-- **Monsoon Minds Championship 2026** — **UPCOMING**. Registrations open at
-  `2026-08-31T09:00:00+05:30` (Monday). `competition.html` is dedicated to this season and
-  runs a live countdown to that timestamp.
-- **Academic Kickoff Fest 2026** — the event whose results populate
-  `data/certificates.js` (the certificate database currently in production).
-  Note the naming inconsistency: the certificate dataset says "Academic Kickoff
-  Fest" while the concluded season is described as "Back to School Competition".
-  **These are historical labels; do not "fix" one to match the other without
-  confirming with the business owner which is correct.**
+- **Talent Utsav 2026**: registration open until **10 January 2027, 11:59 PM IST**. Begins 16 January 2027 and
+  runs for one week. Fifty online competitions: 25 in Technology and Innovation at ₹800, 25 Multidisciplinary
+  at ₹500. Schools that bring 15 or more students save 40%.
+- **Monsoon Minds Championship 2026**: registration closed 30 September, held 6 to 15 October, 46 events. Its
+  results are **not in the certificate register** yet.
+- **Back to School Competition 2026**: over, July 2026. The site speaks of it in the past tense.
+- **Academic Kickoff Fest 2026**: the event in the certificate register (`data/certificates.js`), issued
+  25 May 2026. These names are historical. Don't "correct" one to match the other without asking the owner.
 
-**Real media assets:** the platform owns exactly **one** genuine event photograph:
-`assets/gallery/felicitation-dps-raipur.jpg` — a student felicitation at Delhi
-Public School, Raipur. Earlier versions of the site shipped twelve branded
-placeholder SVGs pretending to be event photos; **these were deliberately deleted**.
-Do not reintroduce placeholder imagery that implies events which did not happen.
+**Real photographs:** two. `assets/felicitation.jpg` (students honoured at Delhi Public School, Raipur) and the
+portrait of General J.J. Singh. Everything else is drawn. Don't use what is in `assets/temporary-photos/` (see §16).
 
 ---
 
 ## 3. Architecture in one page
 
 ```
-   Browser
+   Browser ── asks for a page ──▶ Cloudflare Pages: the files in this repository, as they are
       │
-      │  plain HTTPS request for a .html file
-      ▼
-   Static host / CDN  (Netlify, Vercel or Cloudflare Pages — see §15)
+      │   in the visitor's browser
+      ├── the block world          assets/js/world.js, ride.js, diorama.js + assets/world/*.bin
+      ├── Study Hub, practice      assets/js/study-*.js, quiz.js + assets/official/data/*.js
+      ├── results, certificates    assets/js/records.js, ith-cert-core.js + data/certificates.js
+      └── progress and choices     localStorage on that device, sent nowhere
       │
-      └── serves pre-written HTML, CSS, JS and images. Nothing is generated
-          on a server. There is no application server. There is no database.
-          There is no build step.
-
-   Everything interactive runs in the visitor's browser:
-      ├── Study Hub engine        (assets/js/ith-study.js + data/*.js)
-      ├── Quiz / flashcards / match games
-      ├── Certificate verification (data/certificates.js + ith-cert-core.js)
-      ├── Exam-paper generation and A4 printing
-      └── Progress storage         → browser localStorage, never a server
+      ├── registration ──▶ /api/create-order, /api/verify-payment  (two Cloudflare Functions) ──▶ Razorpay
+      └── every other form ──▶ FormSubmit ──▶ info@inspiretalenthub.in
 ```
 
-**Three consequences you must internalise:**
+1. **No build step.** No npm, bundler, framework or transpiler. What is in the repository is what the browser
+   gets. The Python and Node files in `tools/` help whoever maintains it; the site never needs them.
+2. **No libraries.** The 3D engine, the quiz, the QR codes and the printing are written here. One exception:
+   `assets/js/vendor/jsqr.js` reads QR codes from a camera where the browser can't.
+3. **Two small functions, no database.** They create and check payments. Certificates and results are a file in
+   this repository. Registrations live in Razorpay (in each order's notes), and also in a Cloudflare KV store if
+   one is bound (§8.3).
 
-1. **There is no backend.** Do not propose "add an API endpoint" or "store it in
-   the database". Neither exists. All persistent participant data (certificates,
-   results) is committed into the repository as JavaScript files and deployed.
-2. **There is no build step.** No npm, no bundler, no framework, no transpiler.
-   The `.html`, `.css` and `.js` files in the repository are *byte-for-byte* what
-   the browser receives. Everything is vanilla ES5/ES6-compatible JavaScript.
-3. **Forms are the only write path.** Contact and notification forms POST to
-   **FormSubmit** (`https://formsubmit.co/info@inspiretalenthub.in`), which relays
-   them to email. That is the only way data flows *from* a visitor *to* the
-   organisation.
+### Everyone else involved
 
-### The only third-party services
-
-This is a short and deliberately checkable list. It is published publicly on
-`technology.html` and `privacy.html`, so **if you add a third party you must
-update both pages** or the site becomes dishonest.
+This list is published on `technology.html` and `privacy.html`. **If you add a third party, update both**, or the
+site is no longer telling the truth.
 
 | Service | What it receives | Why |
 |---|---|---|
-| **Google Fonts** | The visitor's IP (as with any request) | Serves the four brand typefaces |
-| **FormSubmit** | Only what a user types into a form, only on submit | Relays form submissions to email |
-| **The static host / CDN** | Standard connection info | Serves the files |
+| Cloudflare | The ordinary details of a web request | Serves the files, runs the two functions |
+| Razorpay | Registration and payment details, only when someone pays | Takes payments |
+| FormSubmit | What somebody types into a form, only when they send it | Turns forms into email |
 
-There is **no analytics, no advertising, no tracking pixels, no session recording,
-no A/B testing, no chat widget, and no third-party JavaScript of any kind.** The
-site sets **no cookies of its own**.
+There is no analytics, advertising, tracking, chat widget or font service. Fonts are in `assets/fonts/`. The site
+sets no cookies of its own.
 
 ---
 
@@ -174,951 +125,665 @@ site sets **no cookies of its own**.
 
 ```
 /
-├── *.html                     48 pages — the entire site (see §5)
-├── style.css                  ~240 KB — the global stylesheet for all pages
-├── script.js                  ~35 KB  — global site chrome (loader, cursor, nav, reveal)
-├── gallery.js                 gallery filtering + lightbox (legacy; see §12)
-├── logo.jpeg                  1254×1254 brand logo (favicon, schema logo, loader)
-├── robots.txt                 crawler directives + sitemap pointer
-├── sitemap.xml                44 URLs with <lastmod> (hand-maintained — see §13)
-├── llms.txt                   plain-language site summary for AI/LLM search systems
-├── manifest.webmanifest       PWA manifest (name, icons, theme colours)
-├── README.md                  minimal stub
-│
-├── .well-known/
-│   └── security.txt           RFC 9116 machine-readable security contact
+├── *.html                  60 pages (§5). They are the source: edit them directly
+├── functions/api/          create-order.js, verify-payment.js (Cloudflare Functions)
+├── _headers                response headers: caching, what stays out of search
+├── sitemap.xml             written by tools/site/sitemap.py
+├── llms.txt                the site in plain words, for AI assistants (kept by hand)
+├── robots.txt, manifest.webmanifest, .well-known/security.txt
 │
 ├── assets/
-│   ├── home.css               homepage-only stylesheet (all classes `hm-` prefixed)
-│   ├── og-cover.jpg           1200×630 social-share card (generated — see §13)
-│   ├── logo.webp              WebP version of the logo
-│   ├── print-paper.css        standalone A4 stylesheet for printed exam papers
-│   ├── cert/                  certificate artwork: emblem, seal, signature (PNG + WebP)
-│   ├── gallery/               felicitation-dps-raipur.jpg/.webp — the ONE real photo
-│   └── js/                    all feature modules (see §6)
+│   ├── css/                ith.css (everywhere), in.css (inside pages), one file per group of pages,
+│   │                       cert-sheet.css (the certificate), calm.css (written by tools/site/calm.py)
+│   ├── js/                 §6
+│   ├── fonts/              Jersey 10, Jersey 15, Anek Latin; fonts/cert/ is for the certificate
+│   ├── world/              the islands: *.bin scenes, blocks.bin (textures), still/ (a picture of each)
+│   ├── art/                pixel art: the cast, icons, objects, landscapes
+│   ├── wallpaper/          the twelve postcards on the gallery page
+│   ├── cert/               emblem, seal and signature for the certificate
+│   ├── official/data/      Study Hub and Practice Arena content (§7)
+│   ├── print-paper.css     the A4 stylesheet for exam papers
+│   └── og-cover.jpg        the 1200 × 630 picture shown when a link is shared
 │
-├── data/                      47 files — the entire content database (see §7)
-│   ├── syllabus.js            CBSE subject/chapter tree
-│   ├── syllabus-icse.js       ICSE subject/chapter tree
-│   ├── study-questions*.js    chapter test questions (CBSE + ICSE, per grade)
-│   ├── study-content*.js      notes, definitions, formulas, tips (CBSE + ICSE)
-│   ├── qbank-science-10*.js   the deep Class 10 Science question bank
-│   ├── practice-questions.js  Practice Arena mixed-GK question pool
-│   ├── certificates.js        THE CERTIFICATE DATABASE — real participant records
-│   └── coverage/              internal QA tooling for question-bank coverage
-│
-└── docs/
-    └── ENGINEERING_HANDBOOK.md   ← this document
+├── data/certificates.js    the certificate register: real people's results. Only admin.html writes it
+├── data/coverage/          the question bank report
+├── docs/                   this handbook and a short overview
+└── tools/
+    ├── site/               shared parts of the pages, sitemap, calm.css, study file list, stills
+    ├── world/              builds the islands (Python + C)
+    ├── check/              the checks (§14)
+    └── check-prices.mjs    compares the price list on the page with the one in the function
 ```
+
+**Leftovers.** About 170 files from earlier versions are still here and no page uses them, among them `style.css`,
+`script.js`, most of `assets/*.css` and `assets/*.js`, the `assets/js/ith-*.js` files other than `ith-cert-core.js`
+and `ith-qr.js`, `assets/minecraft/`, and the copies in `data/` (the pages load the ones in
+`assets/official/data/`). `python3 tools/check/unused.py --list` prints the exact list. Before you edit a file,
+make sure it isn't on it.
 
 ---
 
-## 5. Page inventory (all 48 pages)
+## 5. The pages
 
-### Core product pages
-| Page | Purpose |
+Pages are ordinary HTML. Between `<!--chrome:head-->`, `<!--chrome:top-->` and `<!--chrome:foot-->` markers sit the
+head tags, the header with its menu, and the footer. `tools/site/stamp.py` writes those three from
+`tools/site/chrome.py`; everything else in a page belongs to the page.
+
+The idea that holds it together: a hill train, the **Blossom Express**, runs through a blocky India. The home page is
+the ride. Every inside page is a stop with its own small island behind the title, and its last link is the next stop.
+
+| Page | What it's for | Island |
+|---|---|---|
+| **`index.html`** | The ride past ten islands, dawn to night, then the station hall: departures, the five steps, the Study Hub, certificates, questions | ten |
+| **Compete** | | |
+| `competition.html` | All fifty competitions, filtered by carriage, with a short "which one is me?" quiz and past seasons | utsav, golden |
+| `talent-utsav.html` | Registration: tickets, details, review, payment | utsav |
+| `how-competitions-work.html` | From signing up to the certificate | hero |
+| `judging-process.html` | How entries are marked, with a filled-in score sheet | signal |
+| `events.html` | The departure board of dates | signal, dusk |
+| `hall-of-fame.html` | Winners, once there are names to put up | podium |
+| `scholarships.html` | An honest page: there is no scholarship yet, and why | ideas |
+| `learnmore.html` | For someone who has never entered anything | hero, golden |
+| `benefits-of-student-competitions.html` | Why entering is worth it | science |
+| **Learn** | | |
+| `study.html` | What the Study Hub is, with a chapter finder | library |
+| `study-learn.html` | The Study Hub itself | none |
+| `practice.html` | What the Practice Arena is, with a question to try | quiz |
+| `practice-play.html` | The Practice Arena itself: a climb up the temple stairs | climb |
+| `competition-preparation-guide.html` | A two-week plan, with a planner | maths |
+| `workshops.html`, `resources.html`, `downloads.html` | Workshops, study habits, things to download | workshop, coding, post |
+| **Results** | | |
+| `student-portal.html` | Find a result by name | records |
+| `verifycertificate.html` | Check a certificate by ID, camera or photo | check |
+| `certificate.html` | One certificate, to print. `noindex` | none |
+| `championship.html` | Monsoon Minds 2026, in the past tense | monsoon |
+| `back-to-school.html` | Back to School 2026, in the past tense | school, alpine |
+| `success-stories.html` | Four stories told by the crew, and how to send a real one | camp, night |
+| **Take part** | | |
+| `schools.html`, `teachers.html`, `parent-guide.html` | One page for each | school, school, garden |
+| `campus-ambassador.html`, `careers.html`, `partners.html` | Ways to help | camp, workshop, garden |
+| `join.html` | Free stickers | none |
+| **About us** | | |
+| `about.html`, `how-we-work.html`, `impact.html`, `technology.html` | Who we are, how a season is made, what's true today, how the site is built | garden, workshop, garden, hero |
+| `message-for-participants.html` | General J.J. Singh | garden |
+| `news.html`, `media.html`, `gallery.html`, `reviews.html`, `faq.html`, `contact.html` | News, press, pictures, notes, questions, contact | news has none; speaking, art, wish, signal, post |
+| `belgium.html`, `writingcompetitionthemereveal.html` | A proposal, and a look back at the writing competition | canal, writing |
+| **Small print** | | |
+| `privacy.html`, `terms.html`, `refund.html`, `cookies.html`, `disclaimer.html`, `accessibility.html`, `security.html` | Policies | none |
+| `safety.html`, `code-of-conduct.html` | Safety, fair play | crossing |
+| `sitemap.html` | Every page, as a map of the line | none |
+| **Not in search** | | |
+| `success.html` | The ticket after paying | utsav, golden |
+| `admin.html` | The records office (§8.4) | none |
+| `404.html` | The end of the line | end |
+| `StudentPortal.html`, `talents.html` | Old addresses that send people on to `student-portal.html` and `talent-utsav.html` | none |
+
+`Contact.html` and `contact.html` are the same page, because both addresses are in circulation. **Change one and
+change the other.** Both name `contact.html` as the canonical address.
+
+---
+
+## 6. The scripts
+
+Plain JavaScript, no dependencies. Ordinary files are wrapped in a function and share a few `window.ITH…` names; the 3D
+files are ES modules. **Every file starts with a comment that says what it does.** Read that first.
+
+### On every page
+
+| File | What it does |
 |---|---|
-| `index.html` | **Homepage.** Rebuilt from scratch; uses its own `assets/home.css` design system (`hm-` classes) and `assets/js/ith-home.js`. Hero → two paths → arenas → how it works → trust → season recap → voices → FAQ → CTA. |
-| `competition.html` | The **current/upcoming season** (Monsoon Minds 2026). Live countdown, categories, eligibility, rewards, FAQ. Carries `Event` + `FAQPage` schema. |
-| `study.html` | **Study Hub.** A thin HTML shell; the entire application is rendered by `assets/js/ith-study.js` into `#shTool`/`#shHub`/etc. Loads ~40 data files. |
-| `practice.html` | **Practice Arena** — mixed general-knowledge quizzes, separate from the Study Hub. |
-| `StudentPortal.html` | **Results Portal.** Look up results by Certificate ID, registration number or name. |
-| `verifycertificate.html` | **Certificate verification.** ID entry + in-page QR scanner (modal). |
-| `certificate.html` | Renders an individual certificate for printing. `noindex` + robots-disallowed. |
-| `admin.html` | Internal tool to import/validate participant data and generate `certificates.js`. `noindex` + robots-disallowed. |
+| `site.js` | Header, line-map menu, reveals, the crew in the footer, the two switches, sending forms. Gives `ITHSay(text, x, y)` (a speech bubble), `ITHBlocks(heading)` (letters that drop in), `ITHFall(after, n)` (petals drawn with CSS) |
+| `in.js` | Inside pages: the title, the rail with the small train, journeys you scroll along, petals |
 
-### Trust & transparency (high-EEAT — treat these as load-bearing)
-`about.html` · `judging-process.html` · `how-competitions-work.html` ·
-`technology.html` · `security.html` · `safety.html` · `code-of-conduct.html` ·
-`privacy.html` · `terms.html` · `accessibility.html` · `disclaimer.html` ·
-`cookies.html` · `refund.html`
+### The block world (modules)
 
-### Audience pages
-`schools.html` · `teachers.html` · `parent-guide.html` · `campus-ambassador.html` ·
-`careers.html` · `partners.html` · `scholarships.html`
-
-### Content / marketing
-`benefits-of-student-competitions.html` · `competition-preparation-guide.html` ·
-`resources.html` · `learnmore.html` · `impact.html` · `hall-of-fame.html` ·
-`success-stories.html` · `reviews.html` · `gallery.html` · `events.html` ·
-`workshops.html` · `news.html` · `media.html` · `downloads.html` ·
-`writingcompetitionthemereveal.html` · `faq.html` · `Contact.html` ·
-`sitemap.html` · `404.html` · `success.html`
-
-> **Note the two capitalised filenames** — `Contact.html` and `StudentPortal.html`.
-> They are inconsistent with the rest of the site (all lowercase). Renaming them
-> requires updating ~183 internal links, all canonicals, and the sitemap, **plus
-> host-level 301 redirects** or you will create 404s. See §16.
-
----
-
-## 6. The JavaScript systems
-
-All modules are **vanilla JavaScript, dependency-free, IIFE-wrapped**, and attach
-their public API to a `window.ITH*` global. No module system, no imports.
-
-### `script.js` (~35 KB) — global site chrome
-Loaded on nearly every page. Contains, in order:
-
-1. **Loader engine** — controls `#loader`. Shows the brand logo for a **700 ms
-   minimum**, fades as soon as the page is ready, then **removes itself from the
-   DOM** so it can never intercept clicks. Has a **3-second hard safety cap** so a
-   visitor can never be trapped behind it.
-2. **Custom cursor** — only on `(pointer: fine)` devices; a dot that tracks
-   instantly and an outline that lerps behind it.
-3. **Magnetic physics** — `.btn-magnetic-wrap` buttons pull toward the cursor;
-   `.feature-item`/`.stat-item` cards do a subtle 3D tilt.
-4. **Navigation controller** — scroll state, and the mobile hamburger
-   (`#index-hamburger` → `#index-navLinks`).
-5. **Scroll reveal** — an IntersectionObserver that adds `.visible` to `.reveal`
-   elements. **See the critical no-JS caveat in §12.**
-
-### `assets/js/ith-study.js` (~55 KB) — the Study Hub engine
-The largest and most important module. Renders the entire Study Hub as a
-five-step wizard inside `study.html`:
-
-```
-Step 1  #shGrade     choose board (CBSE/ICSE) + class (6–12)
-Step 2  #shSubject   choose subject
-Step 3  #shChapter   choose chapter (with search/filter)
-Step 4  #shHub       choose a tool for that chapter
-Step 5  #shTool      the active tool renders into #shToolRoot
-```
-
-The ten chapter tools: **Revision Notes, Important Definitions, Formula Sheet,
-Flashcards, Match-up Game, Practice Test, True or False, Fill in the Blanks,
-Exam Paper (80 marks), Exam Tips & Common Mistakes.** Each is rendered only if
-the chapter's data can support it — see the unlock conditions in §17.3.
-
-It exposes `window.ITHStudy` (navigation API) and orchestrates the other modules.
-It also owns **`printPapers()`** — the A4 print pipeline (see §8.3).
-
-### The tool modules
-| Module | Global | Responsibility |
-|---|---|---|
-| `ith-quiz.js` | `ITHQuiz` | Timed quiz runner. Practice mode (instant feedback) and Exam mode (results at end). Renders `.pa-*` classes, shared with the Practice Arena. |
-| `ith-flashcards.js` | `ITHFlash` | Flip-card revision with known/unknown tracking and a summary ring. |
-| `ith-match.js` | `ITHMatch` | Term↔definition matching game with a timer. Renders `.mt-tile`. |
-| `ith-dash.js` | `ITHDash` | Student dashboard: streaks, goals, weak-topic identification, competency analytics, bookmarks. **Owns all localStorage.** |
-| `ith-practice.js` | — | Drives the standalone Practice Arena on `practice.html`. |
-
-### The certificate modules
-| Module | Global | Responsibility |
-|---|---|---|
-| `ith-cert-core.js` | `ITHCert` | The certificate domain model: `search()`, `findByCertId()`, `certificateEligible()`, `verifyUrl()`, `competitionCode()`, `validateRow()`. Reads `window.ITH_CERT_DB`. |
-| `ith-qr.js` | `ITHQR` | Pure-JS QR code generator. `ITHQR.toSVG(text, opts)` → SVG string. No external library. |
-| `ith-cert-fx.js` | `ITHFx` | Small visual-effects helper; notably `ITHFx.reduceMotion()`. |
-
-### The small helpers
-| Module | Responsibility |
+| File | What it does |
 |---|---|
-| `ith-home.js` | Homepage only: `.hm-reveal` scroll cascade + the live season countdown (`#hmCountdown`, driven by its `data-target` attribute). |
-| `ith-study-reveal.js` | Scroll-reveal cascade for Study Hub / Practice Arena cards. Uses a `MutationObserver` because the engine injects DOM continuously. Deliberately **excludes** live quiz options and game tiles so they are usable the instant they appear. |
-| `gallery.js` | Legacy gallery filtering + lightbox. Mostly inert now that the gallery holds one photo. |
-| `ith-snake.js` | Shared decorative layer: a low-opacity trail of arena/instrument icons that drifts left↔right behind section text on scroll. Self-contained inline SVG icons; injects `.ith-snake` layers into `.hm-section`/`.cm-section`/`.cm-hero`; skipped for reduced-motion. Loaded on `index.html` and `competition.html`. Styles live in `style.css`. |
+| `world.js` | The WebGL2 renderer. No libraries |
+| `ride.js` | The home page ride, and the parts every scene shares: camera, sky, people, speed control |
+| `diorama.js` | One small island behind a title |
+| `walk.js` | "Five stops" on the home page, seen from the side |
+| `stops.js` | What each of the ten home islands looks like and what happens there |
+| `scenes.js` | The same for the small islands |
+| `sky.js` | Times of day: `dawn`, `alpine`, `desert`, `golden`, `dusk`, `night` and others |
+| `cast.js` | The puppets: Orin, Pip, Moss, Sol, the raccoon, the cub |
+| `line.js`, `glyphs.js` | The track and train; letters made of blocks |
+
+### Pages
+
+| File | Used by |
+|---|---|
+| `home.js`, `board.js` | Home; the departure board on home and `competition.html` |
+| `fair.js`, `ticket.js` | Registration; the ticket after paying |
+| `learn.js`, `season.js`, `about.js`, `small.js`, `play.js` | Small machines on the learning, season, about, small-print and playful pages. Each one starts from HTML that reads properly without it |
+| `study-app.js` | The Study Hub you see: the notebook, its pages, the diary |
+| `study-core.js` | The Study Hub you don't: syllabus, questions, exam papers, printing, progress. `window.ITHStudy`, `window.ITHDash` |
+| `study-files.js` | Which data files each class needs. Written by `tools/site/study-map.mjs` |
+| `quiz.js` | `window.ITHQuiz.start(questions, options)`: one question at a time, for every test on the site |
+| `arena.js` | The Practice Arena |
+| `ith-cert-core.js` | `window.ITHCert`: the register, searching it, certificate IDs, checking a spreadsheet |
+| `records.js` | `window.ITHRec`: looking someone up; shared by results, verify and certificate |
+| `cabinet.js`, `verify.js`, `certificate.js`, `admin.js` | One page each |
+| `ith-qr.js` | `window.ITHQR.toSVG(text, options)`: draws a QR code |
+
+### How the parts talk
+
+- A page asks its island to react with `dispatchEvent(new CustomEvent('cue', { detail: 'yes' | 'no' | 'look' | '' }))`;
+  the scene reads `data-cue` on `.dio`.
+- `security.html` pulls its island apart with the `apart` event.
+- The Practice Arena tells its island how high the climber is through `window.ITHClimb`.
+- `window.ITH_KEEP_3D = true`, set before anything loads, stops the speed control from stepping down. Only the
+  checks and `tools/site/stills.mjs` use it.
 
 ---
 
-## 7. The data layer
+## 7. The data
 
-All content is plain JavaScript files that assign to a `window` global. They are
-loaded with ordinary `<script>` tags in a **specific order** (base files first,
-extensions after).
+Content is plain JavaScript that sets a `window` name. The pages load the files in **`assets/official/data/`**.
 
-| Global | Source | Shape |
+| Name | Files | What's inside |
 |---|---|---|
-| `ITH_SYLLABUS` | `syllabus.js`, `syllabus-icse.js` | `boards: [{id,name,active}]` and `tree[boardId][grade] = [{id,name,icon,chapters:[String]}]` |
-| `ITH_STUDY_Q` | `study-questions*.js` | Chapter test questions |
-| `ITH_STUDY_CONTENT` | `study-content*.js` | Notes, definitions, formulas, exam tips |
-| `ITH_QBANK` | `qbank-science-10*.js` | The deep Class 10 Science bank |
-| `ITH_PRACTICE` | `practice-questions.js` | Practice Arena pool |
-| `ITH_CERT_DB` | `certificates.js` | `{meta:{...}, records:[{certId,name,school,competition,...}]}` |
+| `ITH_SYLLABUS` | `syllabus.js`, `syllabus-icse.js` | `boards: [{id, name, active}]`, `tree[board][class] = [{id, name, icon, chapters: [text]}]` |
+| `ITH_STUDY_Q` | `study-questions*.js` | Questions for each chapter |
+| `ITH_STUDY_CONTENT` | `study-content*.js` | Notes, key words, formulas |
+| `ITH_QBANK` | `qbank-science-10*.js` | The deep bank for 13 Class 10 science chapters |
+| `ITH_PRACTICE` | `practice-questions.js` | The Practice Arena's questions |
+| `ITH_CERT_DB` | **`data/certificates.js`** | `{ meta: {…}, records: [{ certId, name, school, competition, … }] }` |
 
-### The universal content key
+**Totals:** 860 chapters, 3,657 chapter questions, two boards, seven classes, plus the question bank.
+
+### The key that ties it together
 
 ```
-board | grade | subjectId | slug(chapterName)
-e.g.  cbse|10|science|acids-bases-and-salts
+board | class | subject | slug(chapter)        cbse|10|science|acids-bases-and-salts
 ```
 
-**Every** content lookup uses this key. Get it wrong and content silently fails to
-appear (the chapter shows a "coming soon" state rather than erroring).
+Every lookup uses it. Get it wrong and there is no error: the chapter just has nothing to show.
 
-### Question item shapes (the question bank)
+### Questions in the bank
 
 ```js
-mcq  { q, o:[4 options], a:answerIndex, e:explanation, d:difficulty, comp?:isCompetency }
-ar   { A:assertion, R:reason, a:0-3 }              // assertion–reason
-vsa  { q, a, k:[keywords], cm:marks }              // very short answer
-sa   { q, a, k, cm }                               // short answer
-ma   { q, a, k, cm }                               // medium answer
-la   { q, a, k, cm }                               // long answer
-cs   { p:passage, q:[{q,a,m,k?,cm?}] }             // case study
+mcq  { q, o: [4 options], a: index, e: explanation, d: difficulty, comp?: true }
+ar   { A: assertion, R: reason, a: 0-3 }
+vsa, sa, ma, la  { q, a, k: [keywords], cm: marks }       // very short, short, medium, long answer
+cs   { p: passage, q: [{ q, a, m, k?, cm? }] }            // case study
 ```
 
-### Extending a question bank
-
-Extension files **push onto the existing bank** rather than redefining it:
+An extension file **adds to** a bank and must load after the file it extends:
 
 ```js
 (function () {
   var b = window.ITH_QBANK['cbse|10|science|acids-bases-and-salts'];
-  function add(key, arr) { (b[key] = b[key] || []).push.apply(b[key], arr); }
-  add('mcq', [ /* ...new items... */ ]);
+  function add(kind, list) { (b[kind] = b[kind] || []).push.apply(b[kind], list); }
+  add('mcq', [ /* new questions */ ]);
 })();
 ```
 
-The extension file must be loaded **after** the base file in `study.html`.
+### The standard for questions
 
-### Content quality standard ("Gold Standard")
-
-The question bank is held to an internal editorial bar, enforced by
-`data/coverage/_coverage_report.js`:
-
-- Educator-grade questions — **never** generated by changing names/numbers/wording
-  of an existing question
-- **≥50% competency-based** items in every generated exam paper (non-negotiable)
-- Verified answer keys
-- Subtopic coverage validation and **near-duplicate detection**
-- Target depth per chapter: ~100–150 MCQ, 25–40 AR, 30–50 VSA, 40–60 SA, 30–40 MA,
-  25–35 LA, 20–30 case studies (≈300–450 items)
+Written by an educator, never made by swapping the names or numbers in an existing question. Answer keys checked. At
+least half of every exam paper is competency-based. Aim for about 300 to 450 items a chapter (100 to 150 MCQ, 25 to 40
+assertion-reason, 30 to 50 very short, 40 to 60 short, 30 to 40 medium, 25 to 35 long, 20 to 30 case studies), and cover
+every subtopic. `node data/coverage/_coverage_report.js` counts these for one chapter and looks for near-duplicates.
 
 ---
 
-## 8. Subsystem deep-dives
+## 8. How the difficult parts work
 
-### 8.1 Certificate issuance and verification
+### 8.1 The block world
 
-This is the platform's trust anchor. Understand it fully before touching it.
+Everything you see in 3D was made for this site: the textures, the buildings, the characters, the renderer.
 
-**Certificate ID format:** `ITH-<YEAR>-<COMPCODE>-<HASH6>` — e.g.
-`ITH-2026-CAQZ-87W1H7`. IDs are unique per certificate.
+**Making it.** `tools/world/` describes each island in Python, block by block. `bake.c` works out how much sky each face
+sees and what the lamps light. The result is a gzip file in `assets/world/`: four bytes with the length of the
+header, a JSON header, then 32 bytes for each visible face. `blocks.bin` holds the textures and the colours, shared
+by every scene, and is written from `tex.py` and `pal.json` on every run.
 
-**The verification flow:**
-1. `admin.html` imports participant data, validates rows, and produces
-   `data/certificates.js`, which is **committed to the repository and deployed**.
-2. Each certificate carries its ID *and* a QR code. The QR encodes the **URL of
-   the verification page with the ID appended** — not the result itself.
-3. Scanning with any ordinary phone camera opens `verifycertificate.html?id=…`,
-   which looks the ID up in `ITH_CERT_DB` and displays participant, competition,
-   category and issue date — or clearly reports no match.
-4. Anyone can verify. No account, no permission, no special software.
+**Showing it.** `world.js` draws the faces as instanced quads in WebGL2, with a live sun, shadows, water, wind, petals and
+fog. `ride.js` moves the train and the camera along the home page; `diorama.js` turns one island behind a title.
 
-**Why a forgery fails:** an ID that was never issued simply is not in the dataset.
+**When it can't run.** Without JavaScript, WebGL2 or a fast enough device, or with data saver on, the page shows a
+picture of the same island from `assets/world/still/` (`body.flat`), with petals in CSS. With reduced motion the island
+is there and stands still. **Every page has to read well in all of these.**
 
-### 8.2 The QR scanner (verifycertificate.html)
+### 8.2 Keeping it fast
 
-Uses the browser `BarcodeDetector` API plus `getUserMedia`. It opens as a
-**fixed, centred modal overlay** (`.qr-scanner--modal`) with a backdrop and body
-scroll-lock — *not* as an in-flow element below the form, because on a phone
-users could not tell they had to scroll to find it. If `BarcodeDetector` or the
-camera is unavailable, it falls back to a message directing the user to type the
-ID or use their phone's native camera app.
+`pace(ms)` in `ride.js` watches how long frames take. A slow device first gets fewer pixels, then a lighter picture
+(`lean()`: no shadows or effects), then the still pictures (`giveup()`). Pages opened later in the same tab start at the level the last
+one settled on (`sessionStorage.ith_slow`: 1 light, 2 pictures), so nobody waits twice.
 
-### 8.3 The isolated-iframe A4 print pipeline ⚠️ **critical, non-obvious**
+### 8.3 Registration and payment
 
-**The problem:** browsers print what they see. On a phone, the layout viewport is
-~390 px wide, so printing an exam paper or certificate directly produced
-mis-scaled, unusable output. A whole-page `window.print()` also fought a global
-`@media print` rule that hides everything except the certificate.
+`talent-utsav.html` with `fair.js`. The address keeps the place: `#/cart` on small screens, `#/details`, `#/review`. Tickets chosen are kept in
+`sessionStorage.ith_tickets`.
 
-**The solution**, implemented in both `ith-study.js` (`printPapers()`) and
-`certificate.html` (`printCertificate()`):
+1. The page sends the tickets, the person's details and the total it showed to **`/api/create-order`**.
+2. The function works out the price itself (`quote()`), from its own list of the fifty competitions. If the two
+   totals differ, it refuses. **The browser never decides what someone pays.**
+3. It creates the Razorpay order and writes the whole registration into the order's notes. Notes are cut at 256
+   characters, so the tickets are also listed by brochure number, `7x2` being two people in competition 7.
+4. After paying, **`/api/verify-payment`** checks Razorpay's signature. If a KV store is bound as `REGISTRATIONS`, it
+   keeps a copy there.
+5. `success.html` prints the ticket from a copy left in the browser.
 
-1. Create a hidden `<iframe>`.
-2. Write a **complete standalone document** into it containing:
-   - `<base href>` so relative asset paths still resolve
-   - `<meta name="viewport" content="width=794">` — **794 px is exactly 210 mm at
-     96 DPI**, i.e. A4 width
-   - a linked stylesheet (`assets/print-paper.css` for papers)
-   - `@page { size: A4 portrait; margin: 0 }` and forced element dimensions
-     (`794 × 1123 px` for a certificate)
-3. Call `print()` on the **iframe's** window on `onload`, with a timeout fallback.
-
-**Result:** output is identical from a budget phone and a desktop, because the
-printed document is completely independent of the device viewport.
-
-**If you touch printing, you must re-verify** that the printed element measures
-210 mm / 794 px with zero overflow at both 375 px and 1440 px.
-
-### 8.4 Exam paper generation
-
-`buildPaper()` in `ith-study.js` assembles an **80-mark** paper in-browser from
-the question bank, following the CBSE blueprint for section structure and marks.
-Generation is local and pseudo-random, so a student can generate unlimited
-practice papers and two students revising the same chapter do not get identical
-papers. Every generated paper must satisfy the **≥50% competency** rule. Papers
-are printed through the pipeline in §8.3, and every printed page carries a
-watermark.
-
-### 8.5 Local storage model
-
-The Study Hub is **login-free**; all personalisation lives in the visitor's own
-browser. `ith-dash.js` owns these four keys:
-
-| Key | Contents |
+| Setting (Cloudflare, Settings, Variables) | |
 |---|---|
-| `ith_stats` | Practice history, scores, competency analytics |
-| `ith_bookmarks` | Bookmarked chapters/questions |
-| `ith_goal` | The student's study goal |
-| `ith_last` | Last-visited location, for "continue where you left off" |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Needed. Use **test** keys on the preview environment |
+| `REG_CLOSES` | Optional. Overrides the closing time written in the function |
+| `REGISTRATIONS` (KV binding) | Optional. A second copy of each registration |
 
-**Nothing is transmitted to a server** — there is no server to transmit to. This is
-a documented privacy promise on `privacy.html` and `technology.html`. Honest
-trade-offs (also documented): clearing browser data clears progress, progress does
-not sync across devices, and a shared device shares progress.
+Prices, the school saving and promo codes are written in **both** `functions/api/create-order.js` and the page (`data-fee` on each ticket,
+constants at the top of `fair.js`). Change both, then run `node tools/check-prices.mjs`.
 
----
+### 8.4 Certificates
 
-## 9. CSS architecture & design system
+This is what the organisation's word rests on.
 
-### Two stylesheets
+- **The register** is `data/certificates.js`. If an ID isn't in it, the certificate isn't real.
+- **An ID** looks like `ITH-2026-MATHQZ-7K10VX`: year, competition, six characters. IDs are permanent.
+- **The QR code** on a certificate holds the address of the verify page with the ID, not the result. Making a new QR
+  code gets a forger nowhere: it still has to be in the register.
+- **Printed codes open `https://www.inspiretalenthub.in/verifycertificate.html?id=…`.** That `www` address has to keep working
+  for as long as the certificates exist, and any redirect has to keep the `?id=` part.
+- **`admin.html`** (the records office) reads a spreadsheet, checks every row, gives an ID to those without one and hands back a new
+  `certificates.js`. People already on the register are kept unless a box is unticked. It all happens in the
+  browser. Its password keeps casual visitors out; it is not security, because everything it opens is already public.
+- **The register is a public file.** Anyone can download it. It holds names, schools and results, and it never holds
+  email addresses: the records office checks that column and leaves it out.
 
-- **`style.css`** (~240 KB) — global, loaded by every page. Token-driven.
-- **`assets/home.css`** (~25 KB) — homepage only. **Every class is prefixed `hm-`**
-  so it is structurally impossible for it to affect another page.
+### 8.5 The camera on the verify page
 
-Also: **`assets/print-paper.css`** — standalone A4 print stylesheet, loaded only
-inside the print iframe.
+`verify.js` uses the browser's own `BarcodeDetector` where there is one and loads `assets/js/vendor/jsqr.js` where there isn’t
+(iPhones, Firefox). A photo of the code works too. Nothing leaves the device.
 
-### Design tokens (defined at the top of `style.css`)
+### 8.6 Printing on A4
 
-```css
-/* Brand */
---color-brand-primary: #e8c66a;   /* gold — the brand colour */
---color-bg-base:       #02040a;   /* near-black background */
---color-bg-surface-1/2/3          /* elevated dark surfaces */
---color-text-primary/secondary/tertiary/quaternary
+Browsers print the page as laid out, and on a phone that is about 390 px wide. So certificates and exam papers are
+printed from a hidden `<iframe>` holding a complete small document with `<meta name="viewport" content="width=794">` (794 px is
+210 mm at 96 dpi), its own stylesheet and `@page { size: A4 }`. The result is the same from a phone and a desktop. The
+code is `print()` in `study-core.js` and the print function in `certificate.js`. **If you touch either, print to PDF at 375 px and at 1440 px and compare.**
 
-/* 8-point spacing scale — use these, never arbitrary values */
---spacing-1: .25rem   --spacing-2: .5rem    --spacing-3: .75rem
---spacing-4: 1rem     --spacing-5: 1.25rem  --spacing-6: 1.5rem
---spacing-7: 1.75rem  --spacing-8: 2rem     --spacing-10: 2.5rem
---spacing-12: 3rem    --spacing-16: 4rem    --spacing-24: 6rem  --spacing-32: 8rem
-```
+### 8.7 Exam papers
 
-### Typography system — four families, each with one job
+`papers()` in `study-core.js` builds an 80-mark paper with the CBSE section pattern, an answer key and a marking scheme,
+different every time, at least half competency-based. `node tools/site/check-papers.mjs` builds papers for every chapter and checks those
+promises.
 
-| Role | Family | Token |
+### 8.8 What stays on the visitor's device
+
+Nothing below is sent anywhere. `privacy.html` and `cookies.html` list all of it by name: **add a key and you add a line there.**
+
+| Where | Key | What |
 |---|---|---|
-| Headings & titles | **Cormorant Garamond** (600) | `--font-family-display`, `--font-family-heading` |
-| Long-form reading text | **EB Garamond**, line-height 1.8 | `--font-family-read` |
-| All UI (nav, buttons, labels, forms) | **Inter** | `--font-family-body` |
-| **Every number** | **Inter, tabular figures** | `--font-family-num` |
-| Hindi / Devanagari | **Noto Serif Devanagari** | fallback in every stack |
+| localStorage | `ith_prefs` | The two switches in the footer |
+| | `ith_stats`, `ith_attempts`, `ith_wrong`, `ith_bookmarks`, `ith_marks`, `ith_goal`, `ith_last` | Study Hub progress. Only through `ITHDash` and `ITHStudy` |
+| | `mm_order` | The ticket, until `success.html` has moved it |
+| sessionStorage | `ith_tickets`, `mm_order`, `ith_slow`, `ith_admin_unlocked` | Tickets being chosen, the ticket, speed level, records office door |
 
-> **The number rule is deliberate.** Countdowns, statistics, rings, class numbers
-> and table figures all use `--font-family-num` with `font-variant-numeric:
-> tabular-nums` so digits align and do not jitter as they tick.
+### 8.9 Less movement, plainer letters
 
-### Reusable components in `style.css`
-
-`.ith-cards` / `.ith-card` (numbered insight cards — the standard way to present
-prose), `.check-list`, `.info-note`, `.process-grid` / `.process-step`,
-`.ith-table`, `.faq-list` / `.faq-item`, `.gallery-cross-links`, `.btn` +
-`.btn-gold` / `.btn-outline`, `.section-header` / `.section-tag` / `.section-title`.
-
-**Prefer composing these** over writing new CSS. Content pages are built almost
-entirely from them.
-
-### Interaction standards
-
-- Hover: lift + `scale(1.02)` + gold border + shadow · Active: `scale(0.98)`
-- **Minimum 44 × 44 px touch targets** on every interactive element
-- `:focus-visible` outlines everywhere
-- Mobile-first: base styles are mobile; scale **up** with `min-width` queries
-- Every animation must be disabled under `prefers-reduced-motion`
+Two switches in the footer. A short script in every page's head reads `ith_prefs` before anything is drawn. *Less movement* makes the page
+behave as if the device had asked for reduced motion and adds `calm.css`; *Plainer letters* swaps the pixel type for a plain one.
+**Never link `calm.css` from a page**: it would switch the animations off for everybody. `stamp.py` stops if one does.
 
 ---
 
-## 10. SEO and AI-discovery infrastructure
+## 9. Design
 
-The site is built to be understood by traditional crawlers **and** by LLM/AI search
-systems. Current state:
+**Your talent is going places.** A small hill train under cherry blossom, built from blocks, calling at places where children do things
+they're good at. It should feel made by people: warm, a little funny, precise.
 
-| Artefact | Status |
-|---|---|
-| Unique `<title>` ≤62 chars | All 48 pages |
-| Unique `<meta description>` ≤160 chars | All 48 pages |
-| Self-referential canonical | Every page |
-| Open Graph + Twitter Card | All content pages, using `assets/og-cover.jpg` (1200×630) |
-| **JSON-LD structured data** | **111 valid blocks** |
-| `sitemap.xml` | 44 URLs, each with `<lastmod>` |
-| `robots.txt` | References the sitemap; disallows `admin`, `certificate`, `success` |
-| `llms.txt` | Plain-language site summary for AI systems |
-| `.well-known/security.txt` | RFC 9116 |
-| `manifest.webmanifest` | Linked from every page |
+**The crew.** Orin the owl (looks far ahead), Pip the fox (goes first), Moss the turtle (checks twice), Sol the
+hummingbird (delivers), a raccoon and a polar bear cub. They are the brand's own characters. Use them to help or to
+react, not as wallpaper.
 
-**Schema types in use:** `WebPage` ×45, `BreadcrumbList` ×45, `FAQPage` ×13,
-`EducationalOrganization`, `WebSite` + `SearchAction`, `Course` + `CourseInstance`
-(Study Hub), `Event` (competition season), `Article`.
+**Type.** Jersey 10 for titles, Jersey 15 for labels and numbers, Anek Latin for reading. The two pixel fonts are only
+sharp at certain sizes: Jersey 10 at multiples of 18.67 px, Jersey 15 at 27 px (24, 21 or 18 where space is tight).
+The certificate has its own fonts, and they belong to the certificate alone.
 
-**Measured performance** (local assets, mobile 375 px): **LCP 116–188 ms, CLS 0–0.02.**
+**Colour** (`:root` in `ith.css`): `--ink #12284f`, `--paper #fff8f2`, `--pink #ff9fc0`, `--rose #b8285f`, `--gold #f3b73c`,
+`--teal`, `--navy`, `--night #101237`. Text on paper is `--ink` or `--rose`; `--pink` is for blossom, never for words on white.
 
-### ⚠️ The no-JavaScript indexability rule
+**Shape.** Hard pixel edges: `clip-path` corners, `image-rendering: pixelated`, borders in whole blocks. No blur, no glass, no
+gradients on buttons, no soft shadows.
 
-`.reveal` sets `opacity:0; visibility:hidden` and is un-hidden by `script.js`.
-Without a fallback, **any client that does not execute JavaScript sees almost
-nothing** — `competition.html` once exposed only **5 indexable words**.
+**Layout.** Each section is an object that belongs to its subject: a cabinet with drawers, a score sheet, a departure
+board, a noticeboard, luggage. **Not a grid of bordered cards**, which is what made the old site look machine-made.
 
-The fix, at the end of `style.css`, must never be removed:
+**Movement.** Something should answer when you scroll, point or press, and then stop. Content is never hidden by an
+animation that might not run.
 
-```css
-html.no-js .reveal, html.no-js .hm-reveal { opacity:1 !important; visibility:visible !important; transform:none !important; }
-@media (scripting: none) { .reveal, .hm-reveal { opacity:1 !important; visibility:visible !important; transform:none !important; } }
+**Words.** Short, warm, specific, Indian English, "you" and "we". Say what a thing is. No uppercase labels above headings, no
+slogans in threes, no "unlock your potential". If something doesn't exist yet, say so.
+
+**Pages in `ith.css` terms:** `.dio` (island and title), `.paper` with `.edge` (everything below), `.sec` and `.sec.blush`
+(sections), `data-stop="…"` (a stop on the rail), `.r` (arrives on scroll), `.next` (the next stop). Copy
+`judging-process.html` to see them together.
+
+---
+
+## 10. Search engines and AI assistants
+
+- Every page in search has its own title (62 characters at most) and description (160 at most), a canonical address, social
+  tags and breadcrumbs. Question-and-answer sections also have `FAQPage` data, word for word what the page says.
+- **Every page reads fully without JavaScript.** Many crawlers don't run it. Animations hide things only under the `.js`
+  class, which the head script adds; no script, nothing hidden.
+- `sitemap.xml` lists the 53 pages that want to be found. `python3 tools/site/sitemap.py` writes it.
+- `llms.txt` says what the site is, what's open and where things are. It is written by hand and **goes out of date with the season**.
+- Photographs are kept out of image search except the one from Raipur (`_headers`, `robots.txt`).
+- `python3 tools/check/heads.py` checks all of this in a second.
+
+---
+
+## 11. Rules that must not be broken
+
+1. **Nothing untrue is published.** No invented numbers, quotes, winners, partners or events. The whole proposition is that
+   you can check.
+2. **Only real photographs, and drawings that are plainly drawings.** No stock or generated picture that suggests an event took place.
+3. **No student's name, picture or words without consent**, and none in documents, tests or examples.
+4. **The function decides the price.** Never trust an amount from the browser.
+5. **Certificate IDs are permanent.** Never renumber or drop a record. Never edit `data/certificates.js` by hand.
+6. **The `www` address keeps working**, with `?id=`.
+7. **No email addresses or phone numbers in the register.** It is public.
+8. **No build step, no libraries, no framework.**
+9. **Readable without JavaScript, without WebGL and with reduced motion.**
+10. **No sideways scrolling at 375 px, no script errors, 44 px targets, a visible focus ring.**
+11. **At least half of every exam paper is competency-based.**
+12. **Printing is true A4** through the hidden iframe.
+13. **A new third party, or a new key in the browser's storage, means updating `privacy.html`, `cookies.html` and `technology.html`.**
+14. **No artwork from other games or companies, and no State Emblem.** Our blocks are our own. (The State Emblem of India is restricted by
+    law; it was on an earlier version and was removed.)
+
+---
+
+## 12. Traps
+
+- **Old files look alive.** `script.js`, `style.css`, `assets/js/ith-study.js` and about 170 others do nothing. See §4.
+- **Two folders called data.** Study content loads from `assets/official/data/`; the register from `data/`.
+- **Version numbers.** Files are loaded as `ith.css?v=1`. When you change CSS or JavaScript, raise `V` in `tools/site/chrome.py` and run `stamp.py`, or returning
+  visitors get the old one.
+- **Islands are cached for a day.** After baking one again, people who came yesterday can see the old one until tomorrow.
+- **`contact.html` and `Contact.html` are two files.** Edit both.
+- **`admin.html` has two `<h1>`s** on purpose: the door, then the room. Only one shows at a time.
+- **Class names are shared.** `ith.css` and `in.css` already use short ones such as `.in`, `.r`, `.top`, `.line`, `.say`, `.next`, `.post`, `.who`. Search before you
+  invent one.
+- **Testing without a graphics card is slow.** The speed control will step down to pictures in a few seconds, which is right. Set `window.ITH_KEEP_3D = true` before the page loads
+  to look at the 3D.
+- **Many test pages in one browser starve each other.** Wait for a state, not for a number of milliseconds.
+- **Printing in Safari** ignores some `@page` rules. `print-paper.css` handles it; read its comments before changing it.
+- **Study Hub chapter names** follow the books as they were when written. NCERT's new books may name some chapters
+  differently.
+
+---
+
+## 13. Recipes
+
+### Change words on a page
+Edit the HTML. If the words are a question and answer, change the `FAQPage` data in the same file too; `heads.py` compares them.
+
+### Change the header, menu, footer or head tags
+Edit `tools/site/chrome.py`, then `python3 tools/site/stamp.py`. `--check` shows what would change without writing.
+
+### Change CSS or JavaScript
+Raise `V` at the top of `tools/site/chrome.py`, run `stamp.py`. If you changed anything inside a `prefers-reduced-motion` block, run `python3 tools/site/calm.py`.
+
+### Add a page
+1. Copy `judging-process.html`. Change the title, description, canonical address and `og:url`, the breadcrumb, and `data-scene` on `.dio`.
+2. Add it to the right line in `tools/site/chrome.py` (that feeds the menu and the footer) and to `sitemap.html`.
+3. `stamp.py`, `sitemap.py`, `heads.py`, then the page checks (§14).
+4. Add it to `llms.txt` if an assistant should know about it.
+
+### Reuse or adjust an island
+On `<section class="dio …">`: `data-scene` picks it, `data-env` the time of day, `data-yaw`, `data-pitch` and `data-w` the camera, `data-cast="moss,pip"` or `none` who is there. The
+second class (`golden`, `dusk`…) is the sky colour shown before the island is ready; keep it the same as `data-env`.
+
+### Change or build an island
+Needs Python with NumPy and Pillow, and gcc. The small islands are in `tools/world/dio.py`, the home ones in `isl_*.py`, buildings and trees in
+`kit.py` and `props.py`.
+
+```
+bash tools/world/build.sh d_wish                                  # or hero, science, train, cast, walk, via3 …
+node tools/check/run.js "node tools/site/stills.mjs d_wish"       # its still picture
 ```
 
-The inline bootstrap `document.documentElement.classList.replace('no-js','js')`
-at the top of every `<body>` is what makes this safe — the fallback applies only
-when scripting genuinely did not run.
+A build repeats to within a rounding error, so a changed `.bin` you didn't expect means something is wrong. `blocks.bin` is
+rewritten every time and must come out the same unless you changed `tex.py` or `pal.json`.
 
-**After this fix:** competition.html **2,938** indexable words, about.html
-**3,914**, judging-process.html **3,543**.
+### Add questions
+1. Find the key (§7) and check the chapter is in the syllabus.
+2. Add to the matching file in `assets/official/data/`, or make a new one there that adds to it.
+3. `node tools/site/study-map.mjs` (which class loads which file), then `node tools/site/check-papers.mjs`.
+4. Open the chapter and look at it.
 
----
+### Change a price or a promo code
+`functions/api/create-order.js` **and** `talent-utsav.html` with `fair.js`, then `node tools/check-prices.mjs`.
 
-## 11. Invariants — rules that must not be broken
-
-1. **No backend, no build step, no framework, no npm.** Vanilla HTML/CSS/JS only.
-2. **Never publish content that is not true.** No invented statistics, no
-   placeholder photos implying events that did not happen, no fake contact
-   details. (A dummy phone number `+91-98765-43210` once shipped in the homepage
-   Organization schema — it was removed. Do not reintroduce that class of error.)
-3. **Only real media.** One genuine photograph exists. Do not add stock or
-   generated imagery that implies real events.
-4. **The no-JS reveal fallback stays.** See §10.
-5. **Every number uses `--font-family-num`** with tabular figures.
-6. **8-point spacing tokens only** — no arbitrary `padding: 13px`.
-7. **≥44 px touch targets** and `:focus-visible` on everything interactive.
-8. **Every generated exam paper is ≥50% competency-based.**
-9. **Zero horizontal overflow at 375 px** and **zero JS errors** on every page —
-   verified before any commit (§14).
-10. **Print output must be true A4** via the isolated-iframe pipeline (§8.3).
-11. **If you add a third-party service, update `technology.html` and
-    `privacy.html`** — both publish an exhaustive list.
-12. **Certificate IDs are permanent.** A certificate that cannot be verified years
-    later is worthless. Never renumber or remove issued records.
+### Change the shared picture
+`assets/og-cover.jpg`, 1200 × 630. A page can have its own: put `assets/og/PAGE.jpg` (name in small letters) there and run `stamp.py`.
 
 ---
 
-## 12. Traps and gotchas
+## 14. Testing
 
-- **`gallery.js` and `.reveal` are legacy but load-bearing.** `.reveal` is used on
-  ~45 pages and depends on `script.js`. The newer homepage uses `.hm-reveal`
-  (progressive enhancement — visible by default) which is the better pattern.
-- **`.ith-cards.reveal.is-visible .ith-card`** — this selector expects `is-visible`
-  but `script.js` adds `visible`. The card stagger animation therefore never
-  fires. Harmless (nothing is hidden by it) but confusing.
-- **Scroll-reveal tests are timing-sensitive.** Scrolling faster than the
-  IntersectionObserver can react produces false "content is hidden" failures. Use
-  realistic scroll steps with pauses.
-- **`admin.html` and `certificate.html` each declare two `<h1>`s** because they
-  render two mutually exclusive states; exactly one is visible at runtime. Both
-  are `noindex` + robots-disallowed. This is intentional — do not "fix" it by
-  deleting a heading.
-- **`--spacing-5/7/10` were once referenced but undefined**, silently collapsing to
-  zero. They are now defined. Verify a token exists before using it.
-- **`style.css` is 240 KB but gzips to ~43 KB.** Minification is *not* the win it
-  appears to be. A hand-rolled CSS minifier was written and **discarded because it
-  dropped 472 of 723 selectors**. Do not hand-roll one; use a real tool
-  (cssnano/csso) behind a proper build step or leave it alone.
-- **Images must carry `width`, `height` and `loading`** or CLS regresses.
-- **WebP is served via `<picture>` with JPEG/PNG fallback.** Keep the fallback.
-- **`og:image` must stay 1200×630** (`assets/og-cover.jpg`). The square `logo.jpeg`
-  is the *schema* logo — a different thing. Do not conflate them.
+The checks drive a real browser with [Playwright](https://playwright.dev) (Node). Nothing else is needed.
 
----
-
-## 13. Recipes — how to do common tasks
-
-### Announce a new competition season
-1. Update `competition.html`: title, meta description, `Event` schema (`name`,
-   `startDate`), hero, body copy, FAQ, and the countdown `launchDate`.
-2. Update the homepage hero status pill and `#hmCountdown`'s `data-target`.
-3. Move the previous season to past tense on `index.html` (recap section),
-   `events.html` and `news.html`.
-4. Update `llms.txt` (it states current status).
-5. Re-verify at 375/1440 px.
-
-### Publish results / issue certificates
-1. Use `admin.html` to import and validate participant rows.
-2. Regenerate `data/certificates.js`; commit it.
-3. Confirm `meta.resultsPublished` and `meta.downloadsEnabled`.
-4. Spot-check several IDs through `verifycertificate.html` and `StudentPortal.html`.
-
-### Add questions to a chapter
-1. Create `data/qbank-<subject>-<grade>-<chapterslug>-extN.js` using the push
-   pattern in §7.
-2. Register it in `study.html` **after** the base bank file.
-3. Run `data/coverage/_coverage_report.js` — it must pass duplicate detection and
-   the ≥50% competency gate.
-
-### Add a new page
-Copy the head/nav/footer shell from an existing page (`safety.html` is a clean
-template), then: unique title (≤62) and description (≤160), self-referential
-canonical, OG/Twitter tags, `BreadcrumbList` + `WebPage` JSON-LD, add it to
-`sitemap.xml` with a `<lastmod>`, add it to the footer, and add it to `llms.txt`
-if it matters to AI systems.
-
-### Regenerate the social share image
-Build an HTML card at exactly 1200×630, screenshot it with Playwright to
-`assets/og-cover.jpg` (JPEG, quality ~88). Keep the brand: dark radial background,
-gold accents, Cormorant headline, Inter stat row.
-
----
-
-## 14. Testing and verification
-
-There is no test framework. Verification is done by driving a **real browser with
-Playwright**, which is installed at `/opt/node22/lib/node_modules/playwright`.
-
-```js
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
-const b = await chromium.launch({ args: ['--no-sandbox', '--no-proxy-server'] });
-// Block non-file:// requests for speed; allow fonts.g* when testing typography.
-await ctx.route('**/*', r => r.request().url().startsWith('file://') ? r.continue() : r.abort());
+```
+node tools/check/run.js                     everything, about four minutes
+node tools/check/run.js heads               titles, FAQ data, shared parts, prices, exam papers (seconds)
+node tools/check/run.js pages               every page: desktop, phone, reduced motion, no JavaScript
+node tools/check/run.js forms               registration and payment, results, verify, records office, the ticket
+node tools/check/run.js study               the Study Hub and the Practice Arena
+node tools/check/run.js "node tools/check/pages.js 375x812 0/4"      or any command, with the site running beside it
 ```
 
-**The mandatory pre-commit checks:**
-
-| Check | Requirement |
+| Check | What it promises |
 |---|---|
-| Horizontal overflow | `scrollWidth - clientWidth === 0` on every page at **375 px** (also test 768/1440) |
-| JavaScript errors | Zero `pageerror` events on every page |
-| Structured data | Every JSON-LD block `JSON.parse`s |
-| Titles/descriptions | Unique; ≤62 / ≤160 chars |
-| Internal links | Every `href="*.html"` resolves to a real file |
-| Print output | Certificate/paper measures 794 px (A4) with no overflow |
-| No-JS indexability | With `javaScriptEnabled:false`, `<main>` still exposes its content |
+| `pages.js` | No script errors, nothing wider than the screen, no broken links or anchors, one `<h1>`, labels on fields, alt text, 44 px targets on a phone, nothing left invisible after scrolling, no request to anybody outside |
+| `tickets.js` | The whole registration with the **real** payment functions and a stand-in for Razorpay, including a tampered price, a blocked window, a school order and the closing time |
+| `results.js` | Results, verify (typed, camera, photo), certificate and records office, with an invented register |
+| `study.js`, `arena.js` | Every way of studying, saved progress, printing, search, keyboard, no storage |
+| `heads.py` | What search engines read |
+| `unused.py` | Files no page uses |
 
-> **Note on measuring performance in a sandbox:** if outbound network is proxied,
-> Google Fonts requests can take ~13 s and destroy the LCP measurement. Measure
-> with fonts **blocked** to get the site's true cost (LCP ≈ 116–188 ms), and treat
-> font latency as a separate, network-dependent factor.
+The tests never contact Razorpay or FormSubmit, and they never read the real register: they swap it for one with made-up people. Keep it that way.
+
+They can't tell you whether something looks right. After a visual change, look at it: 1440, 1024 and 375 px wide, by scrolling as a person would.
 
 ---
 
 ## 15. Deployment
 
-- **Host:** a static host — **Netlify, Vercel or Cloudflare Pages** (confirm which
-  before making host-specific changes).
-- **Canonical origin:** `https://www.inspiretalenthub.in` — every canonical, OG URL
-  and sitemap entry uses this exact host.
-- **Critical host configuration:** the site must be reachable at **one** origin.
-  Set `www.inspiretalenthub.in` as the primary domain and **301-redirect**
-  everything else to it: the non-`www` apex, `http://`, and the host's free deploy
-  subdomain (`*.netlify.app` / `*.vercel.app` / `*.pages.dev`). Failing to do this
-  is the main cause of "Duplicate without user-selected canonical" and "Page with
-  redirect" in Google Search Console — those are **hosting settings, not code
-  defects**, and cannot be fixed in this repository.
-- **Deploy = commit + push.** There is no build.
-- **Search Console:** submit `https://www.inspiretalenthub.in/sitemap.xml`.
+- **Cloudflare Pages** publishes `main` as it is. Every other branch gets its own preview address, shown on the commit in GitHub under "Cloudflare
+  Pages". Previews run the two functions as well, so give the preview environment Razorpay's **test** keys.
+- **One address.** Every page names `https://inspiretalenthub.in/` as canonical. `http://`, `www.` and the `pages.dev` address should
+  redirect to it with a 301 that **keeps the path and the `?id=`**. That is a setting at Cloudflare (Bulk Redirects or a Redirect Rule), not in this repository.
+- Pages work with and without `.html`: Cloudflare serves both.
+- After a release: open home, `talent-utsav`, `student-portal` and `verifycertificate`, and submit `sitemap.xml` in Search Console if pages were added.
 
 ---
 
-## 16. Known open issues
+## 16. Open issues
 
-| Issue | Notes |
+| Issue | Note |
 |---|---|
-| **Duplicate/redirect URLs in Search Console** | Fix at the host: one canonical origin + 301s (§15). Not a code issue. |
-| **Uppercase filenames** | `Contact.html`, `StudentPortal.html`. Renaming needs ~183 link updates + canonicals + sitemap + host 301s. |
-| **`sameAs` profiles unverified** | The homepage Organization schema declares Facebook/Twitter/LinkedIn/Instagram accounts. **Confirm these exist or remove them** — asserting profiles that do not exist is a credibility risk. |
-| **`foundingDate: 2020`** | In the Organization schema; unverified. Confirm with the business owner. |
-| **Eight thin pages** (199–280 words) | `campus-ambassador`, `careers`, `cookies`, `disclaimer`, `events`, `news`, `reviews`, `workshops`. |
-| **CSS/JS not minified** | See the warning in §12. Needs a real build step, not a hand-rolled minifier. |
-| **Success stories are representative** | `success-stories.html` uses named students/schools as representative examples, not verified case studies. Replace with consented real stories when available. |
-| **`success.html` is orphaned** | Nothing links to it and no plain form sets FormSubmit's `_next`, so those users land on FormSubmit's generic thank-you page. Fixing it requires per-form `_next` values *and* copy that fits every form type (§19). `Contact.html` already has its own inline success panel. |
-| **Study Hub content depth** | Only Class 10 Science approaches the Gold-Standard target. Expanding the remaining chapters/subjects/boards is the largest outstanding content programme. |
+| **The register is one public file** | That is how checking works without a server, and `privacy.html` says so. A small function that answers one ID or name at a time would show less |
+| **Terms and safety page disagree** | `terms.html` gives a broad licence to publish entries; `safety.html` promises that work isn't shown without consent. One should follow the other |
+| **Automated marking** | The terms allow it; `judging-process.html` and the brochure say subject experts read the work. Decide and align |
+| **Brochure PDF** | Still says registration closes on 5 January 2027 |
+| **Monsoon Minds results** | Not in the register |
+| **Leftover files** | About 170, 12 MB (§4), among them old photographs (`assets/temporary-photos/`), third-party textures (`assets/minecraft/`) and scripts with retired codes. No page needs them. Removing them is the owner's call |
+| **General's video message** | Not recorded yet; the page says so |
+| **Older season facts** | What `competition.html` says about seasons before 2026 came from the old site and hasn't been checked |
+| **Study Hub depth** | Only Class 10 Science is close to the standard in §7 |
 
 ---
 
-## 17. Feature catalogue — what every feature does
+## 17. Features
 
-This section is the **functional specification**. §5 lists the pages; this lists the
-*capabilities*, what each one is for, where it is implemented, and what makes it
-appear or not appear.
-
-### 17.1 Competition-side features
-
-| Feature | What it does for the user | Implemented in | Notes / conditions |
-|---|---|---|---|
-| **Season landing page** | Explains the current competition: what it is, who can enter, arenas, dates, fees, rules | `competition.html` | The single page that must be rewritten every season |
-| **Live countdown** | Counts down to the moment registration opens | `competition.html` (`#cmCountdown data-target`) + `assets/js/ith-competition.js`; `index.html` (`#hmCountdown data-target`) + `assets/js/ith-home.js` | Two separate countdowns exist. **They must carry the same timestamp**, and the `Event` schema `startDate` must match both. Currently `2026-08-31T09:00:00+05:30` |
-| **Pre-registration capture** | Lets a student register interest before the season opens | `competition.html` form → FormSubmit (§19) | Not a payment or a confirmed entry — it is an interest signal |
-| **Arena explanations** | Describes the eight competition categories | `index.html` (`.hm-arenas`), `competition.html`, `how-competitions-work.html` | Eight arenas; see §1 |
-| **Process transparency** | Shows how entries are judged, by whom, against what published criteria | `judging-process.html`, `how-competitions-work.html` | This is a *trust* feature, not decoration — it is the answer to "is this legitimate?" |
-| **Parent reassurance** | Answers safety, cost, data and legitimacy questions for guardians | `parent-guide.html`, `safety.html`, `privacy.html` | Parents are a decision-maker audience, not a secondary one |
-| **School / bulk participation** | Explains how a teacher or school enters many students at once | `schools.html`, `teachers.html` | Both carry their own lead forms |
-| **Preparation material** | Helps a student get ready to compete | `competition-preparation-guide.html`, `resources.html`, plus the whole Study Hub | The bridge between Product A and Product B |
-| **Past-season record** | Shows what actually happened last season | `index.html` recap, `events.html`, `news.html`, `gallery.html`, `hall-of-fame.html`, `impact.html` | Must be **past tense** once a season concludes |
-| **Social proof** | Student and school testimonials | `reviews.html`, `index.html` (`#testimonials`), `success-stories.html` | Names and schools are real Indian students/schools. See §16 on the "representative" caveat |
-
-### 17.2 Trust and verification features
-
-These exist so that a certificate issued by Inspire Talent Hub is worth something
-to a third party (a school, a college, a scholarship board) who has no relationship
-with us. Treat them as the most safety-critical part of the codebase.
-
-| Feature | What it does | Implemented in |
-|---|---|---|
-| **Result lookup** | A student searches for their own result by name or certificate ID | `StudentPortal.html` |
-| **Certificate rendering** | Draws the actual certificate, with the participant's details and an embedded QR | `certificate.html` + `assets/js/ith-cert-core.js` (`ITHCert`) |
-| **QR generation** | Produces the QR image with no external service and no network call | `assets/js/ith-qr.js` (`ITHQR.toSVG()`) |
-| **Public verification (typed)** | Anyone types a certificate ID and gets a verdict | `verifycertificate.html` |
-| **Public verification (scanned)** | Anyone scans the QR with a phone camera and lands on the verdict page | QR encodes `verifycertificate.html?id=…` |
-| **In-page QR scanner** | Scans a certificate using the site's own camera modal | `verifycertificate.html` (`BarcodeDetector` + `getUserMedia`), §8.2 |
-| **A4 certificate printing** | Produces a correctly-scaled printable/PDF certificate from any device | `printCertificate()` in `certificate.html`, §8.3 |
-| **Certificate registry** | The dataset every verification is checked against | `data/certificates.js` (`ITH_CERT_DB`) |
-| **Registry build tool** | Imports participant rows, validates them, exports the registry file | `admin.html` (3 steps: Import → Review & Validate → Publish settings & Export) |
-
-> **The verification promise in one line:** if an ID is not in `ITH_CERT_DB`, the
-> certificate is not real. Everything above exists to make that check trivially
-> easy for a stranger, and impossible to fake without repository access.
-
-### 17.3 Study Hub features
-
-Entry point `study.html`, engine `assets/js/ith-study.js`. Navigation is a
-**four-level drill-down**: Board → Class → Subject → Chapter → chapter hub.
-
-At the chapter hub the user is offered up to **ten tools**. The tools are rendered
-conditionally — a tool only appears if the chapter's data can support it. This is
-deliberate: it is better to show fewer tools than to show a tool that opens empty.
-
-| Tool | What it does | Appears only when |
-|---|---|---|
-| **Revision Notes** | Key points for the chapter, plus formulas if present | `notes.length` or `formulas.length` |
-| **Important Definitions** | Key terms with explanations | `cards.length` |
-| **Formula Sheet** | Just the formulas, for last-minute revision | `formulas.length` |
-| **Flashcards** | Flip-card drill over the chapter's terms | `cards.length` |
-| **Match-up Game** | Timed term↔meaning matching game | `authoredCards` **and** `cards.length >= 3` |
-| **Practice Test** | Chapter questions with instant feedback and scoring | `questions.length` |
-| **True or False** | Fast concept check generated from the notes | `notes.length` |
-| **Fill in the Blanks** | Recall drill over key terms | `cards.length >= 4` |
-| **Exam Paper (80 marks)** | Generates and prints a full CBSE-style annual paper | `questions.length` |
-| **Exam Tips & Common Mistakes** | What to focus on and what students get wrong | `notes.length` or `cards.length` |
-
-Additional Study Hub capabilities:
-
-| Feature | What it does | Implemented in |
-|---|---|---|
-| **Chapter search** | Filters the chapter list as you type | `#shChapterSearch` in `ith-study.js` |
-| **Bookmarking** | Star a chapter to find it again | `ITHDash.toggleBookmark` → `ith_bookmarks` |
-| **Per-chapter progress** | Shows "Not started" / "Keep practising" / "Practised" / **"Mastered"** with best score | `ITHDash.chapterProgress` → `ith_stats` |
-| **Continue where you left off** | Returns the student to their last chapter | `ITHDash.setLast/getLast` → `ith_last` |
-| **Study goal** | A target the student sets for themselves | `ith_goal` |
-| **Dashboard** | Aggregated stats, streaks, weak areas, bookmarks | `ITHDash.renderDashboard` |
-| **Practice Arena** | Cross-chapter mixed practice with category selection | `practice.html` + `assets/js/ith-practice.js` (`ITH_PRACTICE`) |
-
-`ITHDash` public API — the only supported way to touch Study Hub state:
-
-```js
-window.ITHDash = {
-  record, setLast, getLast,
-  isBookmarked, toggleBookmark, listBookmarks,
-  chapterProgress, hasActivity, renderDashboard
-};
-```
-
-**Never read or write the four localStorage keys directly from another module.**
-Go through `ITHDash`, or the shapes will drift and the dashboard will silently
-mis-report a student's progress.
-
-### 17.4 Institutional / credibility features
-
-These pages are not filler. They are what a journalist, a school principal or an
-AI assistant reads to decide whether this organisation is real.
-
-| Page | Purpose |
+### Competitions
+| Feature | Where |
 |---|---|
-| `about.html` | Who we are, what we stand for |
-| `technology.html` | How the platform is actually built, what it stores, which third parties are involved |
-| `security.html` + `.well-known/security.txt` | Responsible disclosure policy (RFC 9116) |
-| `accessibility.html` | Conformance target, checks actually run, known limitations |
-| `privacy.html`, `cookies.html`, `terms.html`, `refund.html`, `disclaimer.html` | Legal and policy surface, including DPDP Act 2023 and children's data |
-| `code-of-conduct.html` | Behaviour rules including the AI-tools policy for entries |
-| `safety.html` | Child-safety posture |
-| `impact.html`, `hall-of-fame.html` | Outcomes and recognition |
-| `media.html`, `downloads.html` | Press and brand assets |
-| `faq.html`, `sitemap.html`, `404.html` | Navigation and support surface |
+| All fifty competitions with filters by class, team size and carriage | `competition.html`, `board.js` |
+| Registration for one student or a school, promo code, payment, printed ticket, calendar file | `talent-utsav.html`, `success.html` |
+| Closing by itself at the deadline, on the page and in the function | `fair.js`, `create-order.js` |
+| How entries are marked, with a real rubric | `judging-process.html` |
+
+### Results and certificates
+| Feature | Where |
+|---|---|
+| Search by name; two people with the same name are told apart by school | `student-portal.html` |
+| Check an ID by typing it, with the camera, or from a photo | `verifycertificate.html` |
+| Print or save the certificate on one A4 page | `certificate.html` |
+| Turn a spreadsheet into the register | `admin.html` |
+
+### Study Hub (`study-learn.html`)
+The address says where you are, so links and the back button work: `#cbse/8/science/friction/test`. Up to ten ways to study a chapter; each
+appears only when there is something in it.
+
+| Tool | Needs |
+|---|---|
+| Notes | notes or formulas |
+| Key words, Flashcards | key words |
+| Formulas | formulas |
+| Match | at least three written key words |
+| Test, Exam paper | questions |
+| True or false | notes |
+| Blanks | at least four key words |
+| Exam tips | notes or key words |
+
+Also: search across chapters, bookmarks, highlights, a diary with streaks and weak topics, a daily goal, a list of questions answered wrongly, and "carry
+on where you stopped". A test score of 85% or more marks a chapter as mastered.
+
+### Practice Arena
+Pick a climber, topics and a length; each right answer is a step up the stairs. With or without a clock.
 
 ---
 
-## 18. End-to-end user journeys
+## 18. Journeys
 
-Read these to understand how the pieces connect in practice. Each step names the
-file that serves it, so a journey doubles as a regression checklist.
+Use these as a checklist after a large change.
 
-### Journey A — A student enters a competition
-
-1. Arrives on `index.html` (usually from search or a school WhatsApp forward).
-2. Reads the hero status pill — it tells them whether a season is **open**,
-   **upcoming**, or **concluded**, and links to `competition.html`.
-3. On `competition.html` they see the countdown, arenas, eligibility, fees, rules.
-4. If they still have doubts they follow links to `how-competitions-work.html`,
-   `judging-process.html`, `safety.html` or `parent-guide.html`.
-5. They submit the pre-registration form → the enquiry arrives by email (§19).
-6. They prepare using `competition-preparation-guide.html`, `resources.html`
-   and the Study Hub.
-
-**Failure mode to watch:** if the homepage status pill and `competition.html`
-disagree about the season, this journey breaks trust at step 2 — before the user
-has read a single real sentence.
-
-### Journey B — A student checks a result and gets a certificate
-
-1. Goes to `StudentPortal.html` and searches by name or certificate ID.
-2. Sees their result; if the registry says results are published and downloads are
-   enabled, they proceed.
-3. Opens `certificate.html`, which renders the certificate with their details and a
-   generated QR code.
-4. Prints or saves it as PDF through the **isolated-iframe A4 pipeline** (§8.3), so
-   it comes out correct even from a ₹8,000 phone.
-
-**Failure mode to watch:** `meta.resultsPublished` / `meta.downloadsEnabled` in
-`data/certificates.js` gate steps 2–3. If results are announced publicly but these
-flags are false, students hit a dead end.
-
-### Journey C — A stranger verifies someone else's certificate
-
-*(A school admissions officer, a scholarship board, a recruiter.)*
-
-1. Scans the QR on the printed certificate with a normal phone camera — or types
-   the ID into `verifycertificate.html`.
-2. The page looks the ID up in `ITH_CERT_DB`.
-3. **Match:** participant name, competition, category and issue date are shown.
-   **No match:** it says so plainly.
-4. No account, no app, no permission required — by design.
-
-### Journey D — A student uses the Study Hub
-
-1. Lands on `study.html` (often directly from search).
-2. Board → Class → Subject → Chapter.
-3. Picks one of the ten tools (§17.3).
-4. Takes a practice test; the score is recorded via `ITHDash.record`.
-5. Progress badges update; the chapter can reach **Mastered**.
-6. Optionally generates and prints an 80-mark exam paper.
-7. Returns later — `ith_last` offers "continue where you left off".
-
-**No login exists at any step.** Everything is on-device (§8.5).
-
-### Journey E — A teacher or school gets involved
-
-1. `schools.html` or `teachers.html` — bulk participation, recognition, logistics.
-2. Submits the school-partnership or educator form (§19).
-3. May also use `resources.html`, `workshops.html`, `downloads.html`.
-
-### Journey F — A search engine or AI assistant reads the site
-
-1. Fetches `robots.txt` → `sitemap.xml` (44 URLs, all with `<lastmod>`).
-2. Optionally reads `llms.txt` for a plain-language description of the site and its
-   current status.
-3. Crawls pages, many of which **run no JavaScript**. Content is still readable
-   because of the `html.no-js` / `@media (scripting: none)` reveal fallback
-   (§10, §11) — without it these pages expose almost no text.
-4. Parses the JSON-LD: `WebPage`×45, `BreadcrumbList`×45, `FAQPage`×13, plus
-   `EducationalOrganization`, `WebSite`+`SearchAction`, `Course`+`CourseInstance`,
-   `Event` and `Article` — **111 valid blocks**.
+- **A student enters.** Home → `competition.html` or `talent-utsav.html` → tickets → details → review → pay → `success.html`. If home and
+  the ticket page disagree about dates, trust is gone at the first step.
+- **A student looks for a result.** `student-portal.html` → name → card → certificate → print. `meta.resultsPublished` and
+  `meta.downloadsEnabled` in the register open these two doors.
+- **A stranger checks a certificate.** Scans the code → `verifycertificate.html?id=…` → sees the name, competition and result, or that there is no such certificate.
+- **A student studies.** `study.html` → class → subject → chapter → tool → score saved on the device.
+- **A teacher brings a class.** `schools.html` → `talent-utsav.html`, "a school" → fifteen or more, 40% off.
+- **A parent worries.** `parent-guide.html` → `safety.html`, `judging-process.html`, `refund.html`.
+- **A search engine or assistant reads.** `robots.txt` → `sitemap.xml` → pages without JavaScript; `llms.txt`.
 
 ---
 
-## 19. Forms, lead capture and communications
+## 19. Forms
 
-**There is no backend, so there is no database of leads.** Every form on the site
-posts directly to a third-party form relay, and the submission arrives as an
-**email**. The inbox *is* the CRM.
+Everything except registration goes through **FormSubmit** to `info@inspiretalenthub.in`. `site.js` sends the form without leaving the page; without
+JavaScript it is an ordinary form post. **The inbox is the only record**: there is no database of enquiries, so someone has to read it and keep it.
 
-- **Relay:** FormSubmit — `https://formsubmit.co/info@inspiretalenthub.in`
-- **Destination:** `info@inspiretalenthub.in`
-- **Method:** ordinary HTML `POST`, no JavaScript required to submit
-- **Common hidden fields:** `_subject` (routing label), `_template=table`
-  (readable email layout), `_captcha=false`
+The hidden `_subject` field is the only thing that tells enquiries apart. Keep each one different. Every subject ends in "- Inspire Talent Hub".
 
-### The thirteen public forms
+| Page | Subject |
+|---|---|
+| `contact.html`, `Contact.html` | New Contact Form Submission |
+| `schools.html` | School Partnership Enquiry |
+| `teachers.html` | Educator Interest |
+| `campus-ambassador.html` | Campus Ambassador Application |
+| `careers.html` | Careers Interest |
+| `partners.html` | Partnership Enquiry |
+| `workshops.html` | Workshop Updates |
+| `scholarships.html` | Scholarship Notifications |
+| `events.html` | Event Announcements |
+| `news.html` | News Subscription |
+| `resources.html` | Resource Updates Subscription |
+| `student-portal.html` | Result Lookup Request |
+| `success-stories.html` | Student Story |
+| `reviews.html` | My Inspire Experience |
+| `join.html` | sticker signup request |
 
-Each carries a distinct `_subject`, which is the **only** way to tell submissions
-apart in the inbox. Keep them unique.
-
-Twelve are plain `POST` forms. **`Contact.html` is the exception:** it also posts
-to FormSubmit as a fallback, but when JavaScript is available its submit handler
-calls `preventDefault()` and posts to the **AJAX endpoint**
-(`formsubmit.co/ajax/…`) with `fetch`, so the visitor never leaves the page and
-sees an inline success panel instead.
-
-| Page | `_subject` | What the lead means |
-|---|---|---|
-| `Contact.html` | New Contact Form Submission | General enquiry |
-| `competition.html` | New Pre-Registration Alert | **Highest-value lead** — wants to compete |
-| `index.html` | New Newsletter Subscription | Newsletter |
-| `schools.html` | School Partnership Enquiry | Institutional participation |
-| `teachers.html` | Educator Interest | Teacher / coordinator |
-| `partners.html` | Partnership Enquiry | Sponsor / partner |
-| `campus-ambassador.html` | Campus Ambassador Application | Student ambassador |
-| `careers.html` | Careers Interest | Job applicant |
-| `workshops.html` | Workshop Interest | Workshop demand |
-| `scholarships.html` | Scholarship Updates Interest | Scholarship demand |
-| `events.html` | Event Updates Subscription | Event notifications |
-| `news.html` | News Subscription | News notifications |
-| `resources.html` | Resource Updates Subscription | Resource notifications |
-
-*(`verifycertificate.html`, `StudentPortal.html` and `admin.html` also contain
-`<form>` elements, but those are **local** — intercepted with `preventDefault()`
-and handled entirely in-browser. They send nothing anywhere. Do not "wire them
-up"; that is the design.)*
-
-### Operational consequences you must understand
-
-- **The email address is a hard dependency.** If `info@inspiretalenthub.in` stops
-  being monitored, every lead on the site is silently lost. Nothing on the site
-  will show an error.
-- **FormSubmit requires activation.** The first submission to a new address
-  triggers a confirmation email that must be clicked, or nothing is delivered.
-- **Changing the address means editing 13 files.** There is no shared constant,
-  and `Contact.html` contains the address **twice** (the `action` fallback and the
-  `fetch` AJAX URL) — both must be changed together.
-- **Submissions are not stored by us.** There is no export, no dashboard, no
-  retry. This is consistent with the privacy promise on `privacy.html`, but it
-  means the inbox must be backed up like a system of record — because it is one.
-- **Known gap:** `success.html` ("Registration Confirmed") exists but **nothing
-  links to it**, and no form sets FormSubmit's `_next` field. After submitting,
-  users land on FormSubmit's generic thank-you page instead of a branded one.
-  Fixing it means adding `_next` per form *and* rewriting `success.html` so its
-  wording fits every form type — a copy decision, not just a code change.
-  (`Contact.html` is unaffected: it shows its own inline success panel.)
+- FormSubmit has to be confirmed once for each address: the first form sends a confirmation email.
+- To change the address, search the repository for `formsubmit.co`: it is in each form and once in `site.js`.
+- Forms on `admin`, `certificate`, `faq`, `hall-of-fame`, `verifycertificate`, `study` and the search on `student-portal` work in the browser and send nothing.
 
 ---
 
-## 20. Operational runbooks
+## 20. Runbooks
 
-These are the recurring **business** processes the software has to support. §13
-gives the mechanical steps; this gives the surrounding operation.
+### A new season
+Search for the old season's name and dates first: `grep -rn "10 January 2027\|2027-01-1" *.html llms.txt functions assets/js/fair.js`
 
-### Runbook 1 — Running a competition season
+| When | What to change |
+|---|---|
+| Announced | `talent-utsav.html` or its successor; home (countdown, board, ticket, structured data); `events.html`, `competition.html`, `news.html`, `faq.html`, `schools.html`, `llms.txt`; the brochure |
+| Open | `functions/api/create-order.js`: competitions, prices, `REG_CLOSES_DEFAULT`; the same in `fair.js`; `check-prices.mjs` |
+| Closed | Happens by itself at the closing time. Then put the page in the past tense |
+| Results | The runbook below; `student-portal.html`, `news.html`, `hall-of-fame.html` |
+| Over | Past tense everywhere. Add photographs only if they exist and the people in them agreed |
 
-| Phase | What happens in the business | What must change in the software |
-|---|---|---|
-| **Announce** | New season named and dated | `competition.html` (title, meta, `Event` schema, hero, copy, FAQ, `launchDate`); homepage status pill + `#hmCountdown data-target`; `llms.txt` |
-| **Open** | Registration opens | Status pill → open; countdown reaches zero and must degrade gracefully, not display negative time |
-| **Compete** | Entries submitted | Usually no site change |
-| **Judge** | Independent judging against published criteria | `judging-process.html` must already describe exactly what is being done |
-| **Publish results** | Winners announced | Regenerate `data/certificates.js` via `admin.html`; set `meta.resultsPublished` |
-| **Certify** | Certificates issued | Set `meta.downloadsEnabled`; spot-check IDs in `StudentPortal.html` **and** `verifycertificate.html` |
-| **Archive** | Season concludes | Move the season to **past tense** on `index.html` recap, `events.html`, `news.html`; add real photos only if they exist; update `impact.html` / `hall-of-fame.html` |
+**One page saying "open" while another says "closed" is the most common mistake in this repository's history.** Search again before you commit.
 
-> **The single most common defect in this codebase's history is season drift** —
-> one page saying "live now" while another says "coming soon". After any season
-> change, grep the whole repo for the old season name and the old date before
-> committing.
+### Issuing certificates
+1. Get the final list as a CSV: name, school, competition, year, result, rank.
+2. Open `admin.html`, bring in the sheet, and fix every row it complains about.
+3. Set the event's name and the issue date. Leave **"Keep everyone who's already on the register"** on.
+4. Download `certificates.js`, replace `data/certificates.js` with it, commit.
+5. Look up three people and one invented ID, which has to fail. Print one certificate from a phone.
 
-### Runbook 2 — Issuing certificates
+### Adding to the Study Hub
+The recipe in §13. New questions are written, not produced by changing the numbers in old ones.
 
-1. Collect the final participant list (name, school, competition, category, result).
-2. Open `admin.html` → **Import Participant Data**.
-3. **Review & Validate** — resolve every flagged row. Do not publish with warnings
-   outstanding; a bad row becomes a certificate that fails verification in public.
-4. **Publish Settings & Export** → produces `data/certificates.js`.
-5. Commit and deploy that file. *This is the moment the certificates become real.*
-6. Verify by sampling: pick several IDs (including one that should **not** exist)
-   and run them through `verifycertificate.html`. The non-existent one must fail.
-7. Print one certificate end-to-end from a **phone** and confirm A4 output (§8.3).
+### A security report
+Reports come to `info@inspiretalenthub.in`. `security.html` says what we promise. Move `Expires:` in `.well-known/security.txt` forward before 11 August 2027.
 
-**Never hand-edit `data/certificates.js`.** The ID hash and record shape are
-produced by the tool; a hand-edit that looks fine can break lookups.
-
-### Runbook 3 — Adding or extending Study Hub content
-
-1. Decide the exact content key: `board|grade|subjectId|slug(chapter)` (§7).
-   Getting this wrong makes content silently invisible — there is no error.
-2. Ensure the chapter exists in `ITH_SYLLABUS` for that board/grade/subject.
-3. Add notes/definitions/formulas to `ITH_STUDY_CONTENT`, questions to the
-   relevant bank, using the **push** pattern for extension files.
-4. Register the new file in `study.html` **after** its base file.
-5. Run `data/coverage/_coverage_report.js` — near-duplicate detection and the
-   **≥50% competency** gate must pass.
-6. Open the chapter in a browser and confirm the right tools unlocked (§17.3).
-
-**Editorial rule that overrides convenience:** questions are educator-grade and
-original. Producing "new" questions by swapping names or numbers in an existing
-question is explicitly forbidden — it inflates counts while degrading the product.
-
-### Runbook 4 — Handling a security report
-
-1. Reports arrive at `info@inspiretalenthub.in` (per `.well-known/security.txt`).
-2. `security.html` defines scope, out-of-scope, safe harbour, and what we ask of
-   researchers. It honestly states there is **no paid bounty**.
-3. Keep `Expires:` in `security.txt` in the future — an expired file signals a
-   dead policy.
-
-### Runbook 5 — Publishing any new page
-
-Follow the §13 recipe, then confirm all of: unique title (≤62) and description
-(≤160), self-referential canonical, OG/Twitter tags, `BreadcrumbList` + `WebPage`
-JSON-LD, an entry in `sitemap.xml` **with `<lastmod>`**, a footer link, an
-`llms.txt` entry if it matters to AI systems, and the §14 checks passing.
+### Somebody asks to be removed
+Take the record out with the records office (open the current register, export a CSV, delete the row, bring it back in with "keep everyone" off), and tell them that the
+certificate can no longer be checked online.
 
 ---
 
-## 21. Decision log — why the software is like this
+## 21. Why it is like this
 
-Understanding *why* prevents an eager future contributor from "fixing" something
-that is correct. Each entry is a decision that was made deliberately.
-
-| Decision | Why | What breaks if reversed |
-|---|---|---|
-| **No backend, no database** | An education site whose critical output is a verifiable document does not need one, and a static site cannot leak a database it does not have | Hosting cost, attack surface, and the privacy promise all change |
-| **No build step, no npm, no framework** | The site must be editable by opening a file. A build step is a permanent dependency and a permanent way for the site to become un-deployable | Anyone can no longer clone and edit; the deploy story stops being "push" |
-| **Login-free Study Hub, state in localStorage** | Removes the biggest drop-off in student tools, and means no child accounts to protect | Consent, storage and child-data obligations appear immediately |
-| **Certificate registry committed to the repo** | Verification works for anyone, forever, with no API, no uptime dependency and no rate limit | Verification becomes a service that can go down |
-| **QR encodes a verification *URL*, not the result** | A QR containing the result could be forged by generating a new QR. A URL forces a lookup against our registry | Certificates become trivially forgeable |
-| **Isolated-iframe print pipeline** | Browsers print the layout viewport; on a phone that produced unusable certificates and papers | Every certificate and paper printed from a phone comes out mis-scaled |
-| **`.reveal` animations must fall back when JS is off** | Non-JS crawlers saw almost nothing — `competition.html` exposed **5 indexable words**; with the fallback, **2,938** | Thousands of words disappear from search engines, silently |
-| **Homepage CSS is a separate, `hm-`-prefixed file** | Lets the homepage be redesigned from scratch without any risk of collateral damage to 47 other pages | Homepage changes start breaking unrelated pages |
-| **Exactly one real photograph** | The site previously shipped placeholder imagery implying events that never happened. That is a credibility risk far larger than a sparse gallery | The site starts asserting things that are not true |
-| **Three font families, one numeric font** | Cormorant Garamond (headings), EB Garamond (reading), Inter (everything else + tabular numbers). A ceiling of three keeps it typographically coherent and fast | Visual coherence and font-loading cost both degrade |
-| **CSS/JS shipped unminified** | No trustworthy minifier exists in this environment; a hand-rolled one silently destroyed 472 of 723 selectors. `style.css` gzips 237 KB → 43.8 KB anyway (measured) | Shipping a silently-corrupt stylesheet is far worse than shipping a larger correct one |
-| **Every claim on the site must be true** | The 500+ schools figure and similar claims are real, from the concluded season. The site's entire value proposition is verifiability | If one claim is found false, the certificates are worth nothing either |
+| Decision | Why |
+|---|---|
+| No build step, no libraries | Anyone can open a file and change it, and the site can't stop building in three years |
+| Our own 3D engine | It draws exactly these blocks, with their light baked in, in under 40 KB compressed. The general library on the old site was several times that before it drew anything |
+| Light baked in advance | Soft light on a phone without a graphics card to speak of |
+| Still pictures of every island | The site has to be good on a ₹8,000 phone, without JavaScript and for a search engine |
+| Each page looks like its subject | The old site used one card layout everywhere, and people said it looked machine-made |
+| No accounts in the Study Hub | No sign-up to put students off, and no children's data to protect |
+| The register is a file | Checking works for anyone, without a service that can go down |
+| The QR code holds an address | One that held the result could be forged with any QR generator |
+| The function works out the price | The old one trusted the browser: a changed page could pay ₹1 |
+| A hidden page for printing | Phones print the screen's layout, which ruined certificates |
+| Fonts from our own server | One company fewer that sees who visits |
+| The certificate keeps its old design | Certificates already issued have to look like the ones issued next |
 
 ---
 
 ## 22. Glossary
 
-| Term | Meaning |
+| Word | Meaning |
 |---|---|
-| **Arena** | One of the eight competition categories (Science & STEM, Mathematics, Creative Writing, Art & Design, Coding & AI, Quiz & GK, Innovation & Projects, Public Speaking) |
-| **Season** | One full competition cycle: announce → open → compete → judge → results → certificates → archive |
-| **Content key** | `board\|grade\|subjectId\|slug(chapter)` — the universal Study Hub lookup key |
-| **Competency item** | A question testing application/analysis rather than recall. **≥50%** of every generated exam paper must be competency items |
-| **Gold Standard** | The internal editorial bar for question-bank content, enforced by `data/coverage/_coverage_report.js` |
-| **Mastered** | A chapter progress state, awarded from practice-test performance stored in `ith_stats` |
-| **Certificate ID** | `ITH-<YEAR>-<COMPCODE>-<HASH6>`, e.g. `ITH-2026-CAQZ-87W1H7` |
-| **Registry** | `data/certificates.js` / `ITH_CERT_DB` — the committed dataset every verification checks against |
-| **Reveal** | The scroll-in animation classes (`.reveal`, `.hm-reveal`, …) that **must** fall back to visible without JavaScript |
-| **The pipeline** | The isolated-iframe A4 print mechanism (§8.3) |
-| **`hm-`** | Prefix reserved for homepage-only CSS in `assets/home.css` |
-| **`sh-` / `pa-`** | Prefixes for Study Hub and Practice Arena CSS |
-| **FormSubmit** | The third-party relay that turns every public form on the site into an email |
+| **Arena** | One of the eight subject areas |
+| **Season** | One full round: announce, open, compete, judge, results, certificates |
+| **Island, scene** | A piece of the block world: `assets/world/*.bin` |
+| **Stop** | One of the ten islands on the home page; also a section on the rail of an inside page (`data-stop`) |
+| **The rail** | The table of contents at the edge of an inside page, with a small train |
+| **Still** | A picture of an island for devices that can't draw it |
+| **Bake** | Working out light and shadow once, on a computer, instead of on every phone |
+| **Flat** | The version of a page with stills (`body.flat`) |
+| **Content key** | `board\|class\|subject\|slug`, how the Study Hub finds a chapter |
+| **Competency question** | One that asks a student to use an idea rather than repeat it |
+| **Register** | `data/certificates.js`, the list every certificate is checked against |
+| **Chrome** | The header, menu, footer and head tags that `stamp.py` looks after |
 
 ---
 
-## Appendix — quick orientation for a new agent
+## Starting out
 
-If you have just been dropped into this repository with no context, do this:
+1. Read §1 to §3, then §11 and §12.
+2. Run `node tools/check/run.js heads pages`, so you know it was fine before you touched it.
+3. Find the page in §5, its script in §6, and the recipe in §13.
+4. Change it, look at it on a wide and a narrow screen, run the checks again, commit.
 
-1. Read §1–§3 to understand the product and that there is **no backend/build**.
-2. Read §17 (what every feature does) and §18 (how the journeys connect) to
-   understand the product as a user experiences it, not just as files.
-3. Run the checks in §14 to establish a clean baseline **before** changing anything.
-4. Read §11 (invariants), §12 (traps) and §21 (why things are the way they are)
-   before writing a single line — §21 in particular exists to stop you "fixing"
-   something that is already correct.
-5. Find the relevant system in §6, the relevant file in §4, and the relevant
-   process in §20.
-6. Make the change, re-run §14, then commit and push.
-
-**If you are about to change the season, the certificates, or anything printed,**
-read the matching runbook in §20 first. Those three are the ones where a mistake
-is visible to the public and hard to walk back.
-
-**The three mistakes that cause the most damage here:**
-publishing something untrue, breaking the no-JS reveal fallback (which silently
-hides thousands of words from search engines), and breaking the A4 print pipeline
-(which silently ruins every certificate and exam paper printed from a phone).
+If you are about to change the season, the certificates, the prices or anything that is printed, read the matching runbook first. Those are the
+mistakes that reach people.

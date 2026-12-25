@@ -12,7 +12,7 @@
 
   /* only ask for things the register can answer */
   const has = k => all.some(r => String(r[k] || '').trim()), years = [...new Set(all.map(r => String(r.year)))].sort().reverse();
-  for (const [k, lab, type] of [['regNo', 'Registration number', 'text'], ['email', 'Email you registered with', 'email']]) if (has(k)) { const p = d.createElement('div'); p.innerHTML = `<label for="q-${k}">${lab} <span class="opt">(optional)</span></label><input id="q-${k}" name="${k}" type="${type}" autocomplete="off">`; $('.f-more', f).append(p); }
+  for (const [k, lab, type] of [['regNo', 'Registration number', 'text']]) if (has(k)) { const p = d.createElement('div'); p.innerHTML = `<label for="q-${k}">${lab} <span class="opt">(optional)</span></label><input id="q-${k}" name="${k}" type="${type}" autocomplete="off">`; $('.f-more', f).append(p); }
   if (years.length > 1) { const p = d.createElement('div'); p.innerHTML = `<label for="q-year">Year <span class="opt">(optional)</span></label><select id="q-year" name="year"><option value="">Any year</option>${years.map(y => `<option>${esc(y)}</option>`).join('')}</select>`; $('.f-more', f).append(p); }
 
   const choose = (n, say) => { pick = n; for (const k in D) { D[k].setAttribute('aria-pressed', String(k === n)); D[k].classList.toggle('open', k === n); } $('.only', f).hidden = !n; $('.only b', f).textContent = n; if (say && n && !q.value.trim()) { tell(`<p class="note">That’s the ${esc(n)} drawer. Type your name and we’ll look in this one only.</p>`); } };
@@ -36,7 +36,7 @@
   const none = (h, p) => { light([]); tell(`<h2 class="d3" tabindex="-1">${h}</h2><p>${p}</p>`); $('h2', out).focus({ preventScroll: true }); into(out); };
 
   const look = async () => {
-    const v = q.value.trim(), sc = school.value.trim(), more = ['regNo', 'email', 'year'].map(k => [k, f.elements[k] ? f.elements[k].value.trim() : '']).filter(x => x[1]);
+    const v = q.value.trim(), sc = school.value.trim(), more = ['regNo', 'year'].map(k => [k, f.elements[k] ? f.elements[k].value.trim() : '']).filter(x => x[1]);
     if (!R.open() || !all.length) return none('Not open yet', 'Results for this event haven’t been published. They’ll be here as soon as they are.');
     if (!v && !more.some(([k]) => k !== 'year')) { tell(`<p class="note bad">${pick || sc ? 'Almost. We need your name as well, so that nobody can leaf through everyone else’s cards.' : 'Type your name first, or the ID from your certificate.'}</p>`); q.focus(); return; }
     const isId = R.looksLikeId(v); if (v && !isId && R.plain(v).replace(/ /g, '').length < 3) { tell('<p class="note bad">A little more of your name, please. Three letters at least.</p>'); q.focus(); return; }

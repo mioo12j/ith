@@ -2,6 +2,10 @@
 (() => {
   const d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* headings whose letters drop in one after another; the plain words stay in the page for readers (and for "Translate this page", see .translated-ltr) */
+  window.ITHBlocks = h => { if (calm || $('.blk', h)) return; h.querySelectorAll('br').forEach(b => b.replaceWith(' \u0001 ')); const words = h.textContent.trim().split(/\s+/), say = d.createElement('span'), show = d.createElement('span'); say.className = 'vh'; say.textContent = words.filter(w => w !== '\u0001').join(' '); show.setAttribute('aria-hidden', 'true'); let k = 0; words.forEach((w, i) => { if (w === '\u0001') { show.append(d.createElement('br')); return; } const s = d.createElement('span'); s.className = 'blk'; for (const c of w) { const b = d.createElement('i'); b.textContent = c; b.style.setProperty('--c', ++k); b.style.setProperty('--a', (k * 7 % 3 ? k * 5 % 4 ? -5 : 11 : -14) + 'deg'); s.append(b); } if (i) show.append(' '); show.append(s); }); h.replaceChildren(say, show); };
+  $$('[data-blk]').forEach(ITHBlocks);
+
   /* header steps aside on the way down and returns on the way up */
   const top = $('.top'); let last = scrollY, wait = 0;
   const bar = () => { wait = 0; const y = scrollY, c = d.body.classList, ride = c.contains('riding') && !c.contains('flat'); top.classList.toggle('solid', y > 40 && !ride); if (Math.abs(y - last) > 6) { top.classList.toggle('off', y > last && y > 260 && !ride); last = y; } };

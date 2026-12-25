@@ -1,10 +1,11 @@
 // The checks. They need Playwright (npm i -g playwright, or have it on NODE_PATH); the site itself needs nothing.
 //
-//   node tools/check/run.js                    everything, a few at a time (about five minutes)
+//   node tools/check/run.js                    everything, a few at a time (about four minutes)
 //   node tools/check/run.js pages              one group: pages, forms, study, prices
 //   node tools/check/run.js "node ..." "..."   any commands, side by side
+//   node tools/check/run.js serve              nothing but the site, until you press Ctrl+C
 //
-// The site is served on http://localhost:8099 while they run, the way Cloudflare Pages serves it, and at no other time.
+// The site is served on http://localhost:8099 while they run, the way Cloudflare Pages serves it.
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process'), R = path.join(__dirname, '..', '..');
 const parts = (size, mode = '') => [0, 1, 2, 3].map(i => `node tools/check/pages.js ${size} ${i}/4 ${mode}`.trim());
 const GROUPS = {
@@ -22,7 +23,8 @@ const S = http.createServer((q, r) => {
 });
 S.on('error', e => { console.log('Port 8099:', e.message); process.exit(1); });
 S.listen(8099, async () => {
-  const a = process.argv.slice(2), named = a.length && a.every(x => GROUPS[x]), sets = !a.length ? Object.values(GROUPS).flat() : named ? a.flatMap(x => GROUPS[x]) : [a]; let bad = 0;
+  const a = process.argv.slice(2); if (a[0] === 'serve') return console.log('The site is at http://localhost:8099 until you press Ctrl+C');
+  const named = a.length && a.every(x => GROUPS[x]), sets = !a.length ? Object.values(GROUPS).flat() : named ? a.flatMap(x => GROUPS[x]) : [a]; let bad = 0;
   for (const L of sets) await Promise.all(L.map(c => new Promise(done => { const p = spawn('sh', ['-c', c], { cwd: R }); let s = ''; p.stdout.on('data', d => s += d); p.stderr.on('data', d => s += d); p.on('close', n => { if (n) bad++; const quiet = s.split('\n').filter(l => !/^ok\b/.test(l)).join('\n').trim(); console.log(`$ ${c}\n${quiet}${n ? '\n(exit ' + n + ')' : ''}\n`); done(); }); })));
   S.close(); process.exit(bad ? 1 : 0);
 });

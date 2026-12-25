@@ -4,7 +4,7 @@
 (() => {
   const d = document, root = d.documentElement, B = d.body, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, { sin, cos, PI, floor, round, min, max } = Math;
   const CLOSES = Date.parse('2027-01-10T23:59:59+05:30'), FROM = 15, OFF = 40, CODES = { UTSAV15: 15 }, KEY = 'ith_tickets', MOST = 99;
-  const rs = n => '₹' + round(n).toLocaleString('en-IN'), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, wide = () => innerWidth > 1100, jump = top => scrollTo({ top, behavior: 'instant' });
+  const rs = n => '₹' + round(n).toLocaleString('en-IN'), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, wide = () => innerWidth > 1100, jump = top => { const f = () => scrollTo({ top, behavior: 'instant' }); f(); requestAnimationFrame(f); /* twice: a page that was still gliding carries a little on */ };
   const el = (tag, cls, text, at = {}) => { const e = d.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; for (const k in at) e.setAttribute(k, at[k]); return e; };
   const live = el('p', 'vh', '', { role: 'status' }); B.append(live); const say = t => { live.textContent = ''; setTimeout(() => live.textContent = t, 40); };
 
