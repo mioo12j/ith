@@ -1,0 +1,40 @@
+/* World 2. Lace. Gossamer on a dark apron in Bruges becomes a ring of lace; the ring turns over and is white embroidery from India;
+   then the two are sewn together with the red thread that runs through every later story. */
+import {V, M, clamp, lerp, ease, step, prog, out, back} from '../gl.js'; import {Kit, PAPER, RED} from '../kit.js';
+const TAU = Math.PI * 2, SEG = 112, ROW = 10, LN = 8, LA = 1.209, CN = 2, CD = .47, RI = Math.exp(-TAU / LN * LA), CI = Math.exp(-TAU / CN * CD);
+const wave = (a, r, T, k) => k * r * r * (Math.sin(a * 3 + T * .7) + .6 * Math.sin(a * 5 - T * .9));
+
+export default {
+  need: [...Kit.need, ['lace', {repeat: true}], 'chikan'], turn: 5,
+  build(E) { const K = this.k = new Kit(E), ix = [], n = SEG + 1; for (let j = 0; j < ROW - 1; j++) for (let i = 0; i < SEG; i++) { const a = j * n + i; ix.push(a, a + n, a + n + 1, a, a + n + 1, a + 1); }
+    const mk = () => { const d = new Float32Array(n * ROW * 8); return {d, m: E.mesh(d, ix, true)}; }; this.la = mk(); this.ch = mk(); this.muslin = K.disc(3, .004);
+    /* the web: spokes and one long spiral */
+    this.spokes = Array.from({length: 17}, (_, i) => { const a = i / 17 * TAU + .1 * Math.sin(i * 5), P = []; for (let j = 0; j <= 6; j++) P.push([Math.cos(a) * j / 6, Math.sin(a) * j / 6, 0]); return P; });
+    this.spiral = []; const c = 17, turns = 13; for (let i = 0; i <= c * turns; i++) for (let q = 0; q < 3; q++) { const f = q / 3, a0 = (i % c) / c * TAU + .1 * Math.sin((i % c) * 5), i1 = (i + 1) % c, a1 = (i1 === 0 ? c : i1) / c * TAU + .1 * Math.sin(i1 * 5), r = .055 + (i + f) / (c * turns) * .93, a = lerp(a0, a1, f), dip = 1 - .085 * 4 * f * (1 - f); this.spiral.push([Math.cos(a) * r * dip, Math.sin(a) * r * dip, 0]); } },
+  /* a border bent into a ring so that every mesh keeps its shape; p: how much is already wound on, the rest still flies in from the right */
+  bend(E, o, N, A, D, R, p, T, k, mir) { const d = o.d, w = TAU / N, n = SEG + 1; let q = 0; for (let j = 0; j < ROW; j++) { const v = j / (ROW - 1) * D, r = R * Math.exp(-w * v), rs = R - v * w * R; for (let i = 0; i < n; i++) { const s = i / SEG; let x, y, z; if (s <= p) { const a = -Math.PI / 2 - TAU * (p - s); x = Math.cos(a) * r; y = Math.sin(a) * r; z = wave(a, r / R, T, k); } else { const e = s - p, f = step(e, 0, .14), c = lerp(r, rs, f), g = step(e, 0, .3); x = e * TAU * R * .92; y = -c + g * (.20 * Math.sin(e * 10 - T * 1.1) + e * .25); z = wave(-Math.PI / 2, r / R, T, k) * (1 - f) + g * (.14 * Math.sin(e * 13 + T * .8 + v) + e * 1.5); }
+      const u = s * N; d[q] = x; d[q + 1] = y; d[q + 2] = z; d[q + 3] = .42 * Math.cos(s * TAU * 3 + T * .7); d[q + 4] = 0; d[q + 5] = 1; d[q + 6] = mir ? (Math.floor(u) % 2 ? 1 - (u % 1) : u % 1) : u; d[q + 7] = mir ? 1 - v / A : v / A; if (mir && i === SEG) d[q + 6] = 0; q += 8; } } E.update(o.m, d); },
+  lay(S, t) { const e = ease(prog(t, .66, .785)); return S.port ? {R: lerp(.92, .60, e), a: [lerp(0, -.27, e), lerp(0, .33, e), 0], b: [lerp(0, .27, e), lerp(0, -.33, e), .07 * e], e} : {R: lerp(1.10, .80, e), a: [lerp(0, -.52, e), lerp(0, .06, e), 0], b: [lerp(0, .52, e), lerp(0, -.06, e), .07 * e], e}; },
+  lift: t => .62 * Math.sin(Math.PI * ease(prog(t, .42, .565))),
+  camera(t, S) { const p = S.port, a = out(prog(t, -.03, .20)), b = step(t, .66, .80), z = p ? lerp(4.4, 8.6, a) - b * .5 : lerp(2.6, 5.35, a) - b * .55, s = Math.sin(t * 5.2) * .5 * (1 - b * .6); return {eye: [s + S.px * .20, .16 + S.py * .12, z], at: [0, 0, 0], fov: .5, near: .1, far: 40, shift: p ? [0, .27] : [-.30, -.01], shadow: t < .23 ? {c: [1.0, -.3, -.2], r: 3.2} : {c: [.15, -.1, -.4], r: 2.0}}; },
+  light(t, S) { return {dir: V.norm([-.42 + .5 * Math.sin(t * 3.4) - S.px * .1, .62, 1.0]), col: [1.0, .97, .90], sky: [.42, .44, .50], ground: [.26, .27, .31], soft: 5}; },
+  arc(S, t) { const L = this.lay(S, t), dx = L.a[0] - L.b[0], dy = L.a[1] - L.b[1], D = Math.hypot(dx, dy), al = Math.acos(clamp(D / 2 / L.R)) * .93, c = Math.atan2(dy, dx); return u => { const a = c + al - 2 * al * (1 - u), r = L.R * .925; return [L.b[0] + Math.cos(a) * r, L.b[1] + Math.sin(a) * r, L.b[2] + wave(a, .925, this.T || 0, .022)]; }; },
+  sewn: t => prog(t, .775, .915),
+  anchor(n, S, t) { const L = this.lay(S, t), f = (c, a, r) => [c[0] + Math.cos(a) * r * L.R, c[1] + Math.sin(a) * r * L.R, c[2] + .02]; if (n === 'top') return [0, L.R * .985, .02 + this.lift(t)]; if (n === 'needle') { const q = this.arc(S, t)(1 - this.sewn(t)); return [q[0], q[1], q[2] + .10]; } if (n === 'web') return [0, 0, .02]; if (n === 'rose') return f(L.a, 2.36, .80); if (n === 'net') return f(L.a, 3.5, .50); if (n === 'buti') return f(L.b, 2.5, .47); if (n === 'hem') return f(L.b, 3.45, .93); if (n === 'seam') { const q = this.arc(S, t)(.5); return [q[0], q[1], q[2]]; } return [0, 0, 0]; },
+  fly: [{t: .05, x: .1, y: .55, s: .30, d: 3, yaw: .6, pitch: .4, amp: .9, hz: 1.7, spread: .8, p: {x: .2, y: .72, s: .18}}, {t: .21, at: 'top', size: .36, sit: 1, p: {size: .36}}, {t: .655, at: 'top', size: .36, sit: 1, p: {size: .36}}, {t: .765, at: 'needle', beak: 1, size: .30, yaw: .55, pitch: .35, roll: -.2, amp: .55, hz: 2.2, spread: .7, p: {size: .30}}, {t: .92, at: 'needle', beak: 1, size: .30, yaw: .45, pitch: .35, roll: -.1, amp: .55, hz: 2.2, spread: .7, p: {size: .30}}, {t: 1.0, x: .28, y: .50, s: .28, d: 3, yaw: .3, pitch: .3, amp: .9, hz: 1.7, spread: .7, th: 1, p: {x: .3, y: .74, s: .17}}],
+  draw(E, t, S, bird) {
+    const K = this.k, L = this.lay(S, t), T = this.T = S.time, p = clamp(prog(t, .035, .215)), pe = p * p * (3 - 2 * p), an = Math.PI * ease(prog(t, .42, .565)), face = Math.cos(an) > 0, apart = L.e > 0;
+    K.ground({color: '2b3344', shadow: '10141d', z: S.port ? -.62 : -.72, at: [-.2, .3], r: 2.3, glow: .42, stain: .55, edge: .8, sh: 1, fibre: .05, grain: .8});
+    const sway = .05 * Math.sin(T * .5) + S.px * .10, up = this.lift(t), turn = (a, c) => M.chain(M.T(c[0], c[1], c[2] + up), M.Y(a + sway), M.Z(t * .35)), look = {mask: true, paper: 'fbf3e2', gr: K.gr(1.3), rim: 0};
+    /* gossamer */
+    const wr = lerp(L.R * 1.06, L.R * (face ? RI * 1.04 : CI * 1.05), step(t, .04, .20)), gw = E.small ? .0085 : .0068, web = (m, r, g, id) => { const P = P0 => P0.map(q => M.pt(m, [q[0] * r, q[1] * r, q[2]]).slice(0, 3)); this.spokes.forEach((s, i) => { const k = out(prog(g, i / 17 * .45, i / 17 * .45 + .35)); if (k > .02) K.rope(id + i, P(s.map(q => [q[0] * k, q[1] * k, 0])), gw, {color: 'f4ead6', op: .92}); }); const n = Math.floor(this.spiral.length * prog(g, .3, 1)); if (n > 4) K.rope(id + 'x', P(n < this.spiral.length ? this.spiral.map((q, i) => this.spiral[Math.min(i, n)]) : this.spiral), gw * .82, {color: 'f4ead6', op: .85}); }, G = turn(an, face ? L.a : L.b);
+    web(G, wr, prog(t, -.06, .13), 'w');
+    /* lace on one side, white embroidery on the other */
+    if (p > .004 && (face || apart)) { this.bend(E, this.la, LN, LA, LA, L.R, Math.max(.001, pe), T, .022); K.sheet({...look, mesh: this.la.m, m: turn(face ? an : 0, L.a), tex: E.tex('lace')}); if (apart) web(turn(0, L.a), L.R * RI * 1.04, 1, 'v'); }
+    if (!face) { this.bend(E, this.ch, CN, .75, CD, L.R, 1, T, .022, true); const m = turn(an - Math.PI, L.b); K.sheet({...look, mesh: this.ch.m, m, tex: E.tex('chikan')}); K.sheet({mesh: this.muslin, m: M.mul(m, M.chain(M.T(0, 0, -.012), M.S(L.R * .985))), paper: 'dfe3e6', op: .15 * (1 - .45 * L.e), cast: false, gr: K.gr(2.2)}); }
+    /* running stitch: over, under, over */
+    const u = this.sewn(t); if (u > 0 && apart) { const f = this.arc(S, t), P = []; for (let i = 0; i <= 10; i++) { const q = f(1), k = 1 - i / 10; P.push([q[0] + .16 * k + .03 * Math.sin(k * 4), q[1] - .15 * k * k - .02 * Math.sin(k * 3.1), q[2] + .04]); } const n = 150; let e = f(1); for (let i = 0; i <= n; i++) { const w = Math.min(i / n, u), q = f(1 - w); e = q; P.push([q[0], q[1], q[2] + .030 * Math.sin(w * TAU * 11) * (w < u ? 1 : 0) + .004]); }
+      K.rope('sew', P, .026); const b = S.beak || [e[0] + 1.4, e[1] + 1.9, 1.2]; K.rope('slack', K.hang(e, b, u < 1 ? .05 : .12, 22, .03, T * 2), .021); }
+    bird();
+  }
+};
