@@ -17,9 +17,9 @@
   /* the header takes its colours from whatever is under it */
   const bar = $('.top');
   if (bar && 'IntersectionObserver' in window) {
-    const near = new Set(), tone = () => { let hit; near.forEach(e => { const r = e.getBoundingClientRect(); if (!hit || (r.top <= 40 && r.bottom > 40)) hit = e; }); if (hit) bar.classList.toggle('on-dark', hit.matches('.dio.dark, .sec.dark, .sec.earth, .pond, .mine, .night-room, .gate')); };
+    const near = new Set(), tone = () => { let hit; near.forEach(e => { const r = e.getBoundingClientRect(); if (!hit || (r.top <= 40 && r.bottom > 40)) hit = e; }); if (hit) bar.classList.toggle('on-dark', hit.matches('.dio.dark, .sec.dark, .sec.earth, .pond, .mine, .night-room, .gate, .tb')); };
     const io = new IntersectionObserver(L => { L.forEach(x => near[x.isIntersecting ? 'add' : 'delete'](x.target)); tone(); }, { rootMargin: '-3% 0px -92% 0px' });
-    $$('.dio, .plain, .sec, .pond, .next, .gate, .adm-top').forEach(e => io.observe(e));
+    $$('.dio, .plain, .sec, .pond, .next, .gate, .adm-top, .tb').forEach(e => io.observe(e));
   }
   const full = [...trips.map(o => o.t), ...$$('.pond, .coach-bay')], K = { far: .25, near: .6, turf: 1, rails: 1, soil: 1, turf2: 1 };
 
@@ -38,7 +38,7 @@
     const add = y => P.push({ x: Math.random() * (W + 60) - 30, y: y ?? -4, v: 5 + Math.random() * 6, a: Math.random() * 6, s: .6 + Math.random(), c: ['#ffc4d6', '#ffb0c8', '#ffd7e3'][Math.random() * 3 | 0] }); const N = Math.round(Math.min(18, innerWidth / 90)); for (let i = 0; i < N; i++) add(Math.random() * H);
     const step = now => { if (!on || d.hidden) { t0 = 0; return; } requestAnimationFrame(step); if (now - t0 < 40) return; const dt = Math.min(.1, (now - t0) / 1000 || .04); t0 = now; g.clearRect(0, 0, W, H); for (const p of P) { p.y += p.v * dt; p.a += p.s * dt * 2; p.x += (6 + Math.sin(p.a) * 9) * dt; if (p.y > H + 4) { p.y = -4; p.x = Math.random() * (W + 60) - 50; } const f = Math.sin(p.a * 1.3), x = Math.round(p.x), y = Math.round(p.y); g.fillStyle = p.c; if (f > .3) { g.fillRect(x, y, 2, 1); g.fillRect(x + 1, y + 1, 2, 1); } else if (f > -.3) g.fillRect(x, y, 2, 2); else { g.fillRect(x + 1, y, 1, 1); g.fillRect(x, y + 1, 2, 1); } } };
     /* they wait until the island, which has its own, is off the screen: two canvases on top of each other make Chrome blank part of the lower one */
-    const show = w => { if (w === on) return; on = w; c.style.display = w ? '' : 'none'; if (w) requestAnimationFrame(step); }; c.style.display = 'none'; const hero = $('.dio'); if (hero) new IntersectionObserver(L => show(!L[0].isIntersecting)).observe(hero); else show(true); d.addEventListener('visibilitychange', () => { if (!d.hidden && on) requestAnimationFrame(step); });
+    const show = w => { if (w === on) return; on = w; c.style.display = w ? '' : 'none'; if (w) requestAnimationFrame(step); }; c.style.display = 'none'; const hero = $('.dio, .tb'); if (hero) new IntersectionObserver(L => show(!L[0].isIntersecting)).observe(hero); else show(true); d.addEventListener('visibilitychange', () => { if (!d.hidden && on) requestAnimationFrame(step); });
   }
   const seen = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: .1 }); $$('.chat, .next, .stops > li').forEach(x => seen.observe(x));
 
@@ -49,5 +49,5 @@
   { const f = $('#reserve'); if (f) { const i = $('input', f), b = $('b', f); i.addEventListener('input', () => { b.textContent = i.value.trim() || 'you?'; }); f.addEventListener('submit', e => e.preventDefault()); } }
 
   /* links that open an answer on the same page */
-  const open = () => { const x = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); if (x && x.tagName === 'DETAILS') { x.open = true; x.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', open); open();
+  const open = () => { let x; try { x = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* not a real address */ } if (x && x.tagName === 'DETAILS') { x.open = true; x.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', open); open();
 })();

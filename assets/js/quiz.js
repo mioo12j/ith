@@ -2,12 +2,14 @@
    ITHQuiz.start([{ q, o: [options], a: index of the right one, e: why, meta: 'Science' }], {
      root      where it goes
      label     what this round is ("Class 8 Science, Friction")
+     head      a line above the questions, such as "True or false?"
      timed     30 seconds a question
-     instant   false: say nothing until the end (exam mode)
+     instant   false: say nothing until the end, and let them change an answer before moving on (exam mode)
      buddy     'pip', 'orin', 'moss', 'coon' or 'cub' stands next to the explanation; leave it out for nobody
      again, back   words on the two buttons at the end
      onStep({ i, n, right, at, ok, end })   after every answer (at: which one was picked), and once more at the end
      onAsk(i)  when a new question goes up
+     room      how much of the top of the window is covered by things that stay there (100)
      home      true: after an answer, scroll back as near to the top of the page as the explanation allows
      onFinish({ correct, total, pct, elapsed, wrong: [questions] }), onRetry() -> new questions or null, onExit()
    }) */
@@ -25,9 +27,9 @@
 
   function start(list, o = {}) {
     const root = o.root; if (!root || !list || !list.length) return; if (stop) stop();
-    root.innerHTML = `<div class="qz"><div class="qz-top"><p class="qz-n"></p><p class="qz-run" hidden></p><p class="qz-t"><span class="vh">Time so far </span><span></span></p></div><ol class="qz-row" aria-hidden="true"></ol><div class="qz-fuse" hidden><i></i><b></b></div><div class="qz-ask"><p class="qz-tag"></p><h2 tabindex="-1"></h2></div><ol class="qz-o"></ol><div class="qz-why" hidden><p role="status"></p><button class="btn btn-gold" type="button"></button></div><button class="link none qz-quit" type="button">Stop here</button></div><div class="qz-end" hidden></div>`;
+    root.innerHTML = `<div class="qz">${o.head ? `<p class="qz-hd">${esc(o.head)}</p>` : ''}<div class="qz-top"><p class="qz-n"></p><p class="qz-run" hidden></p><p class="qz-t"><span class="vh">Time so far </span><span></span></p></div><ol class="qz-row" aria-hidden="true"></ol><div class="qz-fuse" hidden><i></i><b></b></div><div class="qz-ask"><p class="qz-tag"></p><h2 tabindex="-1"></h2></div><ol class="qz-o"></ol><div class="qz-why" hidden><p role="status"></p><button class="btn btn-gold" type="button"></button></div><button class="link none qz-quit" type="button">Stop here</button></div><div class="qz-end" hidden></div>`;
     const $ = s => root.querySelector(s), box = $('.qz'), end = $('.qz-end'), num = $('.qz-n'), run = $('.qz-run'), time = $('.qz-t span:last-child'), row = $('.qz-row'), fuse = $('.qz-fuse'), h = $('h2'), tag = $('.qz-tag'), ol = $('.qz-o'), why = $('.qz-why'), say = $('.qz-why p'), next = $('.qz-why button'), quit = $('.qz-quit');
-    let Q, n, t0, secs, tick, burn, streak, best, live = true;
+    let Q, n, t0, secs, tick, burn, streak, best, live = true; const room = o.room || 100;
     const halt = () => { clearInterval(tick); clearInterval(burn); }, tell = x => o.onStep && o.onStep(Object.assign({ i: n, n: Q.length, right: Q.filter(q => q.chosen === q.a).length }, x));
     stop = () => { live = false; halt(); d.removeEventListener('keydown', keys); };
 
@@ -36,13 +38,13 @@
     const ask = first => {
       clearInterval(burn); const q = Q[n]; box.classList.remove('done', 'good', 'bad'); num.innerHTML = `<b>${n + 1}</b> of ${Q.length}`; [...row.children].forEach((x, i) => x.classList.toggle('now', i === n)); tag.textContent = q.meta; tag.hidden = !q.meta; h.innerHTML = words(q.q); h.classList.toggle('long', q.q.length > 110); why.hidden = true; quit.textContent = 'Stop here';
       ol.innerHTML = q.o.map((x, i) => `<li style="--i:${i}"><button type="button"><b>${LET[i]}</b><span>${esc(x)}</span></button></li>`).join(''); ol.querySelectorAll('button').forEach((b, i) => { b.onclick = () => answer(i); });
-      if (o.onAsk) o.onAsk(n); if (!first) { h.focus({ preventScroll: true }); const y = box.getBoundingClientRect().top; if (y < 0 && !o.home) scrollBy({ top: y - 90, behavior: 'instant' }); }
+      if (o.onAsk) o.onAsk(n); if (!first) { h.focus({ preventScroll: true }); const y = box.getBoundingClientRect().top; if (y < room - 90 && !o.home) scrollBy({ top: y - room + 10, behavior: 'instant' }); }
       if (o.timed) { let left = SEC; const b = fuse.querySelector('b'), i = fuse.querySelector('i'), t = Date.now(); fuse.hidden = false; fuse.classList.remove('low'); b.textContent = SEC; i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; burn = setInterval(() => { left = Math.max(0, SEC - Math.floor((Date.now() - t) / 1000)); b.textContent = left; fuse.classList.toggle('low', left <= 6); if (!left) { clearInterval(burn); answer(-1); } }, 250); } else fuse.hidden = true;
     };
 
     const answer = i => {
-      const q = Q[n], B = [...ol.querySelectorAll('button')]; if (q.chosen !== null) return; clearInterval(burn); q.chosen = i; const ok = i === q.a, last = n === Q.length - 1; box.classList.add('done'); next.textContent = last ? 'See how it went' : 'Next question';
-      if (o.instant === false) { B.forEach((b, j) => { b.disabled = true; b.classList.toggle('mine', j === i); }); row.children[n].className = 'mine'; say.innerHTML = i < 0 ? '<b>Time’s up.</b>' : ''; why.className = 'qz-why plain'; }
+      const q = Q[n], B = [...ol.querySelectorAll('button')]; if (q.chosen !== null && (o.instant !== false || i < 0)) return; clearInterval(burn); q.chosen = i; const ok = i === q.a, last = n === Q.length - 1; box.classList.add('done'); next.textContent = last ? 'See how it went' : 'Next question';
+      if (o.instant === false) { B.forEach((b, j) => { b.classList.toggle('mine', j === i); b.setAttribute('aria-pressed', j === i); }); row.children[n].className = 'mine'; say.innerHTML = i < 0 ? '<b>Time’s up.</b>' : 'You can still change it.'; why.className = 'qz-why plain'; }
       else {
         B.forEach((b, j) => { b.disabled = true; if (j === q.a) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<em aria-label="Right answer">✓</em>'); } else if (j === i) { b.classList.add('wrong'); b.insertAdjacentHTML('beforeend', '<em aria-label="Your answer">✕</em>'); } }); streak = ok ? streak + 1 : 0; best = Math.max(best, streak); run.hidden = streak < 2; run.textContent = `${streak} in a row`; row.children[n].className = ok ? 'ok' : 'no'; box.classList.add(ok ? 'good' : 'bad'); if (ok) petals(B[i], 12 + Math.min(streak, 6) * 4);
         say.innerHTML = `<b>${ok ? streak > 2 && streak % 3 === 0 ? `${streak} in a row!` : pick(YES) : i < 0 ? 'Time’s up.' : pick(NO)}</b> ${esc(q.e || (ok ? '' : `The answer is ${LET[q.a]}.`))}`; why.className = 'qz-why ' + (ok ? 'good' : 'bad'); if (o.buddy) { why.dataset.who = ok ? o.buddy : 'moss'; const g = why.querySelector('img') || why.insertBefore(new Image(), say); g.alt = ''; g.src = `assets/art/${ok ? o.buddy + '-cheer' : 'moss-think'}.webp`; }
@@ -57,11 +59,11 @@
       box.hidden = true; end.hidden = false; if (o.instant === false) [...row.children].forEach((x, i) => { x.className = Q[i].chosen === Q[i].a ? 'ok' : 'no'; }); const b = end.querySelector('.qz-score b'); if (!calm() && ok) { const T = performance.now(), f = t => { if (!live || end.hidden) return; const k = Math.min(1, (t - T) / 900); b.textContent = Math.round(ok * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); else if (pct >= 70) petals(b, 40); }; requestAnimationFrame(f); }
       end.querySelector('[data-again]').onclick = () => { const L = o.onRetry && o.onRetry(); round(L && L.length ? L : Q.map(q => q.src)); if (o.onStart) o.onStart(); top(); }; end.querySelector('[data-back]').onclick = () => { stop(); if (o.onExit) o.onExit(); }; tell({ end: true, pct, i: N }); if (o.onFinish) o.onFinish({ correct: ok, total: N, pct, elapsed: secs, wrong: Q.filter(q => q.chosen !== q.a).map(q => ({ q: q.q, o: q.o.slice(), a: q.a, e: q.e, meta: q.meta })) }); top(); end.querySelector('h2').focus({ preventScroll: true });
     };
-    const top = () => { const y = root.getBoundingClientRect().top; if (o.home || y < 60) scrollTo({ top: o.home ? 0 : Math.max(0, y + scrollY - 100), behavior: 'instant' }); };
+    const top = () => { const y = root.getBoundingClientRect().top; if (o.home || y < room - 40) scrollTo({ top: o.home ? 0 : Math.max(0, y + scrollY - room), behavior: 'instant' }); };
 
     next.onclick = () => { if (n < Q.length - 1) { n++; ask(); } else finish(); };
     let sure = 0; quit.onclick = () => { if (Date.now() - sure < 4000 || !Q.some(q => q.chosen !== null)) { stop(); if (o.onExit) o.onExit(); return; } sure = Date.now(); quit.textContent = 'Lose this round? Tap again'; setTimeout(() => { if (live) quit.textContent = 'Stop here'; }, 4000); };
-    const keys = e => { if (box.hidden || !root.isConnected || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest('input, textarea, select, dialog, summary')) return; const k = e.key.toUpperCase(), i = k.length === 1 ? LET.indexOf(k) >= 0 ? LET.indexOf(k) : '123456'.indexOf(k) : -1; if (i >= 0 && i < Q[n].o.length && Q[n].chosen === null) { e.preventDefault(); answer(i); } };
+    const keys = e => { if (box.hidden || !root.isConnected || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest('input, textarea, select, dialog, summary')) return; const k = e.key.toUpperCase(), i = /^true$/i.test(Q[n].o[0]) && 'TF'.includes(k) ? 'TF'.indexOf(k) : k.length === 1 ? LET.indexOf(k) >= 0 ? LET.indexOf(k) : '123456'.indexOf(k) : -1; if (i >= 0 && i < Q[n].o.length && (Q[n].chosen === null || o.instant === false)) { e.preventDefault(); answer(i); } };
     d.addEventListener('keydown', keys); round(list);
   }
   window.ITHQuiz = { start, stop: () => stop && stop(), petals };

@@ -1,0 +1,14 @@
+// node tools/site/check-papers.mjs [papers per chapter, default 2]
+// Builds exam papers for every chapter of every class and checks the promises: exactly 80 marks, at least half of them competency-based,
+// an answer for every question, no repeated question in Section A, and four different options with one right answer.
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), N = +process.argv[2] || 2, w = { localStorage: { getItem: () => null, setItem() {} }, location: { href: 'https://example.test/' }, document: { head: { append() {} } } }; w.window = w; const ctx = vm.createContext(w);
+const run = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx); ['assets/official/data/syllabus.js', 'assets/official/data/syllabus-icse.js', 'assets/js/study-files.js', 'assets/js/study-core.js'].forEach(run);
+const BAGS = ['ITH_STUDY_Q', 'ITH_STUDY_CONTENT', 'ITH_QBANK'], bag = {}, seen = new Set(); for (const L of Object.values(w.ITH_STUDY_FILES)) for (const f of L) if (!seen.has(f)) { seen.add(f); run('assets/official/data/' + f); for (const b of BAGS) if (w[b] !== bag[b]) w[b] = bag[b] = Object.assign(bag[b] || {}, w[b]); }
+let papers = 0, chapters = 0, closed = 0, bad = 0, low = 100, qs = 0; const fail = (c, t) => { if (bad++ < 20) console.log('  ', c.b, c.g, c.s, c.ch, '->', t); }, S = w.ITHStudy;
+for (const { id: b } of S.boards()) for (const g of S.SYL.grades) for (const s of S.subjects(b, g)) for (const ch of s.chapters) {
+  const c = { b, g, s: s.id, ch }; chapters++; if (!S.open(c)) { closed++; continue; }
+  const T = S.test(c); qs += S.questions(c).length; for (const q of T) if (q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length) || new Set(q.o).size !== q.o.length) fail(c, 'bad options: ' + q.q);
+  for (let i = 1; i <= N; i++) { papers++; const h = w.__ithPaper(b, g, s.id, ch, i), marks = [...h.matchAll(/ws__marks">\[(\d+)\]/g)].map(m => +m[1]), sum = marks.reduce((x, y) => x + y, 0), comp = +/About (\d+)% of the paper/.exec(h)[1], keys = (h.match(/ws__keyq">/g) || []).length, A = h.slice(h.indexOf('Section A &middot;'), h.indexOf('Section B &middot;')), Aq = [...A.matchAll(/ws__q">([\s\S]*?)<\/p>/g)].map(m => m[1]);
+    low = Math.min(low, comp); if (sum !== 80) fail(c, sum + ' marks'); if (comp < 50) fail(c, comp + '% competency'); if (keys !== marks.length) fail(c, `${keys} answers for ${marks.length} questions`); if (new Set(Aq).size !== Aq.length) fail(c, 'a question comes twice in Section A'); if (/>\s*(undefined|NaN|null)\s*<|\[(undefined|NaN)\]|\[object/.test(h)) fail(c, 'something empty in the paper'); } }
+console.log(bad ? `${bad} problems` : 'ok', `: ${chapters} chapters (${closed} empty), ${qs} written questions, ${papers} papers, least competency ${low}%`); process.exit(bad ? 1 : 0);

@@ -4,6 +4,8 @@ html.calm *, html.calm *::before, html.calm *::after { animation-duration: .01ms
 html.calm.js .r, html.calm.js .blk i { opacity: 1; transform: none; }
 html.calm.js .cut { clip-path: none; }
 html.calm.js .rack button { clip-path: none; }
+html.calm .slab { transition: none; }
+html.calm .climbers input:checked + span img { animation: none; }
 html.calm.js .train, html.calm.js .train.b { transform: none; }
 html.calm .lights, html.calm .signs li, html.calm .marq::before, html.calm .marq::after, html.calm .yay .win .b, html.calm .got li.new, html.calm .seats .car i.on, html.calm .tk.hit { animation: none; }
 html.calm .tk.hit { box-shadow: 0 0 0 8px var(--gold); }
@@ -17,6 +19,10 @@ html.calm.js .coach { transform: none; }
 html.calm.js .hangers li { animation: none; }
 html.calm.js .comic li::before { display: none; }
 html.calm.js .comic .bub { transform: none; }
+html.calm .qz-fuse i { display: none; }
+html.calm .qz-fuse b { text-align: left; }
+html.calm .qz-fuse b::after { content: " seconds left"; }
+html.calm .qz-o li { animation: none; }
 html.calm .flip { transition: none; }
 html.calm.js .open .cert-viewport, html.calm.js .open .rod.low, html.calm .crew-l img, html.calm .won .crew-l .a, html.calm .won .crew-l .b, html.calm .sky i, html.calm .pile li, html.calm.js .cmp.in .off, html.calm .cab.look .dr, html.calm .scan-v::after { animation: none; }
 html.calm.js .cmp dl::after, html.calm.js .cmp .off::before { opacity: 1; animation: none; }
@@ -27,3 +33,6 @@ html.calm.js .brolly .ic, html.calm.js .rub { opacity: 1; }
 html.calm .um.mine { display: none; }
 html.calm .xing.stop .post::before { animation: none; background: #ff4a4a; }
 html.calm .xing.stop .post::after { animation: none; }
+html.calm .tb::before, html.calm .stage::before, html.calm .chai i, html.calm .nl li, html.calm .arrive .week li.y i, html.calm .arrive .bricks i.y, html.calm .arrive .bks li, html.calm .arrive.home > *, html.calm .tl.fresh, html.calm .mk.new b, html.calm .mt-g path, html.calm .wait i { animation: none; }
+html.calm .fc-c, html.calm .fc-c.gone { transition: none; }
+html.calm .nl span, html.calm .bm i { transition: none; }

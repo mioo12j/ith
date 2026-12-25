@@ -1,5 +1,5 @@
 /* Inspire Talent Hub - self-contained A4 exam-paper print stylesheet.
- * Loaded ONLY inside the isolated print iframe (see ith-study.js printPapers()).
+ * Loaded ONLY inside the isolated print iframe (see print() in study-core.js).
  * Fully standalone: literal colours, no CSS variables, no dependency on the main
  * site stylesheet or its global print rules. Produces an identical, clean A4
  * examination paper on every browser - mobile and desktop. */
@@ -24,18 +24,25 @@ html, body {
 .ws-paper:last-child { page-break-after: auto; break-after: auto; min-height: 0; }
 .ws-paper * { max-width: 100%; }
 
+/* Every sheet needs its margin, not only the first one of a paper. Where the browser can repeat an element's
+ * padding on each page it does that (and no date or web address gets printed in the margins); where it can't
+ * (Safari), the page itself has the margin. */
+@media print {
+  .ws-paper { min-height: 0; padding: 0 15mm; }
+}
+@page { margin: 14mm 0; }
+@supports (box-decoration-break: clone) {
+  @page { margin: 0; }
+  @media print { .ws-paper { padding: 14mm 15mm; box-decoration-break: clone; } }
+}
+
 /* Keep logical blocks from splitting awkwardly across pages */
 .ws__list li { break-inside: avoid; page-break-inside: avoid; }
-.ws__sec, .ws__case { break-after: avoid; page-break-after: avoid; }
+.ws__sec, .ws__secinstr, .ws__case { break-after: avoid; page-break-after: avoid; }
 .ws__head { break-after: avoid; page-break-after: avoid; }
 .ws__case { break-inside: avoid; page-break-inside: avoid; }
 
-/* Per-page watermark: fixed elements repaint on every printed A4 sheet */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
-  background: url(assets/cert/seal.png) center center no-repeat; background-size: 58% auto;
-  opacity: 0.05; -webkit-print-color-adjust: exact; print-color-adjust: exact;
-}
+/* Per-page watermark: a fixed element repaints on every printed A4 sheet */
 body::after {
   content: "INSPIRE TALENT HUB"; position: fixed; top: 50%; left: 50%;
   transform: translate(-50%, -50%) rotate(-30deg); white-space: nowrap;
