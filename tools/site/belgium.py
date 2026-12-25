@@ -25,7 +25,7 @@ PAGES={
  'credits':('Whose pictures these are: The Curiosity Exchange','Every engraving, painting, lace and flower on these pages, where it is kept, and who made it.','Credits','#eadcbc'),
 }
 # css files and script of a page, next to belgium.css and site.js
-OWN={'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept'),'collaboration':(['herd'],'herd'),'field-guide':(['street'],'street'),'rules':(['read'],'charter'),'questions':(['read'],'ask'),'stories':(['read'],'tell'),'credits':(['read'],'')}
+OWN={'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept'),'collaboration':(['herd'],'herd'),'field-guide':(['street'],'street'),'rules':(['read'],'charter'),'questions':(['read','ask'],'ask'),'stories':(['read'],'tell'),'credits':(['read'],'')}
 MENU=['competitions','collaboration','field-guide','stories']; SMALL=['rules','questions','credits','index']
 E=html.escape
 def url(p): return './' if p=='index' else p
@@ -135,7 +135,19 @@ def charter():
     import belgium_words as W; return W.charter(programme()['P'],STATUS)
 def leaves():
     import belgium_words as W; return W.leaves()
-MADE={'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip,'charter':charter,'leaves':leaves}
+def ask():
+    import belgium_words as W; p=programme(); return W.ask(p['P'],p['C'],STATUS)
+def boards():
+    import belgium_words as W; return W.boards()
+def road():
+    import belgium_words as W, struct
+    def size(n):
+        b=open(os.path.join(DIR,'art','cut',n+'.webp'),'rb').read(64); t=b[12:16]
+        if t==b'VP8X': return 1+int.from_bytes(b[24:27],'little'),1+int.from_bytes(b[27:30],'little')
+        if t==b'VP8L': v=int.from_bytes(b[21:25],'little'); return (v&0x3fff)+1,((v>>14)&0x3fff)+1
+        return struct.unpack('<HH',b[26:30])
+    return W.road(size)
+MADE={'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip,'charter':charter,'leaves':leaves,'ask':ask,'boards':boards,'road':road}
 def stamp(p):
     f=os.path.join(DIR,p+'.html'); s=old=open(f,encoding='utf-8').read()
     for k,fn in (('head',head),('top',top),('foot',foot)):
