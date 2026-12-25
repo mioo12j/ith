@@ -3,12 +3,13 @@ const d = document, root = d.documentElement, $ = (s, r = d) => r.querySelector(
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, box = $('#ride'), cv = $('canvas', box), stops = $$('.stop'), hot = $('.hot'), go = $$('[data-go]', hot), xp = $('.xp i', hot), lvl = $('.xp b', hot), head = $('.top');
 const how = $('.how'), H = $$('.halt'), W = { i: -1 };
 let ride, tops = [], cur = -1, away = false, side = false;
-const measure = () => { tops = stops.map(s => [s.offsetTop, s.offsetHeight]); };
+let still = false, fall;
+const measure = () => { tops = stops.map(s => [s.offsetTop, s.offsetHeight]); if (fall) fall.style.height = tops[9][0] + tops[9][1] + 'px'; };
 const place = () => { const y = scrollY; let i = tops.findLastIndex(t => y >= t[0]); if (i < 0) i = 0; return i + clamp((y - tops[i][0]) / tops[i][1]); };
 
 function scene() {
   const u = place(), end = tops[9][0] + tops[9][1], out = scrollY > end - innerHeight * .02, i = clamp(Math.floor(u + .28), 0, 9), s = stops[i];
-  stops.forEach((x, k) => x.classList.toggle('in', k === 0 ? u < .34 : u > k - .16 && u < k + .47));
+  if (still) stops.forEach((x, k) => u > k - .55 && x.classList.add('in')); else stops.forEach((x, k) => x.classList.toggle('in', k === 0 ? u < .34 : u > k - .16 && u < k + .47));
   const riding = scrollY < end - innerHeight * .35; d.body.classList.toggle('riding', riding); hot.classList.toggle('show', u > .22 && riding);
   const shown = stops.find(x => x.classList.contains('in')); box.dataset.side = shown ? (shown.classList.contains('hero') ? 'foot' : shown.classList.contains('left') ? 'left' : 'right') : ''; if (shown || cur !== i) box.dataset.tone = s.dataset.tone;
   head.classList.toggle('on-dark', riding && s.dataset.tone === 'dark');
@@ -37,7 +38,7 @@ async function start() {
   if (d.body.classList.contains('riding')) $('.brand').addEventListener('click', e => { if (ride && scrollY < 40) { e.preventDefault(); ride.whistle(); } });
 }
 /* stills of the islands stand in when the ride can't run */
-function flat() { ride = null; root.classList.remove('gl'); d.body.classList.add('flat'); how.classList.remove('live'); stops.forEach(s => s.classList.add('in')); measure(); }
+function flat() { ride = null; root.classList.remove('gl'); d.body.classList.add('flat'); how.classList.remove('live'); still = true; if (calm) stops.forEach(s => s.classList.add('in')); else if (!fall && window.ITHFall) { fall = ITHFall(stops[9], 16); if (fall) fall.classList.add('ten'); } measure(); scene(); }
 /* the ride turned out too heavy for this device: swap in the pictures without losing the reader's place */
 function aside() {
   const y = innerHeight * .4, e = $$('main > section').find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }), r = e && e.getBoundingClientRect(), k = r ? (y - r.top) / r.height : 0, gl = ride && ride.w.gl; box.style.cursor = d.body.style.cursor = ''; flat();

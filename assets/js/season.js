@@ -4,7 +4,7 @@
 
   /* rain. Every drop falls until it meets an umbrella or the grass, then breaks into two smaller ones */
   const wet = $('.wet');
-  if (wet) {
+  if (wet && d.createElement('canvas').getContext('2d')) {
     const S = 4, c = d.createElement('canvas'), g = c.getContext('2d'), F = [], B = []; let W, H, U = [], mine = null, on = false, last = 0; c.className = 'drops'; c.setAttribute('aria-hidden', 'true'); wet.prepend(c);
     const fresh = y => ({ x: R() * (W + 40), y: y ?? -R() * 60, v: 150 + R() * 90, l: 3 + (R() * 4 | 0) });
     const measure = () => { const b = wet.getBoundingClientRect(); W = c.width = Math.ceil(b.width / S); H = c.height = Math.ceil(b.height / S); U = $$('.brolly .um', wet).map(e => { const r = e.parentNode.getBoundingClientRect(), w = e.offsetWidth; return { x: (r.left + r.width / 2 - b.left) / S, y: (r.top - b.top + w * .46) / S, r: w * .45 / S, h: w * .37 / S }; }); const n = Math.min(240, Math.round(W * H / 330)); F.length = 0; for (let i = 0; i < n; i++) F.push(fresh(R() * H)); };

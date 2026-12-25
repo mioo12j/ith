@@ -83,6 +83,7 @@ html:not(.js) #start, .flat #start { background-image: url(../world/still/hero.w
 html:not(.js) .sky-title, .flat .sky-title { --k: 7; top: 13%; color: var(--ink); text-shadow: 0 4px 0 #ffffffb0; }
 /* and each picture gets the same soft fade behind its words that the ride has */
 html:not(.js) .stop::before, .flat .stop::before { content: ""; position: absolute; inset: 0; --mz: 255 244 248; background: linear-gradient(90deg, rgb(var(--mz) / .93), rgb(var(--mz) / .84) 28%, rgb(var(--mz) / .5) 42%, rgb(var(--mz) / 0) 58%); }
+.fall.ten { inset: 0 0 auto; z-index: 0; } .flat .hold { z-index: 1; }
 html:not(.js) .stop.right::before, .flat .stop.right::before { transform: scaleX(-1); } html:not(.js) .stop[data-tone=dark]::before, .flat .stop[data-tone=dark]::before { --mz: 46 30 106; }
 html:not(.js) .stop.hero::before, .flat .stop.hero::before { background: linear-gradient(0deg, rgb(255 246 250 / .96), rgb(255 246 250 / .88) 15%, rgb(255 246 250 / .3) 25%, rgb(255 246 250 / 0) 33%); }
 @media (max-width: 860px) {

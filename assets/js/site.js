@@ -4,7 +4,7 @@
 
   /* header steps aside on the way down and returns on the way up */
   const top = $('.top'); let last = scrollY, wait = 0;
-  const bar = () => { wait = 0; const y = scrollY; top.classList.toggle('solid', y > 40 && !d.body.classList.contains('riding')); if (Math.abs(y - last) > 6) { top.classList.toggle('off', y > last && y > 260 && !d.body.classList.contains('riding')); last = y; } };
+  const bar = () => { wait = 0; const y = scrollY, c = d.body.classList, ride = c.contains('riding') && !c.contains('flat'); top.classList.toggle('solid', y > 40 && !ride); if (Math.abs(y - last) > 6) { top.classList.toggle('off', y > last && y > 260 && !ride); last = y; } };
   if (top) { addEventListener('scroll', () => wait || (wait = requestAnimationFrame(bar)), { passive: true }); bar(); }
 
   /* menu: a line map in a dialog; the link still leads to the sitemap without JavaScript */
@@ -27,6 +27,8 @@
   /* two switches at the foot of every page: less movement, plainer letters. They are remembered on this device only. */
   const prefs = () => { try { return JSON.parse(localStorage.getItem('ith_prefs') || '{}'); } catch (e) { return {}; } }, sw = $$('[data-pref]'), lit = () => sw.forEach(b => b.setAttribute('aria-checked', !!prefs()[b.dataset.pref])); lit();
   sw.forEach(b => b.addEventListener('click', () => { const p = prefs(), k = b.dataset.pref; if (p[k]) delete p[k]; else p[k] = 1; try { Object.keys(p).length ? localStorage.setItem('ith_prefs', JSON.stringify(p)) : localStorage.removeItem('ith_prefs'); } catch (e) { return; } lit(); if (k === 'calm') setTimeout(() => location.reload(), 180); else { d.documentElement.classList.toggle('plain-type', !!p[k]); dispatchEvent(new Event('resize')); } }));
+  /* blossom for the picture version of an island: a dozen small blocks, moved by the browser itself so that even a slow phone can */
+  window.ITHFall = (after, n = 14) => { if (calm || !after) return null; const f = d.createElement('div'), g = d.createElement('div'); f.className = 'fall'; f.setAttribute('aria-hidden', 'true'); for (let i = 1; i <= n; i++) { const p = d.createElement('i'), t = 10 + i * .37 % 1 * 9; p.style.cssText = `--x:${(i * .618 % 1 * 112 - 10).toFixed(1)}%;--t:${t.toFixed(1)}s;--d:-${(i * .71 % 1 * t).toFixed(1)}s;--w:${(7 + i * .53 % 1 * 15).toFixed(1)}vw;--z:${i % 3 ? 8 : 12}px`; g.append(p); } f.append(g); after.after(f); return f; };
   let bubble; window.ITHSay = (text, x, y) => { bubble && bubble.remove(); bubble = d.createElement('p'); bubble.className = 'say'; bubble.setAttribute('role', 'status'); bubble.textContent = text; d.body.append(bubble); bubble.style.position = 'fixed'; const w = bubble.offsetWidth, h = bubble.offsetHeight; bubble.style.left = Math.max(12, Math.min(innerWidth - w - 12, x - w / 2)) + 'px'; bubble.style.top = Math.max(12, y - h - 12) + 'px'; clearTimeout(bubble.t); const me = bubble; setTimeout(() => me.remove(), 3600); };
   $$('.crew button').forEach(b => b.addEventListener('click', () => { const r = b.getBoundingClientRect(); ITHSay(b.dataset.say, r.left + r.width / 2, r.top); if (!calm) b.animate([{ transform: 'none' }, { transform: 'translateY(-34px)' }, { transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }], { duration: 620, easing: 'steps(18)' }); }));
   addEventListener('scroll', () => bubble && bubble.remove(), { passive: true });

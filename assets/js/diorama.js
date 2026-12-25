@@ -41,7 +41,7 @@ class Diorama extends Ride {
 const d = document, box = d.querySelector('.dio[data-scene]'); let dio = null;
 export async function stage(box) {
   const cv = box.querySelector('canvas'), root = d.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData; let on = true, busy = false;
-  const flat = () => { box.classList.add('flat'); d.body.classList.add('flat'); dio = null; if (box.querySelector('img.still')) return; const n = box.dataset.scene, i = new Image(); i.className = 'still'; i.alt = ''; i.src = 'assets/world/still/' + (SCENES[n].still || (SCENES[n].c ? n : 'd_' + n)) + '.webp'; box.prepend(i); };
+  const flat = () => { box.classList.add('flat'); d.body.classList.add('flat'); dio = null; if (box.querySelector('img.still')) return; const n = box.dataset.scene, i = new Image(); i.className = 'still'; i.alt = ''; i.src = 'assets/world/still/' + (SCENES[n].still || (SCENES[n].c ? n : 'd_' + n)) + '.webp'; box.prepend(i); const E = ENV[box.dataset.env || SCENES[n].env]; if (E && E.petals && window.ITHFall) ITHFall(i, Math.round(12 * E.petals.n)); };
   try {
     if (save || (heavy.get() > 1 && !window.ITH_KEEP_3D) || !window.DecompressionStream || !d.createElement('canvas').getContext('webgl2')) return flat();
     const v = box.dataset, view = {}; for (const k of ['yaw', 'pitch', 'w', 'tw', 'sx', 'y']) if (v[k]) view[k] = +v[k];

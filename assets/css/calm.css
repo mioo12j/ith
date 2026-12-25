@@ -1,4 +1,5 @@
 /* written by tools/site/calm.py: do not edit by hand */
+html.calm .fall { display: none; }
 html.calm { scroll-behavior: auto; }
 html.calm *, html.calm *::before, html.calm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 html.calm.js .r, html.calm.js .blk i { opacity: 1; transform: none; }
