@@ -23,6 +23,8 @@ for path in sorted(glob.glob(os.path.join(R, '*.html'))):
         for k in ('og:title', 'og:description', 'og:image', 'og:url'):
             if not get(r'<meta property="%s" content="([^"]*)"' % k): bad.append((name, 'no', k))
         if get(r'<meta property="og:url" content="([^"]*)"') != canon: bad.append((name, 'og:url is not the canonical address'))
+    if canon.endswith('.html'): bad.append((name, 'canonical: this address is a redirect, leave .html off'))
+    if name == '404.html' and '<base href="/">' not in head: bad.append((name, 'needs <base href="/">, because it also answers for /a/b/c'))
     text = plain(re.sub(r'<(script|style)\b.*?</\1>', ' ', s.split('<body', 1)[-1], flags=re.S))
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
         try: x = json.loads(block)

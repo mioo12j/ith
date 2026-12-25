@@ -45,7 +45,8 @@
   /* ---- a page that isn't there ---- */
   const lost = $('[data-lost]');
   if (lost) {
+    $('.skip').addEventListener('click', e => { e.preventDefault(); const m = $('#main'); m.tabIndex = -1; m.focus(); });   // addresses on this page start at the top (<base>), so a plain #main would lead to the home page
     const w = decodeURIComponent(location.pathname).split('/').pop().replace(/\.\w+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), tri = s => { const o = new Set(), t = '  ' + s + ' '; for (let i = 0; i < t.length - 2; i++) o.add(t.slice(i, i + 3)); return o; }, like = (a, b) => { const A = tri(a), B = tri(b); let n = 0; A.forEach(x => B.has(x) && n++); return 2 * n / (A.size + B.size); };
-    if (w) { let best = 0, hit; $$('#map a').forEach(a => { const h = a.getAttribute('href').replace('.html', '').replace(/-/g, ' '), s = Math.max(like(w, h), like(w, a.textContent.toLowerCase())); if (s > best) { best = s; hit = a; } }); if (best > .34) { const a = d.createElement('a'); a.href = hit.getAttribute('href'); a.className = 'link'; a.textContent = hit.textContent; lost.append('Were you looking for ', a, '?'); lost.hidden = false; } }
+    if (w) { let best = 0, hit; $$('#map a').forEach(a => { const h = a.getAttribute('href').replace(/-/g, ' '), s = Math.max(like(w, h), like(w, a.textContent.toLowerCase())); if (s > best) { best = s; hit = a; } }); if (best > .34) { const a = d.createElement('a'); a.href = hit.getAttribute('href'); a.className = 'link'; a.textContent = hit.textContent; lost.append('Were you looking for ', a, '?'); lost.hidden = false; } }
   }
 })();

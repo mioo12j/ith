@@ -6,7 +6,7 @@
 
   const head = (h, l) => { const x = $('.told h1'); x.textContent = h; if (window.ITHBlocks) ITHBlocks(x); requestAnimationFrame(() => requestAnimationFrame(() => x.classList.add('in'))); if (l) $('.told .lede').innerHTML = l; };
   if (!r || !R.ready(r)) {
-    if (r) head('Not ready yet', 'We have a record for this ID, but its certificate can’t be opened at the moment. If that seems wrong, <a href="contact.html">write to us</a>.');
+    if (r) head('Not ready yet', 'We have a record for this ID, but its certificate can’t be opened at the moment. If that seems wrong, <a href="contact">write to us</a>.');
     else if (id) head('We can’t find that one', `Nothing on our register has the ID “${esc(id)}”. Check it once more, or look yourself up by name.`);
     else head('Which certificate?', 'Type its ID and we’ll open it.'); page.classList.add('none'); return;
   }

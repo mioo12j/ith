@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 
 # Photographs are shown on the site but kept out of image search.
 # Only the DPS Raipur felicitation photo may be surfaced.

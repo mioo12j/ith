@@ -18,7 +18,8 @@ def stamp(path):
     h=h.group(1); name=os.path.basename(path); p=dict(path=name,title=one(r'<title>(.*?)</title>',h),desc=one(r'<meta name="description" content="(.*?)">',h),robots=one(r'<meta name="robots" content="(.*?)">',h),theme=one(r'<meta name="theme-color" content="(.*?)">',h))
     c=one(r'<link rel="canonical" href="(.*?)">',h) or one(r'<meta property="og:url" content="(.*?)">',h)
     if name!='index.html': p['canon']=c.replace(chrome.SITE,'',1)
-    p['css']=[x for x in re.findall(r'<link rel="stylesheet" href="assets/css/([\w-]+)\.css\?v=',h) if x not in ('ith','calm')]  # calm.css is only for people who ask for it: the head script adds it; p['base']='<base href="/">' in h
+    p['css']=[x for x in re.findall(r'<link rel="stylesheet" href="assets/css/([\w-]+)\.css\?v=',h) if x not in ('ith','calm')]  # calm.css is only for people who ask for it: the head script adds it
+    p['base']=name=='404.html'  # it answers for any address, also /a/b/c, so its files are looked up from the top
     t=block(s,'top').group(1)
     for k,v in (('head',chrome.head(p)),('top',chrome.top(name,bool(re.search(r'<header class="top[^"]* on-dark',t)))),('foot',chrome.foot(name))): s=re.sub(r'(<!--chrome:%s-->\n).*?(\n<!--/chrome:%s-->)'%(k,k),lambda m:m.group(1)+v+m.group(2),s,count=1,flags=re.S)
     s=re.sub(r'(assets/(?:js|css)/[\w-]+\.(?:js|css)\?v=)\w+',r'\g<1>'+chrome.V,s)

@@ -1,8 +1,8 @@
 // The checks. They need Playwright (npm i -g playwright, or have it on NODE_PATH); the site itself needs nothing.
 //
 //   node tools/check/run.js                    everything, as many at a time as there are cores (four: under four minutes)
-//   node tools/check/run.js pages              one group: heads, pages, forms or study
-//   node tools/check/run.js "node ..." "..."   any commands, side by side
+//   node tools/check/run.js pages              one group, or several: heads, pages, forms, study
+//   node tools/check/run.js "node ..." "..."   any commands
 //   node tools/check/run.js serve              nothing but the site, until you press Ctrl+C
 //
 // The site is served on http://localhost:8099 while they run, the way Cloudflare Pages serves it.
@@ -18,13 +18,14 @@ const T = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascr
 const S = http.createServer((q, r) => {
   let u; try { u = decodeURIComponent(q.url.split(/[?#]/)[0]); } catch { r.writeHead(400); return r.end(); }
   let f = path.normalize(path.join(R, u)); if (!f.startsWith(R)) { r.writeHead(403); return r.end(); }
+  if (/\.html$/.test(u) && fs.existsSync(f)) { r.writeHead(308, { location: u.replace(/(^|\/)index\.html$|\.html$/, '$1') + (q.url.includes('?') ? q.url.slice(q.url.indexOf('?')) : '') }); return r.end(); }   // /about.html is sent to /about
   if (u.endsWith('/')) f = path.join(f, 'index.html'); if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
   fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': e ? T.html : T[f.split('.').pop()] || T.bin, 'cache-control': 'no-store' }); r.end(e ? fs.readFileSync(path.join(R, '404.html')) : d); });
 });
 S.on('error', e => { console.log('Port 8099:', e.message); process.exit(1); });
 S.listen(8099, async () => {
   const a = process.argv.slice(2); if (a[0] === 'serve') return console.log('The site is at http://localhost:8099 until you press Ctrl+C');
-  const named = a.length && a.every(x => GROUPS[x]), jobs = !a.length ? Object.values(GROUPS).flat() : named ? a.flatMap(x => GROUPS[x]) : a, bad = [], t0 = Date.now();
+  const jobs = a.length ? a.flatMap(x => GROUPS[x] || x) : Object.values(GROUPS).flat(), bad = [], t0 = Date.now();
   const one = c => new Promise(done => {
     const p = spawn('sh', ['-c', c], { cwd: R }), t = Date.now(); let s = ''; p.stdout.on('data', d => s += d); p.stderr.on('data', d => s += d);
     p.on('close', n => { if (n) bad.push(c); const quiet = s.split('\n').filter(l => !/^ok\b/.test(l)).join('\n').trim(); console.log(`$ ${c}   ${Math.round((Date.now() - t) / 1000)} s\n${quiet}${n ? '\n(exit ' + n + ')' : ''}\n`); done(); });

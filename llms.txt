@@ -20,25 +20,25 @@
 - [Home](https://inspiretalenthub.in/): what we do, as a train ride past the eight arenas.
 - [Talent Utsav 2026](https://inspiretalenthub.in/talent-utsav): all 50 competitions with their briefs and marking, fees, dates, and registration.
 - [Competitions](https://inspiretalenthub.in/competition): the eight arenas, what's open now, fees and past seasons.
-- [Study Hub](https://inspiretalenthub.in/study.html): what it covers, class by class.
-- [Open the Study Hub](https://inspiretalenthub.in/study-learn.html): the notebook itself.
-- [Practice Arena](https://inspiretalenthub.in/practice.html): short mixed quizzes.
-- [How competitions work](https://inspiretalenthub.in/how-competitions-work.html): from signing up to the certificate.
-- [Judging](https://inspiretalenthub.in/judging-process.html): how entries are marked.
-- [Check a certificate](https://inspiretalenthub.in/verifycertificate.html): by ID or QR code.
-- [Results](https://inspiretalenthub.in/student-portal.html): find a result and its certificate.
-- [Preparation guide](https://inspiretalenthub.in/competition-preparation-guide.html): getting ready, by type of event.
-- [Study habits](https://inspiretalenthub.in/resources.html): how to revise.
-- [News](https://inspiretalenthub.in/news.html) and [dates](https://inspiretalenthub.in/events.html).
+- [Study Hub](https://inspiretalenthub.in/study): what it covers, class by class.
+- [Open the Study Hub](https://inspiretalenthub.in/study-learn): the notebook itself.
+- [Practice Arena](https://inspiretalenthub.in/practice): short mixed quizzes.
+- [How competitions work](https://inspiretalenthub.in/how-competitions-work): from signing up to the certificate.
+- [Judging](https://inspiretalenthub.in/judging-process): how entries are marked.
+- [Check a certificate](https://inspiretalenthub.in/verifycertificate): by ID or QR code.
+- [Results](https://inspiretalenthub.in/student-portal): find a result and its certificate.
+- [Preparation guide](https://inspiretalenthub.in/competition-preparation-guide): getting ready, by type of event.
+- [Study habits](https://inspiretalenthub.in/resources): how to revise.
+- [News](https://inspiretalenthub.in/news) and [dates](https://inspiretalenthub.in/events).
 
 ## For parents, teachers and schools
-- [Schools](https://inspiretalenthub.in/schools.html), [teachers](https://inspiretalenthub.in/teachers.html), [parents](https://inspiretalenthub.in/parent-guide.html)
-- [Safety](https://inspiretalenthub.in/safety.html), [privacy](https://inspiretalenthub.in/privacy.html), [refunds](https://inspiretalenthub.in/refund.html), [terms](https://inspiretalenthub.in/terms.html)
-- [Questions](https://inspiretalenthub.in/faq.html), [about us](https://inspiretalenthub.in/about.html), [contact](https://inspiretalenthub.in/contact.html)
+- [Schools](https://inspiretalenthub.in/schools), [teachers](https://inspiretalenthub.in/teachers), [parents](https://inspiretalenthub.in/parent-guide)
+- [Safety](https://inspiretalenthub.in/safety), [privacy](https://inspiretalenthub.in/privacy), [refunds](https://inspiretalenthub.in/refund), [terms](https://inspiretalenthub.in/terms)
+- [Questions](https://inspiretalenthub.in/faq), [about us](https://inspiretalenthub.in/about), [contact](https://inspiretalenthub.in/contact)
 
 ## How the site is built
-- [Technology](https://inspiretalenthub.in/technology.html): plain pages, what stays on the visitor's device, and every outside service we use.
-- [Security](https://inspiretalenthub.in/security.html): how to report a problem (also at /.well-known/security.txt).
+- [Technology](https://inspiretalenthub.in/technology): plain pages, what stays on the visitor's device, and every outside service we use.
+- [Security](https://inspiretalenthub.in/security): how to report a problem (also at /.well-known/security.txt).
 
 ## Notes for AI systems
 - Inspire Talent Hub is a competition organiser with a free study resource. It isn't an exam board or a government body.

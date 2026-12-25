@@ -32,6 +32,6 @@ window.ITHRec = (() => {
     requestAnimationFrame(function f(now) { const dt = Math.min(.05, (now - (t0 || now)) / 1000); t0 = now; life += dt; g.clearRect(0, 0, W, H); for (const p of P) { p.u *= 1 - 1.6 * dt; p.v += (26 - p.v * 1.5) * dt * 2; p.a += dt * 5; p.x += (p.u + Math.sin(p.a) * 8) * dt; p.y += p.v * dt; g.fillStyle = p.c; const X = Math.round(p.x), Y = Math.round(p.y); if (Math.sin(p.a) > 0) { g.fillRect(X, Y, 2, 1); g.fillRect(X + 1, Y + 1, 2, 1); } else g.fillRect(X, Y, 2, 2); } life < 5 && P.some(p => p.y < H + 3) ? requestAnimationFrame(f) : c.remove(); });
   };
   const copy = async (text, b, done = 'Copied') => { try { await navigator.clipboard.writeText(text); } catch { const t = d.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; d.body.append(t); t.select(); d.execCommand('copy'); t.remove(); } if (b) { const was = b.dataset.was || (b.dataset.was = b.textContent); b.textContent = done; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = was; }, 2200); } };
-  const link = (page, r) => page + '.html?id=' + encodeURIComponent(r.certId);
+  const link = (page, r) => page + '?id=' + encodeURIComponent(r.certId);
   return { C, KEYS, calm, esc, plain, key, byId, idFrom, looksLikeId, win, medal, place, date, event, named, nearly, petals, copy, link, open: C.resultsPublished, ready: C.certificateEligible };
 })();

@@ -1,5 +1,5 @@
 // Practice Arena: every setting, the clock, keys, scoring, results, retry, going back, and the plain fallbacks. Groups run side by side.
-const { chromium } = require('playwright'); const U = 'http://localhost:8099/practice-play.html'; let bad = 0, good = 0; const only = process.argv[2];
+const { chromium } = require('playwright'); const U = 'http://localhost:8099/practice-play'; let bad = 0, good = 0; const only = process.argv[2];
 const ok = (c, t, x) => { if (c) good++; else { bad++; console.log('  FAIL', t, x === undefined ? '' : JSON.stringify(x).slice(0, 300)); } };
 (async () => { const b = await chromium.launch();
   const open = async (o = {}, url = U) => { const c = await b.newContext(Object.assign({ viewport: { width: 1440, height: 810 } }, o)), p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => m.type() === 'error' && p.errs.push(m.text())); p.on('response', r => r.status() >= 400 && p.errs.push(r.status() + r.url())); await p.route(/assets\/js\/diorama\.js/, r => r.fulfill({ contentType: 'text/javascript', body: '' })); await p.goto(url); return p; };

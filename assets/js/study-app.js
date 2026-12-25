@@ -1,7 +1,7 @@
 /* The Study Hub: a school notebook on a table under a cherry tree.
    Home is the closed notebook and the school diary. Pick a class and its notebooks are dealt out. Pick one and it opens at the index; pick a
    chapter and the page turns. The coloured flags on the edge are the ways to study it. The address says where you are, so the back button,
-   bookmarks and links all work:   study-learn.html#cbse/8/science/friction/test
+   bookmarks and links all work:   study-learn#cbse/8/science/friction/test
    What's in the chapters, the questions, the exam papers and the saved progress all come from study-core.js. Tests run on quiz.js. */
 (() => {
   const d = document, S = window.ITHStudy, D = window.ITHDash, tb = d.querySelector('.tb'), stage = d.querySelector('.stage'); if (!S || !tb || !window.ITHQuiz) return;

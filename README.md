@@ -11,7 +11,8 @@ Plain HTML, CSS and JavaScript. No build step and no libraries: what is in this 
 node tools/check/run.js serve
 ```
 
-Then open <http://localhost:8099>. Any other static server works too; paying needs Cloudflare's functions.
+Then open <http://localhost:8099>. Opening the files straight from a folder won't do: links
+leave off `.html` and the 3D needs a server. Paying needs Cloudflare's functions.
 
 **Change something**
 

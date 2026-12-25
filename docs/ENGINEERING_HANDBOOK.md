@@ -219,7 +219,7 @@ the ride. Every inside page is a stop with its own small island behind the title
 | `StudentPortal.html`, `talents.html` | Old addresses that send people on to `student-portal.html` and `talent-utsav.html` | none |
 
 `Contact.html` and `contact.html` are the same page, because both addresses are in circulation. **Change one and
-change the other.** Both name `contact.html` as the canonical address.
+change the other.** Both name `/contact` as the canonical address.
 
 ---
 
@@ -510,6 +510,7 @@ slogans in threes, no "unlock your potential". If something doesn't exist yet, s
   visitors get the old one.
 - **Islands are cached for a day.** After baking one again, people who came yesterday can see the old one until tomorrow.
 - **`contact.html` and `Contact.html` are two files.** Edit both.
+- **`404.html` answers for any address**, `/a/b/c` too, so it alone has `<base href="/">`: its files are looked up from the top.
 - **`admin.html` has two `<h1>`s** on purpose: the door, then the room. Only one shows at a time.
 - **Class names are shared.** `ith.css` and `in.css` already use short ones such as `.in`, `.r`, `.top`, `.line`, `.say`, `.next`, `.post`, `.who`. Search before you
   invent one.
@@ -534,7 +535,7 @@ Edit `tools/site/chrome.py`, then `python3 tools/site/stamp.py`. `--check` shows
 Raise `V` at the top of `tools/site/chrome.py`, run `stamp.py`. If you changed anything inside a `prefers-reduced-motion` block, run `python3 tools/site/calm.py`.
 
 ### Add a page
-1. Copy `judging-process.html`. Change the title, description, canonical address and `og:url`, the breadcrumb, and `data-scene` on `.dio`.
+1. Copy `judging-process.html`. Change the title, description, canonical address and `og:url` (no `.html`), the breadcrumb, and `data-scene` on `.dio`.
 2. Add it to the right line in `tools/site/chrome.py` (that feeds the menu and the footer) and to `sitemap.html`.
 3. `stamp.py`, `sitemap.py`, `heads.py`, then the page checks (§14).
 4. Add it to `llms.txt` if an assistant should know about it.
@@ -610,7 +611,9 @@ They can't tell you whether something looks right. After a visual change, look a
   Pages". Previews run the two functions as well, so give the preview environment Razorpay's **test** keys.
 - **One address.** Every page names `https://inspiretalenthub.in/` as canonical. `http://`, `www.` and the `pages.dev` address should
   redirect to it with a 301 that **keeps the path and the `?id=`**. That is a setting at Cloudflare (Bulk Redirects or a Redirect Rule), not in this repository.
-- Pages work with and without `.html`: Cloudflare serves both.
+- **Addresses have no `.html`.** The file is `about.html`, the page lives at `/about`, and Cloudflare sends `/about.html` there.
+  Old links keep working because of that. New ones leave the ending off, in links, canonical addresses, `og:url` and the
+  sitemap; with it every click takes a detour. `run.js serve` behaves the same way, and the checks complain.
 - After a release: open home, `talent-utsav`, `student-portal` and `verifycertificate`, and submit `sitemap.xml` in Search Console if pages were added.
 
 ---

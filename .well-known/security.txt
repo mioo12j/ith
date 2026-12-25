@@ -1,12 +1,12 @@
 # Inspire Talent Hub — security contact (RFC 9116)
-# Full policy: https://inspiretalenthub.in/security.html
+# Full policy: https://inspiretalenthub.in/security
 
 Contact: mailto:info@inspiretalenthub.in
 Expires: 2027-08-11T13:18:03.000Z
 Preferred-Languages: en, hi
 Canonical: https://inspiretalenthub.in/.well-known/security.txt
 Canonical: https://www.inspiretalenthub.in/.well-known/security.txt
-Policy: https://inspiretalenthub.in/security.html
+Policy: https://inspiretalenthub.in/security
 
 # We serve school students. Issues that could expose participant
 # information, allow certificates to be forged, or compromise a

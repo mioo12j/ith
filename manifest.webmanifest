@@ -18,8 +18,8 @@
     { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Study Hub", "url": "/study-learn.html" },
-    { "name": "Register", "url": "/talent-utsav.html" },
-    { "name": "My results", "url": "/student-portal.html" }
+    { "name": "Study Hub", "url": "/study-learn" },
+    { "name": "Register", "url": "/talent-utsav" },
+    { "name": "My results", "url": "/student-portal" }
   ]
 }

@@ -8,25 +8,25 @@ import os,html,re
 SITE='https://inspiretalenthub.in/'
 V='1'                                   # raise this when the css or js changes, so browsers fetch it again
 LINES=[
- ('Compete','var(--pink)',[('Competitions','competition.html'),('Talent Utsav 2026','talent-utsav.html'),('How it works','how-competitions-work.html'),('Judging','judging-process.html'),('Dates','events.html'),('Hall of Fame','hall-of-fame.html'),('Scholarships','scholarships.html')]),
- ('Learn','var(--teal-2)',[('Study Hub','study.html'),('Chapter notes','study-learn.html'),('Practice Arena','practice.html'),('Prep guide','competition-preparation-guide.html'),('Workshops','workshops.html'),('Resources','resources.html'),('Downloads','downloads.html')]),
- ('Results','var(--gold)',[('Find your result','student-portal.html'),('Verify a certificate','verifycertificate.html'),('Monsoon Minds 2026','championship.html'),('Back to School 2026','back-to-school.html'),('Success stories','success-stories.html')]),
- ('Take part','#a585ff',[('Schools','schools.html'),('Teachers','teachers.html'),('Parents','parent-guide.html'),('Ambassadors','campus-ambassador.html'),('Partners','partners.html'),('Careers','careers.html'),('Free stickers','join.html')]),
- ('About us','#5aa7f0',[('Our story','about.html'),('General J.J. Singh','message-for-participants.html'),('News','news.html'),('Media','media.html'),('Gallery','gallery.html'),('Impact','impact.html'),('Reviews','reviews.html'),('FAQ','faq.html'),('Contact','contact.html')]),
+ ('Compete','var(--pink)',[('Competitions','competition'),('Talent Utsav 2026','talent-utsav'),('How it works','how-competitions-work'),('Judging','judging-process'),('Dates','events'),('Hall of Fame','hall-of-fame'),('Scholarships','scholarships')]),
+ ('Learn','var(--teal-2)',[('Study Hub','study'),('Chapter notes','study-learn'),('Practice Arena','practice'),('Prep guide','competition-preparation-guide'),('Workshops','workshops'),('Resources','resources'),('Downloads','downloads')]),
+ ('Results','var(--gold)',[('Find your result','student-portal'),('Verify a certificate','verifycertificate'),('Monsoon Minds 2026','championship'),('Back to School 2026','back-to-school'),('Success stories','success-stories')]),
+ ('Take part','#a585ff',[('Schools','schools'),('Teachers','teachers'),('Parents','parent-guide'),('Ambassadors','campus-ambassador'),('Partners','partners'),('Careers','careers'),('Free stickers','join')]),
+ ('About us','#5aa7f0',[('Our story','about'),('General J.J. Singh','message-for-participants'),('News','news'),('Media','media'),('Gallery','gallery'),('Impact','impact'),('Reviews','reviews'),('FAQ','faq'),('Contact','contact')]),
 ]
-LEGAL=[('Privacy','privacy.html'),('Terms','terms.html'),('Refunds','refund.html'),('Cookies','cookies.html'),('Disclaimer','disclaimer.html'),('Safety','safety.html'),('Code of conduct','code-of-conduct.html'),('Security','security.html'),('Accessibility','accessibility.html'),('Technology','technology.html'),('All pages','sitemap.html')]
-NAV=[('Competitions','competition.html'),('Study Hub','study.html'),('Results','student-portal.html'),('Schools','schools.html'),('About','about.html')]
+LEGAL=[('Privacy','privacy'),('Terms','terms'),('Refunds','refund'),('Cookies','cookies'),('Disclaimer','disclaimer'),('Safety','safety'),('Code of conduct','code-of-conduct'),('Security','security'),('Accessibility','accessibility'),('Technology','technology'),('All pages','sitemap')]
+NAV=[('Competitions','competition'),('Study Hub','study'),('Results','student-portal'),('Schools','schools'),('About','about')]
 # runs before anything is drawn: marks the page as scripted, and applies the two switches from the footer
 START='''(d=>{const r=d.documentElement;r.classList.add('js');try{const p=JSON.parse(localStorage.getItem('ith_prefs')||'{}');if(p.plain)r.classList.add('plain-type');if(p.calm){r.classList.add('calm');const l=d.createElement('link');l.rel='stylesheet';l.href='assets/css/calm.css?v=VER';d.head.append(l);const m=matchMedia.bind(window);window.matchMedia=q=>/reduced-motion/.test(q)?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:m(q)}}catch(e){}})(document)'''
 SWITCHES='<div class="switches"><button type="button" role="switch" aria-checked="false" data-pref="calm"><i></i>Less movement</button><button type="button" role="switch" aria-checked="false" data-pref="plain"><i></i>Plainer letters</button></div>'
 e=lambda s: html.escape(s,quote=True)
-def cur(p,h): return ' aria-current="page"' if p==h else ''
+def cur(p,h): return ' aria-current="page"' if p==h+'.html' else ''   # p is a file, h an address: Cloudflare Pages serves about.html as /about, and sends /about.html there
 def og(path):
     n='og/%s.jpg'%path.replace('.html','').lower(); return n if os.path.exists(os.path.join(os.path.dirname(__file__),'..','..','assets',n)) else 'og-cover.jpg'
 ALT={True:'The Blossom Express crossing a blocky island of cherry trees, with the words Your talent is going places',False:'A small blocky island from the Inspire Talent Hub world'}
 def head(p):
     """p: dict(path,title,desc,robots,ld,css,js,pre,type)"""
-    url=SITE+('' if p['path']=='index.html' else p.get('canon',p['path'])); t,d=e(p['title']),e(p['desc']); o=[]
+    url=SITE+('' if p['path']=='index.html' else p.get('canon',p['path'][:-5])); t,d=e(p['title']),e(p['desc']); o=[]
     o.append('<meta charset="utf-8">'+('\n<base href="/">' if p.get('base') else '')+'\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
     o.append('<title>%s</title>\n<meta name="description" content="%s">'%(t,d))
     o.append('<meta name="robots" content="%s">'%p.get('robots','index,follow,max-image-preview:large'))
@@ -39,14 +39,14 @@ def head(p):
     o.append('<script>%s</script>'%START.replace('VER',V))
     o.append('<script src="assets/js/site.js?v=%s" defer></script>'%V)
     return '\n'.join(o)
-def brand(p): return '<a class="brand" href="./"%s aria-label="Inspire Talent Hub, home"><i class="mark"></i><span><span>Inspire</span> <span>Talent Hub</span></span></a>'%cur(p,'index.html')
+def brand(p): return '<a class="brand" href="./"%s aria-label="Inspire Talent Hub, home"><i class="mark"></i><span><span>Inspire</span> <span>Talent Hub</span></span></a>'%cur(p,'index')
 def top(p,dark=False):
     n=''.join('<a href="%s"%s>%s</a>'%(h,cur(p,h),t) for t,h in NAV)
     return '''<a class="skip" href="#main">Skip to content</a><noscript><p class="nojs">JavaScript is off, so the parts you’d click or play with won’t respond. Everything you’d read is here.</p></noscript>
 <header class="top%s">%s
 <nav class="nav" aria-label="Main">%s</nav>
-<a class="btn btn-s btn-gold" href="talent-utsav.html">Register</a>
-<a class="menu-b" href="sitemap.html" aria-haspopup="dialog"><i></i>Menu</a>
+<a class="btn btn-s btn-gold" href="talent-utsav">Register</a>
+<a class="menu-b" href="sitemap" aria-haspopup="dialog"><i></i>Menu</a>
 </header>'''%(' on-dark' if dark else '',brand(p),n)
 def lines(p,h='h2'):
     return '<div class="lines">'+''.join('<div class="line" style="--l:%s"><%s>%s</%s><ul>%s</ul></div>'%(c,h,n,h,''.join('<li><a href="%s"%s>%s</a></li>'%(u,cur(p,u),t) for t,u in L)) for n,c,L in LINES)+'</div>'
@@ -62,7 +62,7 @@ def foot(p):
     return '''<footer class="ground">
 <div class="turf" aria-hidden="true"></div><div class="crew">%s</div>
 <div class="layer dirt"><div class="wrap veins">%s</div></div>
-<div class="layer stone"><div class="wrap strata"><p class="d2">Great things start with you.</p><ul class="reach"><li><a href="mailto:info@inspiretalenthub.in">info@inspiretalenthub.in</a></li><li><a href="https://www.instagram.com/inspiretalenthub" rel="noopener">Instagram</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
+<div class="layer stone"><div class="wrap strata"><p class="d2">Great things start with you.</p><ul class="reach"><li><a href="mailto:info@inspiretalenthub.in">info@inspiretalenthub.in</a></li><li><a href="https://www.instagram.com/inspiretalenthub" rel="noopener">Instagram</a></li><li><a href="contact">Contact</a></li></ul></div></div>
 <div class="layer bed"><div class="wrap">%s<ul class="fine">%s</ul><p>© 2026 Inspire Talent Hub. Payments by Razorpay: cards, UPI, net-banking and international cards.</p></div></div>
 </footer>
 <dialog class="map" id="map" aria-label="Menu"><div class="map-in"><div class="map-top">%s<button class="menu-b" type="button" data-close><i class="x"></i>Close</button></div>%s<p class="map-fine">%s</p></div></dialog>'''%(crew,''.join(col(*L) for L in LINES[:4]),SWITCHES,''.join('<li><a href="%s"%s>%s</a></li>'%(u,cur(p,u),t) for t,u in LEGAL),brand(p),lines(p),' '.join('<a href="%s">%s</a>'%(u,t) for t,u in LEGAL))
