@@ -80,7 +80,7 @@ small, .small { font-size: 15.5px; line-height: 1.55; }
 .btn[disabled], .btn[aria-disabled=true] { filter: grayscale(.7) opacity(.6); pointer-events: none; }
 .link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 400 27px/28px var(--d15); color: var(--rose); text-decoration: none; background: linear-gradient(var(--pink), var(--pink)) 0 calc(100% - 7px) / 100% 3px no-repeat; transition: background-size .3s steps(8), color .15s; }
 .link::after { content: "→"; transition: transform .25s steps(3); } .link:hover::after { transform: translateX(6px); }
-.link.up::after { content: "↗"; } .link.down::after { content: "↓"; } .link.none::after { content: none; }
+button.link { border: 0; padding: 0; cursor: pointer; } .link.up::after { content: "↗"; } .link.down::after { content: "↓"; } .link.none::after { content: none; }
 .dark .link { color: #ffc9d9; }
 .row { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; }
 

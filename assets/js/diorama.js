@@ -27,7 +27,7 @@ class Diorama extends Ride {
   }
   frame(now, still) {
     const w = this.w, dt = clamp((now - (this.now || now)) / 1000, 0, .05); this.now = now; this.t += dt; if (!this.ready) return; const t = this.t, q = this.q, e = this.e, v = q.view, a = w.w / Math.max(1, w.h), tall = a < .9, C = this.C;
-    this.k = still ? this.goal : damp(this.k, this.goal, 6, dt); const k = this.k; e.k = Math.min(1, e.k + dt / 2.1); this.apart = damp(this.apart || 0, this.pull || 0, 9, dt); e.s.build[0] = (this.reduced || still ? 1 : e.k) * (1 - this.apart * .82); if (q.tick) q.tick(e, this.reduced ? 2 : t, 0, this, dt);
+    this.k = still ? this.goal : damp(this.k, this.goal, 6, dt); const k = this.k * (v.swing ?? 1); e.k = Math.min(1, e.k + dt / 2.1); this.apart = damp(this.apart || 0, this.pull || 0, 9, dt); e.s.build[0] = (this.reduced || still ? 1 : e.k) * (1 - this.apart * .82); if (q.tick) q.tick(e, this.reduced ? 2 : t, 0, this, dt);
     this.mx = damp(this.mx, this.px, 3, dt); this.my = damp(this.my, this.py, 3, dt); const z = this.reduced ? 0 : 1, big = this.isBig, W0 = tall ? v.tw || 46 : (v.w || 88) * clamp(a / 1.7, .8, 1.25), [sx, W] = tall ? [0, W0] : this.beside(W0, a, v), fov = (tall ? 32 : 27) * Math.PI / 180, yaw = (v.yaw * (tall ? .7 : 1) + this.mx * -4 * z + Math.sin(t * .13) * 2 * z + k * (v.yaw < 0 ? 34 : -34) * z) * Math.PI / 180, pit = (v.pitch + k * 20 * z - this.my * 1.6 * z) * Math.PI / 180, D = W / 2 / (Math.tan(fov / 2) * a) * (1 + (1 - smooth(0, 1, e.k)) * .16 * z);
     const at = add(C, [(v.x || 0), v.y ?? 6, v.z || 0]), eye = add(at, [Math.sin(yaw) * Math.cos(pit) * D, Math.sin(pit) * D, Math.cos(yaw) * Math.cos(pit) * D]), sh = tall ? [0, v.tsy ?? -.36] : [sx, (v.sy ?? -.04) + k * .30]; if (this.o.centre && !tall) sh[0] = 0;
     const T = M.id(); T[12] = sh[0]; T[13] = sh[1]; this.asp = a; this.vp = M.mul(T, M.mul(M.persp(fov, a, .3, 900), M.look(eye, at))); const f = nrm(sub(at, eye)), rt = nrm([-f[2], 0, f[0]]); this.lookAt = add(add(eye, mul(f, D * .45)), add(mul(rt, (this.mx - sh[0]) * D * .3), [0, this.my * D * .2, 0]));
@@ -41,7 +41,7 @@ class Diorama extends Ride {
 const d = document, box = d.querySelector('.dio[data-scene]'); let dio = null;
 export async function stage(box) {
   const cv = box.querySelector('canvas'), root = d.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData; let on = true, busy = false;
-  const flat = () => { box.classList.add('flat'); d.body.classList.add('flat'); dio = null; if (box.querySelector('img.still')) return; const n = box.dataset.scene, i = new Image(); i.className = 'still'; i.alt = ''; i.src = 'assets/world/still/' + (SCENES[n].c ? n : 'd_' + n) + '.webp'; box.prepend(i); };
+  const flat = () => { box.classList.add('flat'); d.body.classList.add('flat'); dio = null; if (box.querySelector('img.still')) return; const n = box.dataset.scene, i = new Image(); i.className = 'still'; i.alt = ''; i.src = 'assets/world/still/' + (SCENES[n].still || (SCENES[n].c ? n : 'd_' + n)) + '.webp'; box.prepend(i); };
   try {
     if (save || !window.DecompressionStream || !d.createElement('canvas').getContext('webgl2')) return flat();
     const v = box.dataset, view = {}; for (const k of ['yaw', 'pitch', 'w', 'tw', 'sx', 'y']) if (v[k]) view[k] = +v[k];
