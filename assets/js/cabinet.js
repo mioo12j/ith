@@ -26,7 +26,7 @@
     tell(`<h2 class="d3" tabindex="-1">${cheer(L)}</h2><div class="cards">${L.map(card).join('')}</div>`); $('h2', out).focus({ preventScroll: true });
     if (L.length === 1 && L[0].certId) history.replaceState(null, '', '?id=' + encodeURIComponent(L[0].certId) + location.hash); into(out);
     if (!calm) $$('.idx', out).forEach((c, i) => { const s = D[L[i].competition], a = s && s.getBoundingClientRect(), b = c.getBoundingClientRect(); if (a) c.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(.16)`, opacity: 0 }, { opacity: 1, offset: .15 }, { transform: 'none' }], { duration: 760, delay: i * 120, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'backwards' }); });
-    if (L.some(R.win)) { await wait(calm ? 0 : 620); const b = $('.won', out).getBoundingClientRect(); R.petals(b.left + b.width / 2, Math.min(innerHeight * .7, Math.max(120, b.top + 60)), 100); dispatchEvent(new CustomEvent('cue', { detail: 'yes' })); }
+    if (L.some(R.win)) { await wait(calm ? 0 : 620); const c = $('.won', out); if (!c) return; const b = c.getBoundingClientRect(); R.petals(b.left + b.width / 2, Math.min(innerHeight * .7, Math.max(120, b.top + 60)), 100); dispatchEvent(new CustomEvent('cue', { detail: 'yes' })); }
   };
   const into = x => { const r = x.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight * .55) scrollBy({ top: r.top - 110, behavior: calm ? 'instant' : 'smooth' }); };
   /* the same person in three competitions is one person; two people with one name are two */
