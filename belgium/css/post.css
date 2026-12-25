@@ -109,4 +109,4 @@
 }
 @media(max-height:560px) and (max-width:1023px){.env-w{position:relative}}
 @media(prefers-reduced-motion:reduce){.sway,.folding{animation:none}}
-@media print{.postp{background:#fff}.above,.pr,.wait2,.rod{display:none!important}.below{padding:0}.roll{filter:none;width:100%}.js .roll .sheet{display:block;background:none;margin:0}.reply p,.reply li{font-size:12pt}}
+@media print{.postp{background:#fff}.above,.pr,.wait2,.rod{display:none!important}.below{padding:0}.roll{filter:none;width:100%}.js .roll .sheet{display:block;background:none;margin:0}.reply p,.reply li{font-size:11pt;line-height:1.4}.reply>*{margin-inline:0}.reply>:first-child{margin-top:0}.reply h2{font-size:24pt;margin:.1em 0 .3em}.reply h3{margin-top:.9em}.row-s{--sw:2.1cm!important}.knot{break-inside:avoid}.reply .bye{margin-top:.8em;break-after:avoid}.reply .sg{font-size:17pt;margin-bottom:0;break-inside:avoid}.stmp{width:2.2cm;bottom:0;right:.4cm}.reply .inked{top:auto;right:3.5cm;bottom:.3cm;font-size:14pt}}

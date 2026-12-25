@@ -131,7 +131,11 @@ def rooms():
     import belgium_street as S; return S.rooms({c['id']:c['name'] for c in programme()['C']})
 def strip():
     import belgium_street as S; return S.strip()
-MADE={'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip}
+def charter():
+    import belgium_words as W; return W.charter(programme()['P'],STATUS)
+def leaves():
+    import belgium_words as W; return W.leaves()
+MADE={'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip,'charter':charter,'leaves':leaves}
 def stamp(p):
     f=os.path.join(DIR,p+'.html'); s=old=open(f,encoding='utf-8').read()
     for k,fn in (('head',head),('top',top),('foot',foot)):

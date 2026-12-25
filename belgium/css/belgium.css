@@ -56,7 +56,7 @@ i,em,cite{font-style:italic}
 
 /* ---- the top of every page ---- */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:1.6rem;padding:.85rem var(--pad) .7rem;color:var(--ink);transition:transform .45s var(--e),color .5s;pointer-events:none}
-html:not(.js) .top{position:absolute;top:2.8rem}.top>*{pointer-events:auto}.top.up{transform:translateY(-110%)}
+html:not(.js) .top{position:absolute;top:auto}.top>*{pointer-events:auto}.top.up{transform:translateY(-110%)}
 .pair{display:flex;align-items:center;gap:.7rem;margin-right:auto;text-decoration:none;font:400 1.02rem/1.12 var(--fell)}
 .pair .m{display:flex;align-items:center;gap:.42rem}.pair img{height:3.1rem;width:auto}.pair .x{font-size:1.15rem;color:var(--red);line-height:1}
 .pair .n span{display:block}
