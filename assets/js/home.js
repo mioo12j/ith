@@ -9,7 +9,7 @@ const place = () => { const y = scrollY; let i = tops.findLastIndex(t => y >= t[
 
 function scene() {
   const u = place(), end = tops[9][0] + tops[9][1], out = scrollY > end - innerHeight * .02, i = clamp(Math.floor(u + .28), 0, 9), s = stops[i];
-  if (still) stops.forEach((x, k) => u > k - .55 && x.classList.add('in')); else stops.forEach((x, k) => x.classList.toggle('in', k === 0 ? u < .34 : u > k - .16 && (k < 9 ? u < k + .47 : scrollY < end - innerHeight * .1))); /* the last one keeps its words, and its button, until it has scrolled away */
+  if (still) stops.forEach((x, k) => { if (u > k - .55) x.classList.add('in'); if (Math.abs(u - k) < 1.6) x.classList.add('near'); }); else stops.forEach((x, k) => x.classList.toggle('in', k === 0 ? u < .34 : u > k - .16 && (k < 9 ? u < k + .47 : scrollY < end - innerHeight * .1))); /* the last one keeps its words, and its button, until it has scrolled away */
   const riding = scrollY < end - innerHeight + 24; d.body.classList.toggle('riding', riding); hot.classList.toggle('show', u > .22 && riding);
   const shown = stops.find(x => x.classList.contains('in')); box.dataset.side = shown ? (shown.classList.contains('hero') ? 'foot' : shown.classList.contains('left') ? 'left' : 'right') : ''; if (shown || cur !== i) box.dataset.tone = s.dataset.tone;
   head.classList.toggle('on-dark', scrollY < end && s.dataset.tone === 'dark'); head.classList.toggle('hazy', riding && u > .22);

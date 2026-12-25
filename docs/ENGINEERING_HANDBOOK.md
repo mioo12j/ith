@@ -586,6 +586,7 @@ node tools/check/run.js "node tools/check/pages.js 375x812 0/4"      or any comm
 | Check | What it promises |
 |---|---|
 | `pages.js` | No script errors, nothing wider than the screen, no broken links or anchors, one `<h1>`, labels on fields, alt text, 44 px targets on a phone, nothing left invisible after scrolling, no request to anybody outside |
+| `home.js` | The home page without 3D (slow phones, no JavaScript): every stop has its picture and words, and pictures load one by one |
 | `jumps.js` | Nothing moves under the reader's eyes while a page loads (with the fonts arriving late) or is scrolled. Google calls this CLS |
 | `tickets.js` | The whole registration with the **real** payment functions and a stand-in for Razorpay, including a tampered price, a blocked window, a school order and the closing time |
 | `results.js` | Results, verify (typed, camera, photo), certificate and records office, with an invented register |

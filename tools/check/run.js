@@ -11,7 +11,7 @@ const parts = (size, mode = '') => [0, 1, 2, 3].map(i => `node tools/check/pages
 const GROUPS = {   // the long ones first, so that nobody waits for them at the end
   study: ['node tools/check/arena.js', "node tools/check/study.js 'routes|turning|tools|cards|match|home'", "node tools/check/study.js 'test|paper|offline|plain|phone'"],
   forms: ['tickets', 'results', 'ticket'].map(x => `node tools/check/${x}.js`),
-  pages: [...parts('1440x900'), ...parts('375x812'), ...parts('375x812', 'calm'), ...parts('1440x900', 'nojs'), ...['390x844 0/2', '390x844 1/2', '1440x900 0/2', '1440x900 1/2'].map(x => 'node tools/check/jumps.js ' + x)],
+  pages: [...parts('1440x900'), ...parts('375x812'), ...parts('375x812', 'calm'), ...parts('1440x900', 'nojs'), 'node tools/check/home.js 390x844', 'node tools/check/home.js 1440x900', ...['390x844 0/2', '390x844 1/2', '1440x900 0/2', '1440x900 1/2'].map(x => 'node tools/check/jumps.js ' + x)],
   heads: ['python3 tools/check/heads.py', 'python3 tools/site/stamp.py --check', 'node tools/check-prices.mjs', 'node tools/site/check-papers.mjs 1'],
 };
 const T = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2', bin: 'application/octet-stream', xml: 'application/xml', txt: 'text/plain; charset=utf-8', pdf: 'application/pdf' };
