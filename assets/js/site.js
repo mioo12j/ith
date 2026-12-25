@@ -24,6 +24,9 @@
   const watch = (r = d) => $$('.r, .cut, h1, h2', r).forEach(x => { if (!x.closest('.stop')) seen.observe(x); }); watch(); window.ITHWatch = watch;
 
   /* a word from the crew */
+  /* two switches at the foot of every page: less movement, plainer letters. They are remembered on this device only. */
+  const prefs = () => { try { return JSON.parse(localStorage.getItem('ith_prefs') || '{}'); } catch (e) { return {}; } }, sw = $$('[data-pref]'), lit = () => sw.forEach(b => b.setAttribute('aria-checked', !!prefs()[b.dataset.pref])); lit();
+  sw.forEach(b => b.addEventListener('click', () => { const p = prefs(), k = b.dataset.pref; if (p[k]) delete p[k]; else p[k] = 1; try { Object.keys(p).length ? localStorage.setItem('ith_prefs', JSON.stringify(p)) : localStorage.removeItem('ith_prefs'); } catch (e) { return; } lit(); if (k === 'calm') setTimeout(() => location.reload(), 180); else { d.documentElement.classList.toggle('plain-type', !!p[k]); dispatchEvent(new Event('resize')); } }));
   let bubble; window.ITHSay = (text, x, y) => { bubble && bubble.remove(); bubble = d.createElement('p'); bubble.className = 'say'; bubble.setAttribute('role', 'status'); bubble.textContent = text; d.body.append(bubble); bubble.style.position = 'fixed'; const w = bubble.offsetWidth, h = bubble.offsetHeight; bubble.style.left = Math.max(12, Math.min(innerWidth - w - 12, x - w / 2)) + 'px'; bubble.style.top = Math.max(12, y - h - 12) + 'px'; clearTimeout(bubble.t); const me = bubble; setTimeout(() => me.remove(), 3600); };
   $$('.crew button').forEach(b => b.addEventListener('click', () => { const r = b.getBoundingClientRect(); ITHSay(b.dataset.say, r.left + r.width / 2, r.top); if (!calm) b.animate([{ transform: 'none' }, { transform: 'translateY(-34px)' }, { transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }], { duration: 620, easing: 'steps(18)' }); }));
   addEventListener('scroll', () => bubble && bubble.remove(), { passive: true });

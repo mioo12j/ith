@@ -2,7 +2,7 @@
 import { M, sub, nrm, crs, mix3, clamp } from './world.js';
 export const SCALE = 1.5;
 /* cars, front to back: name, half length between couplings, distance between bogies */
-const CARS = [['loco', 2.95, 2.9], ['tender', 1.62, 1.5], ['coachA', 3.0, 3.1], ['coachB', 3.0, 3.1]];
+export const CARS = [['loco', 2.95, 2.9], ['tender', 1.62, 1.5], ['coachA', 3.0, 3.1], ['coachB', 3.0, 3.1]];
 export class Line {
   constructor(head) { const [x, y, z] = head.path; this.n = x.length; this.p = []; for (let i = 0; i < this.n; i++) this.p.push([x[i] / 32, y[i] / 32, z[i] / 32]); this.at0 = head.at; this.stop = head.stop; this.ctr = head.ctr; }
   /* one sample per block of track */

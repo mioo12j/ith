@@ -263,6 +263,52 @@ def canal():
         if I.b[x,W,z]==ID['water']: I.quad((x,W+.94,z+1),(1,0,0),(0,0,-1),'lily',0,(0,0,16,16),0,0,(0,1,0)); (I.cross(x,W+.9,z,'f_pink',w=11,h=11) if i%2 else None)
     string(I,(14,Y+12,18.4),(27,Y+14,11.2),1.4); string(I,(34,Y+14,11.2),(46,Y+12,18.4),1.4); bulbs(I,(23.4,Y+8.6,28.8),(37.4,Y+8.6,28.8),1.6) if False else None
     cherry(I,4,31,8,4.2,3); cherry(I,56,30,8,4.2,8); cherry(I,12,41,5.6,2.8,5,puffs=4); cherry(I,47,42,5.6,2.8,11,puffs=4); cherry(I,24,4,9,4.6,2); cherry(I,37,4,9,4.6,6); lamppost(I,20,Y,33,4); lamppost(I,41,Y,33,4); bench(I,46,Y,31); bush(I,22,42,1.4,'leaf_cherry',PINKS[1]); bush(I,38,42,1.4); fence(I,[(9,40),(16,43)]); done(I,S,'canal',.40,.16)
+def xbuck():
+    m=Micro(44,44,5,'xbuck')
+    for a in(0,1):
+        for q in np.linspace(0,1,90): x=4+36*q; y=4+36*(q if a else 1-q); c='#e0384f' if q<.17 or q>.83 else '#ffffff'; m.box(x-3.4,y-3.4,a*1.6,x+3.4,y+3.4,a*1.6+2.6,c)
+    return m
+def crossing():
+    hill=lambda X,Z,e: 12.4*ss(20,15.5,X)*ss(37,31.5,Z)*ss(3,9,Z)+12.4*ss(40,44.5,X)*ss(37,31.5,Z)*ss(3,9,Z)+.5*fbm(X/9,Z/9,7)*ss(24,12,Z)
+    I=base('crossing',seed=97,rx=28,rz=21,hf=hill,depth=19); S=Set(); G=I.gnd; Y=G+1; T=26
+    P=np.stack([np.arange(0,60,.5),np.full(120,G+1.32),np.full(120,T+.0)],1)
+    for x in range(17,43):
+        for z in range(20,33):
+            if I.hm[x,z]>G or I.hm[x,z]<G: I.b[x,G+1:G+20,z]=0; I.b[x,G-2:G,z]=ID['dirt']; I.b[x,G,z]=ID['grass']; I.hm[x,z]=G
+    track_ground(I,[(p[0],p[2],p[1]) for p in P if 16<p[0]<44],G)
+    for x in(15,43):
+        for q in range(-5,6):
+            for y in range(G+1,G+12):
+                r=math.hypot(q,max(0,y-G-5))
+                if r<=3.75:
+                    for d in(range(-14,3) if x<30 else range(0,16)):
+                        if 0<=x+d<60: I.b[x+d,y,T+q]=0
+                elif r<5.3 or (abs(q)==4 and y<=G+5):
+                    for d in range(2): I.b[x+d,y,T+q]=ID['stonebrick' if (y+q)%5 else 'whitebrick']; I.t[x+d,y,T+q]=0
+        X=17 if x<30 else 42.86; I.box(X,Y+9.2,T-1.6,X+.14,Y+10.9,T+1.6,'navy'); I.box(X-.02 if x<30 else X-.05,Y+9.5,T-1.3,X+.2,Y+10.6,T+1.3,'gold')
+        for y in range(G,G+10):
+            for z in range(T-4,T+5):
+                for d in(range(-13,-3) if x<30 else range(5,15)):
+                    if 0<=x+d<60 and I.ok(x+d,y,z) and I.b[x+d,y,z]!=0: I.t[x+d,y,z]=tint('#2c2f4a')
+    rails(I,P,3,57)
+    for z in list(range(5,24))+list(range(29,48)):
+        for x in range(27,34):
+            if I.hm[x,z]>=0: h=I.hm[x,z]; I.b[x,h,z]=ID['stonebrick' if x in(27,33) else 'stone']; I.t[x,h,z]=0 if x in(27,33) else tint('#d9cbdc'); I.noflora[x,z]=True
+    for z in list(range(6,20,4))+list(range(36,47,4)): h=I.hm[30,z]; I.hm[30,z]>=0 and I.box(30.3,h+1,z,30.7,h+1.06,z+2.2,'white')
+    for z in(20.6,32.4): I.box(27.2,Y,z,33.8,Y+.07,z+.55,'white')
+    for k in range(14): I.box(27+k*.5,Y+.02,23.4,27.46+k*.5,Y+.36,28.6,'plank_oak',tint('#d9b48a') if k%2 else 0)
+    I.noflora[16:44,21:32]=True
+    # front and back barriers, and the signs that go with them
+    for (x,z,s) in((35.2,32.6,1),(25.0,19.4,-1)):
+        I.box(x-.5,Y,z-.5,x+.7,Y+2.6,z+.7,'white'); I.box(x-.6,Y+2.6,z-.6,x+.8,Y+2.9,z+.8,'red'); I.box(x-.6,Y,z-.6,x+.8,Y+.4,z+.8,'charcoal')
+        a=x+1.9*s; I.box(a,Y,z,a+.4,Y+8.4,z+.4,'white'); I.box(a-.3,Y,z-.3,a+.7,Y+.5,z+.7,'charcoal'); S.add('x'+('a' if s>0 else 'b'),xbuck(),(a-1.7,Y+6.2,z+.42),1.4,0); I.box(a-1.5,Y+4.1,z+.4,a+1.9,Y+5.5,z+.7,'charcoal'); [I.box(a+q,Y+4.3,z+.7,a+q+1,Y+5.3,z+.78,'charcoal',tint('#5a2433')) for q in(-1.2,.6)]
+    S.add('gateA',gatearm(),(35.3,Y+2.3,33.0),1.12,math.pi,origin=(-4,-3,-2)); S.add('gateB',gatearm(),(25.0,Y+2.3,19.4),1.12,0,origin=(-4,-3,-2))
+    # stop, look, ask
+    I.box(13.2,Y,41,13.6,Y+7,41.4,'plank_teak'); I.box(20.4,Y,41,20.8,Y+7,41.4,'plank_teak'); I.box(12.6,Y+1.5,41.4,21.4,Y+8.6,41.7,'plank_painted'); I.box(12.4,Y+8.6,41.2,21.6,Y+9.1,41.9,'tinred')
+    for i,(w,c) in enumerate((('STOP','red'),('LOOK','orange' if 'orange' in ID else 'gold'),('ASK','teal' if 'teal' in ID else 'w_green'))): text(I,w,17,Y+6.55-i*2.15,41.7,.165,c,0,.16)
+    # the keeper's hut
+    I.fill(18,Y,9,25,Y+5,15,'plank_painted'); gable(I,18,9,25,15,Y+5,'rooftile',over=1,axis='x',end='plank_painted',ridge='white'); I.box(19,Y+1.7,15,21,Y+3.9,15.12,'windowwarm',glow=2); I.box(22.4,Y,15,24.2,Y+3.6,15.14,'plank_teak'); I.box(18.8,Y+1.4,15,21.2,Y+1.7,15.5,'plank_teak'); [I.cross(19+q,Y+1.6,14.95,'f_pink',w=9,h=8) for q in(0,.8,1.5)]; I.noflora[17:27,8:18]=True; I.lamp(20,Y+3,17.5,'#ffcf8a',7,1.2)
+    cherry(I,8,20,9,5.4,1); cherry(I,52,19,10,6,2,puffs=8); cherry(I,8,36,7,3.7,3); cherry(I,51,37,7,4.1,5); cherry(I,40,11,11,6,7,puffs=8); bush(I,37,41,1.4,'leaf_cherry',PINKS[1]); bush(I,24,45,1.2); lamppost(I,36.4,Y,43,4); fence(I,[(37,36),(42,36)]); fence(I,[(17,34),(25,34)]); bench(I,39,Y,37); done(I,S,'crossing',.36,.14)
 def trees():
     I=Isl(224,34,18,'d_trees'); G=2; I.gnd=G; I.fill(0,1,0,224,2,18,'dirt'); I.fill(0,2,0,224,3,18,'grass',GRASS[3]); I.hm=np.full((224,18),G); I.noflora=np.zeros((224,18),bool); Y=G+1; q=rng('line')
     for x,h,r in((13,11,5.6),(30,14,7.2),(44,9,4.4),(66,13,7.0),(82,9,4.6),(104,12,6.2),(121,15,7.8),(139,9,4.4),(160,12,6.4),(176,10,5),(198,14,7.2),(214,9,4.4)): cherry(I,x,8,h,r,x,puffs=9)

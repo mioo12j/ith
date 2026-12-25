@@ -1,0 +1,22 @@
+/* written by tools/site/calm.py: do not edit by hand */
+html.calm { scroll-behavior: auto; }
+html.calm *, html.calm *::before, html.calm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+html.calm.js .r, html.calm.js .blk i { opacity: 1; transform: none; }
+html.calm.js .cut { clip-path: none; }
+html.calm.js .rack button { clip-path: none; }
+html.calm.js .train, html.calm.js .train.b { transform: none; }
+html.calm.js .chat img, html.calm.js .chat blockquote { opacity: 1; translate: none; scale: 1; }
+html.calm.js .next .loco { transform: none; }
+html.calm .petals { display: none; }
+html.calm .trip.live .trip-train { animation: none; }
+html.calm .lib .shelf li.new, html.calm .wall-ore .out i { animation: none; }
+html.calm.js .coach { transform: none; }
+html.calm.js .hangers li { animation: none; }
+html.calm.js .comic li::before { display: none; }
+html.calm.js .comic .bub { transform: none; }
+html.calm.js .brolly .um, html.calm.js .pop img { transform: none; }
+html.calm.js .pop img.flip { transform: scaleX(-1); }
+html.calm.js .brolly .ic, html.calm.js .rub { opacity: 1; }
+html.calm .um.mine { display: none; }
+html.calm .xing.stop .post::before { animation: none; background: #ff4a4a; }
+html.calm .xing.stop .post::after { animation: none; }

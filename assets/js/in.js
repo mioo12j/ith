@@ -14,6 +14,13 @@
 
   /* the journey */
   const trips = $$('.trip').map(t => { const line = $('.trip-line', t), L = [...line.children], land = $('.trip-land', t); t.style.setProperty('--n', L.length); if (!calm && L.length > 2) { t.classList.add('live'); L.forEach(l => l.classList.remove('r', 'in')); } return { t, line, L, bg: $$('.far, .near, .turf, .rails, .soil, .turf2', land), x: 0, to: 0 }; }).filter(o => o.t.classList.contains('live'));
+  /* the header takes its colours from whatever is under it */
+  const bar = $('.top');
+  if (bar && 'IntersectionObserver' in window) {
+    const near = new Set(), tone = () => { let hit; near.forEach(e => { const r = e.getBoundingClientRect(); if (!hit || (r.top <= 40 && r.bottom > 40)) hit = e; }); if (hit) bar.classList.toggle('on-dark', hit.matches('.dio.dark, .sec.dark, .sec.earth, .pond, .mine, .night-room')); };
+    const io = new IntersectionObserver(L => { L.forEach(x => near[x.isIntersecting ? 'add' : 'delete'](x.target)); tone(); }, { rootMargin: '-3% 0px -92% 0px' });
+    $$('.dio, .plain, .sec, .pond, .next').forEach(e => io.observe(e));
+  }
   const full = [...trips.map(o => o.t), ...$$('.pond, .coach-bay')], K = { far: .25, near: .6, turf: 1, rails: 1, soil: 1, turf2: 1 };
 
   let ask = 0, last = 0; const vh = () => innerHeight;

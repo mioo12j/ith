@@ -4,6 +4,8 @@
 @font-face { font-family: "Jersey 10"; src: url(../fonts/bits-10.woff2) format("woff2"); font-display: swap; unicode-range: U+20B9, U+2190-2193, U+2197, U+2605, U+2665, U+2713, U+2715; }
 @font-face { font-family: "Jersey 15"; src: url(../fonts/jersey-15.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Jersey 15"; src: url(../fonts/bits-15.woff2) format("woff2"); font-display: swap; unicode-range: U+20B9, U+2190-2193, U+2197, U+2605, U+2665, U+2713, U+2715; }
+@font-face { font-family: "Plain 10"; src: url(../fonts/anek-latin.woff2) format("woff2"); font-variation-settings: "wght" 700; size-adjust: 82%; font-display: swap; }
+@font-face { font-family: "Plain 15"; src: url(../fonts/anek-latin.woff2) format("woff2"); font-variation-settings: "wght" 620; size-adjust: 87%; font-display: swap; }
 @font-face { font-family: "Anek Latin"; src: url(../fonts/anek-latin.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
 @font-face { font-family: "Anek Latin"; src: url(../fonts/anek-rupee.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+20B9; }
 
@@ -27,6 +29,7 @@
   --t-paper: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAgMAAAAOFJJnAAAACVBMVEX/8Nf/79H+7cxN07TUAAAAm0lEQVR42o3NIQ7CMBhA4dd/rcKMZL0Akl2iaMzE/lkUx8HBMZYgkAiugERiMFsCJARDQxFIErKnPveM8k0YgrSD0QGhqcBtECX6+oZmx/v7vJpexkYhPnIQ2mBzU4JDQals9ULBOcEBVAOn/5BtW0ACZrkGL14jyWmQfcP18Fz0RqOFZMi6CfPyREeBDz6YYGfQ4+skQBHA/C4+l/knVlF9XskAAAAASUVORK5CYII=);
   --t-dither: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAYCAYAAADH2bwQAAAAWElEQVR42r2SwQrAMAxCtf//z+4wLCxgsx7aXDxEHiZISQJAhBmrpQ0elZ2qoZJogwrho3wzrjMcJvgPCjoJydQSlAjOwERAR+D2Fe0fkPQSITWq7eS/Vj/RlD4XkWVopwAAAABJRU5ErkJggg==);
 }
+html.plain-type { --d10: "Plain 10", "Jersey 10", "Trebuchet MS", sans-serif; --d15: "Plain 15", "Jersey 15", "Trebuchet MS", sans-serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; background: var(--paper); }
@@ -134,6 +137,7 @@ small, .small { font-size: 15.5px; line-height: 1.55; }
 .layer::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 24px; background: inherit; background-position: 0 100%; -webkit-mask: var(--edge) 0 100% / 800px 24px repeat-x; mask: var(--edge) 0 100% / 800px 24px repeat-x; } .layer.dirt::before { content: none; }
 .layer h2, .layer h3 { color: #fff; font: 400 37.33px/32px var(--d10); margin-bottom: 12px; } .layer ul { list-style: none; margin: 0; padding: 0; } .layer .wrap { position: relative; }
 .strata { display: flex; justify-content: space-between; align-items: end; gap: 28px 60px; flex-wrap: wrap; } .strata .d2 { color: #fff; margin: 0; max-width: 11em; } .reach { display: flex; flex-wrap: wrap; gap: 4px 34px; font: 400 27px/28px var(--d15); }
+.switches { display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 0 0 26px; } html:not(.js) .switches { display: none; } [role=switch] { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 0; border: 0; background: none; color: #fff; font: 400 27px/28px var(--d15); cursor: pointer; } [role=switch] i { position: relative; flex: none; width: 60px; height: 30px; background: #0b0d2c; box-shadow: 0 0 0 3px #cfc6dc; } [role=switch] i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; background: #cfc6dc; transition: transform .16s steps(4), background-color .16s; } [role=switch][aria-checked=true] i { background: #0f5e58; box-shadow: 0 0 0 3px #8ff0df; } [role=switch][aria-checked=true] i::after { transform: translateX(30px); background: #8ff0df; } [role=switch]:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
 .fine { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: 10px !important; } .layer.bed p { margin: 0; color: #cfc6dc; }
 .veins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 28px; }
 .say { position: absolute; z-index: 5; max-width: 250px; padding: 10px 16px 12px; background: #fff; color: var(--ink); font: 500 16px/1.35 var(--body); text-align: left; filter: drop-shadow(0 0 0 #000); clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)); animation: pop .22s steps(4); pointer-events: none; } @keyframes pop { from { transform: scale(.4); opacity: 0; } }
