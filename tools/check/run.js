@@ -1,7 +1,7 @@
 // The checks. They need Playwright (npm i -g playwright, or have it on NODE_PATH); the site itself needs nothing.
 //
 //   node tools/check/run.js                    everything, a few at a time (about four minutes)
-//   node tools/check/run.js pages              one group: pages, forms, study, prices
+//   node tools/check/run.js pages              one group: heads, pages, forms or study
 //   node tools/check/run.js "node ..." "..."   any commands, side by side
 //   node tools/check/run.js serve              nothing but the site, until you press Ctrl+C
 //

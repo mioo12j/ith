@@ -9,10 +9,10 @@ const place = () => { const y = scrollY; let i = tops.findLastIndex(t => y >= t[
 
 function scene() {
   const u = place(), end = tops[9][0] + tops[9][1], out = scrollY > end - innerHeight * .02, i = clamp(Math.floor(u + .28), 0, 9), s = stops[i];
-  if (still) stops.forEach((x, k) => u > k - .55 && x.classList.add('in')); else stops.forEach((x, k) => x.classList.toggle('in', k === 0 ? u < .34 : u > k - .16 && u < k + .47));
-  const riding = scrollY < end - innerHeight * .35; d.body.classList.toggle('riding', riding); hot.classList.toggle('show', u > .22 && riding);
+  if (still) stops.forEach((x, k) => u > k - .55 && x.classList.add('in')); else stops.forEach((x, k) => x.classList.toggle('in', k === 0 ? u < .34 : u > k - .16 && (k < 9 ? u < k + .47 : scrollY < end - innerHeight * .1))); /* the last one keeps its words, and its button, until it has scrolled away */
+  const riding = scrollY < end - innerHeight + 24; d.body.classList.toggle('riding', riding); hot.classList.toggle('show', u > .22 && riding);
   const shown = stops.find(x => x.classList.contains('in')); box.dataset.side = shown ? (shown.classList.contains('hero') ? 'foot' : shown.classList.contains('left') ? 'left' : 'right') : ''; if (shown || cur !== i) box.dataset.tone = s.dataset.tone;
-  head.classList.toggle('on-dark', riding && s.dataset.tone === 'dark');
+  head.classList.toggle('on-dark', scrollY < end && s.dataset.tone === 'dark'); head.classList.toggle('hazy', riding && u > .22);
   if (i !== cur) { cur = i; go.forEach(a => +a.dataset.go === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const a = go[i - 1]; if (a && a.parentNode.parentNode.scrollWidth > a.parentNode.parentNode.clientWidth) a.parentNode.parentNode.scrollTo({ left: a.offsetLeft - a.parentNode.parentNode.clientWidth / 2 + 22, behavior: 'smooth' }); }
   xp.style.width = clamp((u - .2) / 9.2) * 100 + '%'; lvl.textContent = Math.max(1, i);
   if (ride) ride.goal = Math.min(u, 9.5); const wk = out && walking(); if (wk !== side) { side = wk; box.classList.toggle('side', wk); W.w && W.w.show(wk); } const gone = out && !wk; if (away !== gone) { away = gone; box.classList.toggle('gone', gone); if (!gone) tick(); }
