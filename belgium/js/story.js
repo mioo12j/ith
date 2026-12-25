@@ -23,6 +23,7 @@ void main(){ vec2 p=vT, q=(vT-.5)*vec2(uAsp,1.); vec3 c;
     float w=.035*sin(p.x*7.+uTime*1.3)+.022*sin(p.x*17.-uTime*1.9)+.05*(noise(vec2(p.x*4.,uTime*.4))-.5); float l=uT*1.3-.14+w; float e=l-p.y; float m=smoothstep(-.002,.002,e); vec2 u=p+vec2(0.,-.03*exp(-e*22.)*m); c=mix(A(p)*(1.-.35*smoothstep(.10,0.,-e)),B(u),m); c+=vec3(1.,.97,.9)*smoothstep(.012,.0,abs(e-.006))*.55; }
   else if(uType==6){ /* everything draws into one point, and one point opens */
     float r=length(q); float a=smoothstep(.0,.48,uT), b=smoothstep(.52,1.,uT); float ra=mix(1.25,.0,a*a*(3.-2.*a)), rb=mix(0.,1.3,b*b); vec3 x=A(p)*smoothstep(ra,ra-.35,r)*(1.-a*.4); vec3 y=B(p)*smoothstep(rb,rb*.55,r); c=uT<.5?x:y; }
+  else if(uType==9){ /* the same sheet goes on */ c=mix(A(p),B(p),smoothstep(.25,.75,uT)); }
   else if(uType==8){ /* one great paper flower opens until it is the whole world */
     vec2 g=q-uCe*vec2(uAsp*.5,.5); float r=length(g), an=atan(g.y,g.x), mx=length(vec2(uAsp*.5,.5)+abs(uCe)*vec2(uAsp*.5,.5)), op=smoothstep(0.,.62,uT), ho=smoothstep(.34,1.,uT); c=A(p); vec3 gn=paper(q);
     for(int j=0;j<5;j++){ float fj=float(j), R=mx*1.75*op*(1.-.17*fj)*(1.+.05*sin(fj*2.)), n=8.+fj, th=an*n*.5+fj*1.7+uT*(1.2+.35*fj), pe=pow(abs(cos(th)),.42), e=R*(.70+.30*pe), h=mx*1.55*ho*ho*(1.-.10*fj)*(.80+.20*pe), ln=max(.0016,.005*op), d=e-r; if(d<0.) c*=mix(1.,.60,smoothstep(.075*op,0.,-d)*smoothstep(0.,.1,op));
