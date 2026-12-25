@@ -6,7 +6,7 @@
 Titles, descriptions and the order of the menu live here. Everything between the <!--be:…--> markers in a page is
 written by this script, so change it here and not in the page. While js/programme.js says status 'proposal' or
 'closed' the pages ask search engines to stay away: a partnership is announced by the partners, not by a crawler."""
-import html,os,re,sys
+import html,json,math,os,re,subprocess,sys
 ROOT=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); DIR=os.path.join(ROOT,'belgium')
 SITE='https://inspiretalenthub.in/belgium/'; V='1'
 STATUS=re.search(r"status:\s*'(\w+)'",open(os.path.join(DIR,'js','programme.js'),encoding='utf-8').read()).group(1)
@@ -24,6 +24,8 @@ PAGES={
  'confirmed':('Your flower is in the carpet: The Curiosity Exchange','Your registration, to keep or to print.','','#eadcbc'),
  'credits':('Whose pictures these are: The Curiosity Exchange','Every engraving, painting, lace and flower on these pages, where it is kept, and who made it.','Credits','#eadcbc'),
 }
+# css files and script of a page, next to belgium.css and site.js
+OWN={'competitions':(['pick'],'pick')}
 MENU=['competitions','collaboration','field-guide','stories']; SMALL=['rules','questions','credits','index']
 E=html.escape
 def url(p): return './' if p=='index' else p
@@ -42,7 +44,9 @@ def head(p):
 <link rel="preload" href="fonts/fell.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/tiro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/belgium.css?v={V}">
 <script>document.documentElement.classList.add('js')</script>
-<script type="module" src="js/site.js?v={V}"></script>'''.replace('js/site.js?v='+V,'js/site.js')
+<script type="module" src="js/site.js"></script>{own(p)}'''
+def own(p):
+    c,j=OWN.get(p,([],'')); return ''.join(f'\n<link rel="stylesheet" href="css/{x}.css?v={V}">' for x in c)+(f'\n<script type="module" src="js/{j}.js"></script>' if j else '')
 def cur(p,q): return ' aria-current="page"' if p==q else ''
 def pair(cls='pair'): return '<a class="%s" href="./" aria-label="The Curiosity Exchange, by Inspire Talent Hub and the Embassy of Belgium in India: start page"><span class="m"><img src="art/cut/ith-s.webp" alt="" width="110" height="132"><span class="x" aria-hidden="true">×</span><img src="art/cut/arms-s.webp" alt="" width="109" height="132"></span><span class="n" aria-hidden="true"><span>Inspire Talent Hub</span><span>Embassy of Belgium in India</span></span></a>'%cls
 def top(p):
@@ -55,11 +59,82 @@ def foot(p):
     li=lambda L:''.join(f'<li><a href="{url(q)}"{cur(p,q)}>{PAGES[q][2]}</a></li>' for q in L)
     note='<p class="slip-n">This is a proposal, made for the Embassy to look at. Nothing here has been announced yet: fees, dates and competitions can still change, and nobody can be charged.</p>' if STATUS=='proposal' else ''
     return f'''<footer class="foot" id="foot"><div class="wrap"><div class="in"><div><div class="em"><img src="art/cut/ith.webp" alt="Inspire Talent Hub" width="382" height="460" loading="lazy"><span aria-hidden="true">×</span><img src="art/cut/arms.webp" alt="Arms of the Kingdom of Belgium" width="378" height="460" loading="lazy"></div><p class="fell" style="font-size:1.6rem">The Curiosity Exchange</p><p>Inspire Talent Hub and the Embassy of Belgium in India</p>{note}</div><div><h2>Look round</h2><ul>{li(['index']+MENU)}</ul></div><div><h2>Good to know</h2><ul>{li(['rules','questions','credits'])}<li><a href="mailto:info@inspiretalenthub.in">Write to us</a></li><li><a href="/">Inspire Talent Hub</a></li></ul></div></div><ul class="fine"><li lang="nl">Eendracht maakt macht</li><li lang="fr">L’union fait la force</li><li lang="de">Einigkeit macht stark</li><li lang="hi">एकता में बल है</li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund">Refunds</a></li><li><a href="/safety">Safety</a></li></ul></div></footer>'''
+# ---- the competitions, written out from js/programme.js so that they can be read without scripts ----
+def programme():
+    src=os.path.join(DIR,'js','programme.js').replace('\\','/'); js='import * as P from "file://%s"; console.log(JSON.stringify({P:P.PROGRAMME,H:P.HOUSES,C:P.COMPETITIONS.map(c=>({...c,team:P.team(c)}))}))'%src
+    return json.loads(subprocess.run(['node','--input-type=module','-e',js],capture_output=True,text=True,check=True).stdout)
+# width, height, where the stem leaves the picture, and where a bird could sit (all from the pictures in art/cut)
+FL={'tulip':(396,620,.675),'violet':(477,620,.787),'cornflower':(350,620,.523),'camellia':(427,620,.182),'dahlia':(497,620,.505),'fritillary':(423,620,.623),'narcissus':(355,620,.385),'iris':(492,620,.379),'bombax':(471,620,.54),'peony':(508,620,.534),'carnation':(295,620,.511),'marigold':(406,620,.456),'daisy':(485,620,.351),'palash':(452,620,.235)}
+def scallop(n,d,p=1):
+    P=[]
+    for i in range(n*8):
+        a=i/(n*8)*2*math.pi; w=abs(math.cos(a*n/2)); r=50*(1-d+d*w**p); P.append('%.1f%% %.1f%%'%(50+r*math.sin(a),50-r*math.cos(a)))
+    return 'polygon(%s)'%','.join(P)
+def flower(n,at=''): w,h,_=FL[n]; return f'<img src="art/cut/f-{n}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"{at}>'
+def pane():
+    """what a window for two does to the light: pointed arches above, stars below"""
+    o=[]
+    for i in range(3):
+        x=16+i*92; o.append(f'<path d="M{x} 150V86Q{x} 34 {x+38} 14Q{x+76} 34 {x+76} 86V150Z"/>')
+        for j in range(2):
+            cx,cy=x+38,204+j*92; o.append('<path d="M%s Z"/>'%'L'.join('%.1f %.1f'%(cx+(38 if k%2==0 else 21)*math.sin(k*math.pi/8),cy-(38 if k%2==0 else 21)*math.cos(k*math.pi/8)) for k in range(16)))
+        if i<2:
+            for j in range(3): cx,cy=x+84,160+j*92; o.append(f'<path d="M{cx} {cy-15}L{cx+11} {cy}L{cx} {cy+15}L{cx-11} {cy}Z"/>')
+    return '<svg class="ex pane" viewBox="0 0 292 350" aria-hidden="true"><defs><radialGradient id="pn"><stop offset="0" stop-color="#6b4a1e" stop-opacity=".34"/><stop offset=".7" stop-color="#6b4a1e" stop-opacity=".2"/><stop offset="1" stop-color="#6b4a1e" stop-opacity="0"/></radialGradient></defs><rect x="-60" y="-60" width="412" height="470" fill="url(#pn)"/><g fill="#fffbe6">%s</g></svg>'%''.join(o)
+LOOK={ # how large, how it leans, and what else happens around it
+ 'impossible-bouquet':(1,-3,''),'no-bigger-than-your-hand':(.31,2,'<i class="ex card10" aria-hidden="true"></i>'),
+ 'a-thousand-flowers':(.88,0,'<span class="ex field" aria-hidden="true">%s</span>'%''.join(flower('cornflower',f' style="--x:{x}%;--y:{y}%;--h:{h}%;--r:{r}deg;--d:{d}"') for x,y,h,r,d in ((-7,2,56,-7,.1),(7,-3,42,5,.3),(14,8,64,-3,.2),(56,6,60,4,.25),(66,-3,42,-3,.4),(30,-6,34,-4,.5),(51,-6,32,6,.55)))),
+ 'a-gift-of-thread':(.82,5,''),'one-page-two-worlds':(.96,-4,'<span class="ex strip2" aria-hidden="true"><i></i><i></i><i></i></span>'),
+ 'the-fox-and-the-jackal':(.94,0,'<span class="ex foxes" aria-hidden="true"><img class="f" src="art/cut/fable0.webp" alt="" loading="lazy"><img class="j" src="art/cut/fable3.webp" alt="" loading="lazy"></span>'),
+ 'a-word-for-belgium':(.92,3,'<span class="ex say" aria-hidden="true"><b lang="hi" style="--x:4%;--y:12%;--r:-6deg;--d:.3">अपनापन</b><b style="--x:70%;--y:6%;--r:5deg;--d:.55">goesting</b><b lang="hi" style="--x:76%;--y:70%;--r:-4deg;--d:.8">जुगाड़</b><b style="--x:0%;--y:64%;--r:4deg;--d:1">drache</b></span>'),
+ 'the-town-with-three-languages':(.95,-2,'<span class="ex sign" aria-hidden="true"><b lang="nl" style="--y:46%;--r:-3deg;--c:#f6e3ae;--d:.35">school</b><b class="l" lang="fr" style="--y:57%;--r:2deg;--c:#efc9bd;--d:.5">école</b><b lang="de" style="--y:68%;--r:4deg;--c:#d5dfc4;--d:.65">Schule</b></span>'),
+ 'sax-sitar-you':(1,4,''),'the-leap':(.70,-2,'<span class="ex leap" aria-hidden="true"><img class="b1" src="art/cut/bayard.webp" alt="" loading="lazy"><img class="b2" src="art/cut/chetak.webp" alt="" loading="lazy"></span>'),
+ 'the-next-praline':(.94,3,''),'the-recipe-exchange':(.92,-3,''),
+ 'day-one':(.70,0,'<span class="ex sun" aria-hidden="true">%s</span>'%''.join(f'<i style="--c:{c};--s:{s};--d:{d};--cp:{cp}"></i>' for c,s,d,cp in (('#33435c',1,0,scallop(30,.035)),('#4a7378',.84,.12,scallop(24,.045)),('#92a78c',.69,.22,scallop(20,.06)),('#d39a88',.55,.32,scallop(16,.09,1.4)),('#e0a748',.42,.42,scallop(14,.12,1.6)),('#fff1c6',.28,.5,scallop(12,.2,1.2))))),
+ 'a-window-for-two':(.86,3,pane()),
+}
+TONE={'paint':'#f4e7ca','thread':'#f0e2d3','ink':'#e9e3cf','tongues':'#e6e6cf','stage':'#f0dcc4','table':'#f3e2bb','light':'#e4e4da'}
+def commas(n): return f'{n:,}' if n<100000 else str(n)
+def comp(c,i,P):
+    n=c['flower']; w,h,rt=FL[n]; k,r,ex=LOOK[c['id']]; I=c['id']; img=lambda cls: f'<img class="{cls}" src="art/cut/{"e" if cls=="et" else "f"}-{n}.webp" alt="" width="{w}" height="{h}" loading="{"eager" if i<1 else "lazy"}" decoding="async">'
+    cl='Classes %d to %d'%(max(c['lo'],P['classes'][0]),P['classes'][1])
+    marks=''.join(f'<li><span>{E(a)}</span><i style="--m:{b}"></i><b>{b}</b></li>' for a,b in c['marks'])
+    return f"""<li class="pk {'r' if i%2 else 'l'}" id="{I}" data-id="{I}"><div class="fl" style="--k:{k};--r:{r};--rt:{rt}">{ex}<div class="st" data-perch="{n}">{img('sh')}{img('et')}{img('co')}</div></div>
+<div class="tx"><h3>{E(c['name'])}</h3><p class="ln">{E(c['line'])}</p><p class="mk">{E(c['make'])}</p><p class="who"><span>{E(c['team'])}.</span> <span>{cl}.</span> <span>₹{commas(P['fee'])} a student.</span></p>
+<div class="act"><button class="btn hot take" type="button">Put it in my vase</button><span class="step" role="group" aria-label="How many students for {E(c['name'])}"><button type="button" class="dn" aria-label="One less">−</button><output>1</output><button type="button" class="upp" aria-label="One more">+</button><span class="u">student</span></span><button class="lnk out" type="button">Take it out</button><button class="lnk more" type="button" aria-expanded="false" aria-controls="{I}-brief">The whole brief</button></div>
+<div class="br" id="{I}-brief"><div class="pg"><h4>Where it comes from</h4><p>{E(c['twin'])}</p></div><div class="pg"><h4>What you send in</h4><p>{E(c['hand'])}</p><h4>Why this flower</h4><p>{E(c['why'])}</p></div><div class="pg"><h4>How it’s marked</h4><ul class="marks">{marks}</ul></div></div></div></li>"""
+def garland():
+    """marigolds on red thread over the kitchen door: three loops and four strands"""
+    X=[-3,31,69,103]; n=0; heads=[]; lines=[]; sag=6.4
+    def put(x,y,r):
+        nonlocal n; heads.append('<i style="--x:%.2f%%;--y:%.2frem;--r:%ddeg;--n:%d"></i>'%(x,y,r+(n*47)%17-8,n)); n+=1
+    for a,b in zip(X,X[1:]):
+        m=8; lines.append('M'+'L'.join('%.2f %.2f'%(a+(b-a)*i/24,1+4*sag*(i/24)*(1-i/24)) for i in range(25)))
+        for i in range(m): t=(i+.5)/m; put(a+(b-a)*t,1+4*sag*t*(1-t),round(-26*(1-2*t)))
+    for x in X[1:3]:
+        lines.append('M%.2f 0L%.2f 8.6'%(x,x))
+        for i in range(4): put(x+(.12 if i%2 else -.12),1.2+i*2.05,0)
+    return '<span class="gar" aria-hidden="true"><svg viewBox="0 0 100 12" preserveAspectRatio="none">%s</svg>%s</span>'%(''.join(f'<path d="{l}"/>' for l in lines),''.join(heads))
+def houses():
+    D=programme(); o=[]; i=0
+    for h,H in D['H'].items():
+        L=[c for c in D['C'] if c['house']==h]; also=' '.join(f'<i lang="{a}">{E(b)}</i>' for a,b in H['also']); li=[]
+        for c in L: li.append(comp(c,i,D['P'])); i+=1
+        gar=garland() if h=='table' else ''
+        o.append(f'<section class="hs" id="{h}" data-tone="{TONE[h]}" aria-labelledby="h-{h}">{gar}<h2 id="h-{h}">{E(H["name"])} {also}</h2><ol>\n'+'\n'.join(li)+'\n</ol></section>')
+    return '\n'.join(o)
+BED=[('impossible-bouquet',.80,-4),('a-thousand-flowers',.62,3),('one-page-two-worlds',.84,-2),('no-bigger-than-your-hand',.40,4),('a-window-for-two',.76,-5),('the-town-with-three-languages',.90,2),('the-next-praline',.66,-3),('the-fox-and-the-jackal',.94,1),('day-one',.47,0),('the-leap',.74,4),('a-word-for-belgium',.63,-4),('a-gift-of-thread',.60,3),('the-recipe-exchange',.80,-2),('sax-sitar-you',.78,3)]
+def names(): return '<ul class="names">'+''.join(f'<li><a href="#{c["id"]}" data-id="{c["id"]}">{E(c["name"])}</a></li>' for c in programme()['C'])+'</ul>'
+def bed():
+    C={c['id']:c for c in programme()['C']}; return '<div class="bed" aria-hidden="true">'+''.join('<a href="#%s" data-id="%s" tabindex="-1" style="--x:%.3f;--h:%s;--r:%s;--rt:%s;--i:%d;--g:%.2f">%s</a>'%(I,I,.068+j*.868/13,h,r,FL[C[I]['flower']][2],(j*5)%14,.7+h*.8,flower(C[I]['flower']).replace('loading="lazy" ','')) for j,(I,h,r) in enumerate(BED))+'</div>'
+MADE={'houses':houses,'names':names,'bed':bed}
 def stamp(p):
     f=os.path.join(DIR,p+'.html'); s=old=open(f,encoding='utf-8').read()
     for k,fn in (('head',head),('top',top),('foot',foot)):
         s,n=re.subn(r'(<!--be:%s-->).*?(<!--/be:%s-->)'%(k,k),lambda m:m.group(1)+'\n'+fn(p)+'\n'+m.group(2),s,count=1,flags=re.S)
         if not n: sys.exit('%s has no <!--be:%s--> marker'%(p,k))
+    for k in re.findall(r'<!--be:(\w+)-->',s):
+        if k in MADE: s=re.sub(r'(<!--be:%s-->).*?(<!--/be:%s-->)'%(k,k),lambda m:m.group(1)+'\n'+MADE[k]()+'\n'+m.group(2),s,count=1,flags=re.S)
     if s!=old and '--check' not in sys.argv: open(f,'w',encoding='utf-8').write(s)
     return s!=old
 if __name__=='__main__':

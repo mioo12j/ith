@@ -73,7 +73,7 @@ const SH_F = `in vec2 vT; uniform sampler2D uTex; uniform float uCut,uMk; void m
 
 export class Engine {
   constructor(canvas, opt = {}) {
-    const gl = this.gl = canvas.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep});
+    const gl = this.gl = canvas.getContext('webgl2', {antialias: true, alpha: !!opt.alpha, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep});
     if (!gl) throw new Error('no webgl2');
     this.canvas = canvas; this.small = !!opt.small; this.base = opt.base || 'art/'; this.tx = {}; this.progs = {}; this.list = [];
     this.aniso = gl.getExtension('EXT_texture_filter_anisotropic');
