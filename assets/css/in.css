@@ -7,6 +7,8 @@
 .dio .talk { position: relative; z-index: 1; width: min(46%, 620px); margin-left: var(--pad); padding: 84px 0 64px; }
 .dio h1 { --k: 5; margin-left: -4px; } .dio .lede { margin: 20px 0 0; max-width: 23em; color: var(--ink); font-weight: 480; font-size: clamp(19px, 1.5vw, 23px); } .dio .row { margin-top: 28px; }
 .dio.dark h1, .dio.dark .lede, .dio.dark .link { color: var(--cream); }
+/* the evening sky is too light for cream words, so it gets deeper on the side they're on */
+.dio.dusk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #4110526b 0 34%, #41105200 66%); } .dio:not(.dark) .row .link { color: var(--ink); }
 .dio.wide h1 { --k: 6; }
 .flat .view { display: none; } .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%; } 
 /* a page without an island: big type on a strip of blossom */
@@ -125,7 +127,7 @@
 
 @media (max-width: 860px) {
   .still { top: auto; bottom: 0; height: 64%; object-position: 76% 50%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
-  .dio { align-items: flex-start; max-height: none; min-height: 600px; } .dio .talk { width: auto; margin: 0 var(--pad); padding: 88px 0 0; } .dio h1, .dio.wide h1, .plain h1 { --k: 4; } .dio .row { margin-top: 18px; } .dio .lede { margin-top: 14px; max-width: 30em; }
+  .dio { align-items: flex-start; max-height: none; min-height: 600px; } .dio.dusk::after { background: linear-gradient(#4110526b 0 42%, #41105200 70%); } .dio .talk { width: auto; margin: 0 var(--pad); padding: 88px 0 0; } .dio h1, .dio.wide h1, .plain h1 { --k: 4; } .dio .row { margin-top: 18px; } .dio .lede { margin-top: 14px; max-width: 30em; }
   .pair, .desk, .big > li { grid-template-columns: minmax(0, 1fr); } .pair > header { position: static; } .big > li { padding: 20px 0 24px; } .big > li::before { inset: 4px calc(var(--pad) * -1) 0; }
   .sheet, .points, .doubt { grid-template-columns: minmax(0, 1fr); } .doubt > .d2 { --k: 3; } .doubt.flip > .d2 { order: 0; text-align: right; } .brief { position: relative; top: 0; padding: 28px 24px 30px; margin-right: 14px; } .points { gap: 64px; } .wall { gap: 60px 0; } .frame, .frame:nth-child(4), .frame:nth-child(5) { grid-column: 1 / -1; margin: 0 24px; } .diary li { grid-template-columns: minmax(0, 1fr); } .diary p { font-size: 18.5px; } .signals > li { grid-template-columns: 72px minmax(0, 1fr); gap: 0 22px; padding-bottom: 48px; } .signals .lamp { zoom: .75; } .signals > li::before { left: 30px; top: 150px; width: 12px; } .signals h3 { --k: 3; margin-top: 6px; }
   .lineup ul { grid-template-columns: repeat(3, 1fr); row-gap: 18px; } .lineup .nm { display: block; font: 400 27px/40px var(--d15); color: var(--ink); } .lineup-g ul { grid-template-columns: 1fr 1fr; gap: 24px 20px; } .lineup-g li { text-align: left; } .lineup img { height: 118px; } .lineup .fly img { height: 62px; margin-bottom: 40px; } .lineup .trees { height: 170px; background-size: auto 170px; } .slate dl { grid-template-columns: minmax(0, 1fr); } .phrase li { grid-template-columns: minmax(0, 1fr); } .phrase .say-it { font: 400 27px/28px var(--d15); }
@@ -134,5 +136,6 @@
   .trip.live .trip-line { top: clamp(180px, 27vh, 250px); } .trip.live h2 { --k: 3; } .trip h3 { --k: 2; } .trip.live .num { font-size: 74.67px; line-height: 54px; min-width: 34px; } .trip-line > li { gap: 0 16px; } .trip.live .trip-train { left: -120px; } 
 }
 @media (max-width: 560px) { .dio h1, .dio.wide h1, .plain h1 { --k: 3; } .next .d1 { --k: 3; } ol.stops > li { padding-left: 60px; } .big h3 { --k: 2; gap: 14px; } .stops h3 { --k: 2; } .fact dt, .fact dd { font: 400 24px/26px var(--d15); } .fact > div { gap: 8px; } .fact > div::before { flex: 1 1 12px; min-width: 12px; } .pair > header .who, .desk .who { height: 150px; } .next { padding-bottom: 250px; margin-bottom: -122px; } .inner .ground { margin-top: 122px; } .next .trees { height: 170px; background-size: auto 170px; } .post a { min-width: 0; } .num { font-size: 93.33px; line-height: 68px; } .chat img { height: 116px; } }
+@media (max-width: 350px) { .signals h3 { --k: 2; } }
 @media (prefers-reduced-motion: reduce) { .js .chat img, .js .chat blockquote { opacity: 1; translate: none; scale: 1; } .js .next .loco { transform: none; } .petals { display: none; } .trip.live .trip-train { animation: none; } }
 @media print { .dio { height: auto; min-height: 0; background: none; } .rail, .next, .petals, .trip-land, .trip-train { display: none !important; } }

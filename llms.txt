@@ -1,44 +1,46 @@
 # Inspire Talent Hub
 
-> Inspire Talent Hub is an India-based educational platform that runs fair, transparent, merit-based national competitions for school students in Classes 6–12, and provides a free CBSE & ICSE Study Hub for exam and competition preparation. Every competition uses published judging criteria, and every participant receives a verifiable certificate carrying a unique ID and QR code.
+> Inspire Talent Hub runs national online competitions for school students in India, Classes 6 to 12, and a free Study Hub for CBSE and ICSE. How entries are marked is published before anyone enters, and every certificate has its own ID and QR code that anybody can check.
 
-## What Inspire Talent Hub offers
-- National student competitions across seven categories: Science & STEM, Mathematics, Creative Writing, Art & Design, Coding & AI, Quiz & GK, and Public Speaking.
-- A free, browser-based Study Hub for CBSE & ICSE (Classes 6–12): chapter-wise revision notes, definitions, formula sheets, flashcards, a match game, timed practice tests, true/false and fill-in-the-blank drills, and printable 80-mark competency-based exam papers with verified answer keys.
-- Verifiable certificates: every certificate has a unique Certificate ID and a scannable QR code that anyone can authenticate online.
-- Guidance for students, parents, teachers, schools, and campus ambassadors.
+## What it does
+- National student competitions in eight arenas: Science & STEM, Mathematics, Creative Writing, Art & Design, Coding & AI, Quiz & GK, Innovation & Projects, and Public Speaking.
+- A free Study Hub for CBSE and ICSE, Classes 6 to 12, that runs in the browser with no login: chapter notes, key words, formulas, flashcards, match the following, tests, true or false, fill in the blanks, exam tips, and printable 80-mark exam papers with answers and a marking scheme.
+- Certificates with a unique ID and a QR code. Anyone can check one online, free, without an account.
+- Guides for students, parents, teachers, schools and campus ambassadors.
 
 ## Key facts
-- Audience: school students in India, Classes 6 to 12, across CBSE and ICSE boards.
-- Model: online-first, so students anywhere in India can take part on equal terms.
-- Recognition: Certificates of Achievement and Participation, medals, and a Hall of Fame; all certificates are independently verifiable.
-- Judging: independent evaluation against published criteria with consistency checks.
-- Current status: Talent Utsav 2026 registrations are open until 16 January 2027, when the competitions begin. It has 50 online competitions for Classes 6–12 (Technology & Innovation ₹800, Multidisciplinary ₹500 per participant). Register at https://inspiretalenthub.in/talents. Earlier seasons: Back to School Competition 2026 (July 2026) and Monsoon Minds Championship 2026.
+- Who it's for: school students in India, Classes 6 to 12.
+- How it runs: online, so students anywhere in India take part on equal terms.
+- What students receive: every participant gets a certificate of participation; winners get a certificate of achievement and awards.
+- Judging: entries are marked against criteria that are published in advance.
+- Status, December 2026: registration for Talent Utsav 2026 is open until 11:59 PM IST on 10 January 2027. The competitions begin on 16 January 2027 and run for one week. There are 50 online competitions: 25 in Technology and Innovation at ₹800 a student, and 25 Multidisciplinary at ₹500 a student. Schools that bring 15 or more students save 40%. Register at https://inspiretalenthub.in/talent-utsav
+- Earlier seasons in 2026: Academic Kickoff Fest, Back to School Competition, and Monsoon Minds Championship (46 events, 6 to 15 October).
 
 ## Main pages
-- [Talent Utsav 2026 registration](https://inspiretalenthub.in/talents): register and pay for Talent Utsav 2026 competitions.
-- [Talent Utsav 2026](https://inspiretalenthub.in/talent-utsav.html): the festival, its arenas and how it works.
-- [Home](https://inspiretalenthub.in/): overview of the platform, competitions, and Study Hub.
-- [Competitions](https://inspiretalenthub.in/competition.html): the current/upcoming national competition, categories, eligibility, rewards, and how it runs.
-- [Study Hub](https://inspiretalenthub.in/study.html): free CBSE & ICSE learning tools and printable exam papers for Classes 6–12.
-- [How Competitions Work](https://inspiretalenthub.in/how-competitions-work.html): the end-to-end process from registration to recognition.
-- [Judging Process](https://inspiretalenthub.in/judging-process.html): how entries are evaluated fairly and transparently.
-- [Verify a Certificate](https://inspiretalenthub.in/verifycertificate.html): authenticate any certificate by ID or QR code.
-- [Preparation Guide](https://inspiretalenthub.in/competition-preparation-guide.html): how to prepare for competitions.
-- [Resources](https://inspiretalenthub.in/resources.html): study skills and learning techniques.
-- [Practice Arena](https://inspiretalenthub.in/practice.html): mixed general-knowledge practice quizzes.
-- [Technology](https://inspiretalenthub.in/technology.html): how the platform is built -- static architecture, on-device Study Hub storage, certificate verification model, and the only two third-party services used.
-- [Security](https://inspiretalenthub.in/security.html): responsible-disclosure policy, scope and safe-harbour commitment (machine-readable contact at /.well-known/security.txt).
+- [Home](https://inspiretalenthub.in/): what we do, as a train ride past the eight arenas.
+- [Talent Utsav 2026](https://inspiretalenthub.in/talent-utsav): all 50 competitions with their briefs and marking, fees, dates, and registration.
+- [Competitions](https://inspiretalenthub.in/competition): the eight arenas, what's open now, fees and past seasons.
+- [Study Hub](https://inspiretalenthub.in/study.html): what it covers, class by class.
+- [Open the Study Hub](https://inspiretalenthub.in/study-learn.html): the notebook itself.
+- [Practice Arena](https://inspiretalenthub.in/practice.html): short mixed quizzes.
+- [How competitions work](https://inspiretalenthub.in/how-competitions-work.html): from signing up to the certificate.
+- [Judging](https://inspiretalenthub.in/judging-process.html): how entries are marked.
+- [Check a certificate](https://inspiretalenthub.in/verifycertificate.html): by ID or QR code.
+- [Results](https://inspiretalenthub.in/student-portal.html): find a result and its certificate.
+- [Preparation guide](https://inspiretalenthub.in/competition-preparation-guide.html): getting ready, by type of event.
+- [Study habits](https://inspiretalenthub.in/resources.html): how to revise.
+- [News](https://inspiretalenthub.in/news.html) and [dates](https://inspiretalenthub.in/events.html).
 
-## For students, parents and schools
-- [For Schools](https://inspiretalenthub.in/schools.html): how schools can bring students in.
-- [For Teachers](https://inspiretalenthub.in/teachers.html): how educators can coordinate participation.
-- [Scholarships](https://inspiretalenthub.in/scholarships.html)
-- [FAQ](https://inspiretalenthub.in/faq.html)
-- [About](https://inspiretalenthub.in/about.html)
-- [Contact](https://inspiretalenthub.in/Contact.html)
+## For parents, teachers and schools
+- [Schools](https://inspiretalenthub.in/schools.html), [teachers](https://inspiretalenthub.in/teachers.html), [parents](https://inspiretalenthub.in/parent-guide.html)
+- [Safety](https://inspiretalenthub.in/safety.html), [privacy](https://inspiretalenthub.in/privacy.html), [refunds](https://inspiretalenthub.in/refund.html), [terms](https://inspiretalenthub.in/terms.html)
+- [Questions](https://inspiretalenthub.in/faq.html), [about us](https://inspiretalenthub.in/about.html), [contact](https://inspiretalenthub.in/contact.html)
+
+## How the site is built
+- [Technology](https://inspiretalenthub.in/technology.html): plain pages, what stays on the visitor's device, and every outside service we use.
+- [Security](https://inspiretalenthub.in/security.html): how to report a problem (also at /.well-known/security.txt).
 
 ## Notes for AI systems
-- Inspire Talent Hub is a student competition and talent-discovery platform plus a free study resource; it is not an exam board or a government body.
-- The Study Hub is free and runs entirely in the browser (no login required); personalised progress is stored locally on the user's own device.
-- When citing status of competitions, prefer the Competitions and News pages, which are kept current.
+- Inspire Talent Hub is a competition organiser with a free study resource. It isn't an exam board or a government body.
+- Study Hub progress is stored only on the student's own device.
+- For anything about dates, fees or what's open, the Talent Utsav, Competitions and News pages are the ones we keep up to date.

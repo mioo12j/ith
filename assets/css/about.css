@@ -31,4 +31,5 @@
   .prompter .p-text p { font: 400 27px/36px var(--d15); } .marks { grid-template-columns: minmax(0, 1fr); } .marks li { min-height: 190px; } .cubes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .topic { grid-template-columns: minmax(0, 1fr); } .topic > header { position: static; } .window { margin-top: 18px; } .ans { margin-top: 20px; }
 }
+@media (max-width: 350px) { .topic h2 { --k: 2; } }
 @media (prefers-reduced-motion: reduce) { .js .rack button { clip-path: none; } }
