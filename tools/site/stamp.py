@@ -18,7 +18,7 @@ def stamp(path):
     h=h.group(1); name=os.path.basename(path); p=dict(path=name,title=one(r'<title>(.*?)</title>',h),desc=one(r'<meta name="description" content="(.*?)">',h),robots=one(r'<meta name="robots" content="(.*?)">',h),theme=one(r'<meta name="theme-color" content="(.*?)">',h))
     c=one(r'<link rel="canonical" href="(.*?)">',h) or one(r'<meta property="og:url" content="(.*?)">',h)
     if name!='index.html': p['canon']=c.replace(chrome.SITE,'',1)
-    p['css']=[x for x in re.findall(r'assets/css/([\w-]+)\.css\?v=',h) if x!='ith']; p['base']='<base href="/">' in h
+    p['css']=[x for x in re.findall(r'<link rel="stylesheet" href="assets/css/([\w-]+)\.css\?v=',h) if x not in ('ith','calm')]  # calm.css is only for people who ask for it: the head script adds it; p['base']='<base href="/">' in h
     t=block(s,'top').group(1)
     for k,v in (('head',chrome.head(p)),('top',chrome.top(name,' on-dark' in t.split('>',3)[2] if t.count('>')>2 else False)),('foot',chrome.foot(name))): s=re.sub(r'(<!--chrome:%s-->\n).*?(\n<!--/chrome:%s-->)'%(k,k),lambda m:m.group(1)+v+m.group(2),s,count=1,flags=re.S)
     s=re.sub(r'(assets/(?:js|css)/[\w-]+\.(?:js|css)\?v=)\w+',r'\g<1>'+chrome.V,s)
@@ -34,3 +34,5 @@ if __name__=='__main__':
             if '--check' in sys.argv: print('would change:',os.path.basename(f))
             else: open(f,'w',encoding='utf-8').write(r)
     print('%d of %d pages %s'%(n,k,'differ' if '--check' in sys.argv else 'written'))
+    bad=[f for f in glob.glob(os.path.join(ROOT,'*.html')) if re.search(r'<link[^>]*calm\.css',open(f,encoding='utf-8').read())]
+    if bad: sys.exit('calm.css would switch the animations off for everybody on: '+', '.join(map(os.path.basename,bad)))
