@@ -1,6 +1,6 @@
 /* World 7. A box of pralines. The bird pulls the ribbon, nine chocolates rise and turn in a ring, one lifts its lid; its white filling becomes a bowl of milk,
    full to the brim. Seven grains of sugar go in and nothing spills. Then the milk turns into the night sky. */
-import {V, M, clamp, lerp, ease, step, prog, out, back} from '../gl.js'; import {Kit} from '../kit.js'; import {Burin, rnd, TAU} from '../burin.js';
+import {V, M, clamp, lerp, ease, step, prog, out, back} from '../gl.js'; import {Kit, PAPER} from '../kit.js'; import {Burin, rnd, TAU} from '../burin.js';
 const W = 1.22, D = .78, H = .50, FL = .05, BR = 1.03, MILK = .655;
 /* outlines of the chocolates: circle, heart, cushion, shell, leaf, oval, lotus, star */
 const pw = (c, n) => Math.sign(c) * Math.pow(Math.abs(c), n);
@@ -44,9 +44,9 @@ export default {
   fly: [{t: .0, at: 'bow', size: .36, sit: 1, th: .2, p: {size: .30}}, {t: .045, at: 'bow', size: .36, sit: 1, th: .2, p: {size: .30}}, {t: .09, at: 'pull', beak: 1, size: .42, yaw: .3, pitch: .3, amp: .95, hz: 2.2, spread: .8, th: 0, p: {size: .34}}, {t: .17, at: 'pull', beak: 1, size: .42, yaw: .3, pitch: .3, amp: .95, hz: 2.2, spread: .8, th: 0, p: {size: .34}}, {t: .27, x: .74, y: .60, s: .20, d: 4.4, yaw: .3, pitch: .3, amp: .85, hz: 1.7, spread: .8, p: {x: .5, y: .84, s: .13}}, {t: .37, at: 'moon', size: .40, sit: 1, th: .35, p: {size: .34, th: .3}}, {t: .52, at: 'moon', size: .40, sit: 1, th: .35, p: {size: .34, th: .3}}, {t: .61, x: .62, y: .66, s: .22, d: 4, yaw: -.5, pitch: .3, amp: .9, hz: 1.8, spread: .8, p: {x: .4, y: .84, s: .14}}, {t: .68, at: 'pour', beak: 1, size: .46, yaw: .35, pitch: .1, amp: .9, hz: 2.0, spread: .8, th: .3, p: {size: .40}}, {t: .80, at: 'pour', beak: 1, size: .46, yaw: .35, pitch: .1, amp: .9, hz: 2.0, spread: .8, th: .3, p: {size: .40}}, {t: .90, x: -.1, y: 1.4, s: .3, d: 2, yaw: .3, pitch: .6, amp: 1, hz: 2, spread: .8}, {t: .99, x: 0, y: 1.6, s: .3, d: 2, yaw: .3, pitch: .6, amp: 1, hz: 2, spread: .8}],
   draw(E, t, S, bird) {
     const K = this.k, T = S.time, p = S.port, s = this.s(S), rc = this.ring(S), G = M.S(s);
-    K.sweep({color: 'efe3cc', shadow: '7a5a3c', at: [0, 0], r: 2.4, glow: .08, stain: .42, edge: .85, back: 2.6, bend: 1.4});
+    K.sweep({color: PAPER.milk, shadow: '8a4a2c', at: [0, 0], r: 2.4, glow: .08, stain: .42, edge: .85, back: 2.6, bend: 1.4});
     /* the quiet circle */
-    const mo = 1 - ease(prog(t, .60, .70)), md = this.moon(t, S); if (mo > .01) K.sheet({mesh: K.disc(23), m: M.chain(M.T(0, md.y + (1 - mo) * 1.2, -1.08), M.S(md.R)), paper: 'c7cdc2', gr: K.gr(1.6), op: mo});
+    const mo = 1 - ease(prog(t, .60, .70)), md = this.moon(t, S); if (mo > .01) K.sheet({mesh: K.disc(23), m: M.chain(M.T(0, md.y + (1 - mo) * 1.2, -1.08), M.S(md.R)), paper: 'd92f72', tint: ['d92f72', .9], gr: K.gr(1.6), op: mo});
     /* the box */
     const sink = ease(prog(t, .52, .62)); if (sink < 1) { const B = M.chain(M.T(sink * 3.4, 0, 0), M.Z(-.02 * Math.sin(Math.PI * sink)), G), op = (a, b) => back(prog(t, a, b)), kr = 'f5ead2', KR = 'e9d9b8';
       for (const [m, tex, ry] of [[this.wF, this.fr, 0], [this.wF, this.fr, Math.PI], [this.wS, this.sd, Math.PI / 2], [this.wS, this.sd, -Math.PI / 2]]) K.sheet({mesh: m, m: M.mul(B, M.Y(ry)), tex, paper: ry === 0 ? kr : KR, gr: K.gr(1.4), rim: 0});

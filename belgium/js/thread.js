@@ -5,7 +5,7 @@ const TAU = Math.PI * 2;
 export const rope = (x, P, w = 4.4, shade = true) => {
   if (P.length < 2) return; const go = () => { x.beginPath(); P.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); }; x.lineCap = x.lineJoin = 'round';
   if (shade) { x.save(); x.translate(3, 5); x.globalAlpha = .16; x.strokeStyle = '#3c230c'; x.lineWidth = w + 2.5; go(); x.stroke(); x.lineWidth = w; go(); x.stroke(); x.restore(); }
-  x.strokeStyle = '#6f1711'; x.lineWidth = w; go(); x.stroke(); x.strokeStyle = '#ae3329'; x.lineWidth = w * .66; go(); x.stroke();
+  x.strokeStyle = '#7a0f1d'; x.lineWidth = w; go(); x.stroke(); x.strokeStyle = '#c92434'; x.lineWidth = w * .66; go(); x.stroke();
   x.strokeStyle = 'rgba(236,150,132,.85)'; x.lineWidth = w * .216; x.beginPath(); const g = w * 1.45;
   for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], l = b[2] - a[2]; if (l < .01) continue; const ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, h = w * .36, k = w * .43; for (let s = Math.ceil(a[2] / g) * g; s < b[2]; s += g) { const t = s - a[2], X = a[0] + ux * t, Y = a[1] + uy * t; x.moveTo(X - ux * k - uy * h, Y - uy * k + ux * h); x.lineTo(X + ux * k + uy * h, Y + uy * k - ux * h); } }
   x.stroke();

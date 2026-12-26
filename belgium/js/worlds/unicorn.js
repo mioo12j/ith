@@ -27,9 +27,9 @@ export default {
   fly: [{t: .05, x: .75, y: .55, s: .40, d: 3.2, yaw: .5, pitch: .3, amp: .9, hz: 1.7, spread: .8, p: {x: .4, y: .62, s: .2}}, {t: .20, at: 'post', size: .30, sit: 1, p: {size: .34}}, {t: .47, at: 'post', size: .30, sit: 1, p: {size: .34}}, {t: .575, x: .86, y: .74, s: .22, d: 5, yaw: -.2, pitch: .4, amp: 1, hz: 2, spread: .8, p: {x: .6, y: .84, s: .13}}, {t: .66, x: .50, y: .80, s: .20, d: 5, yaw: -3.05, pitch: .3, amp: .8, hz: 1.6, spread: .8, p: {x: .1, y: .86, s: .12}}, {t: .76, at: 'horn', size: .32, sit: 1, p: {size: .36}}, {t: .93, at: 'horn', size: .32, sit: 1, p: {size: .36}}, {t: 1.02, x: .1, y: .45, s: .36, d: 2.4, yaw: .3, pitch: .3, amp: .9, hz: 1.8, p: {x: .1, y: .6, s: .2}}],
   draw(E, t, S, bird) {
     const K = this.k, L = this.lay(S), T = S.time, C = L.c, fall = t => 0;
-    K.sweep({color: PAPER.sage, at: [C[0], -2.4], r: 2.6, glow: .10, back: 3.4, bend: 1.5, stain: .34});
+    K.sweep({color: PAPER.leaf, at: [C[0], -2.4], r: 2.6, shadow: '0c3b22', glow: .22, back: 3.4, bend: 1.5, stain: .34});
     /* one quiet circle on the wall behind him */
-    const d = out(prog(t, 0, .14)), hi = step(t, .48, .78); K.sheet({mesh: K.disc(5), m: M.chain(M.T(C[0] + (S.port ? .1 : .34) , lerp(-1.1, S.port ? lerp(1.0, 1.52, hi) : lerp(.62, 1.12, hi), d), -1.66), M.Z(.4 + t * .5), M.S(S.port ? .92 : lerp(.84, 1.0, hi))), paper: PAPER.white, gr: K.gr(1.6), cast: false});
+    const d = out(prog(t, 0, .14)), hi = step(t, .48, .78); K.sheet({mesh: K.disc(5), m: M.chain(M.T(C[0] + (S.port ? .1 : .34) , lerp(-1.1, S.port ? lerp(1.0, 1.52, hi) : lerp(.62, 1.12, hi), d), -1.66), M.Z(.4 + t * .5), M.S(S.port ? .92 : lerp(.84, 1.0, hi))), paper: 'f7c551', gr: K.gr(1.6), cast: false});
     /* the fence rises piece by piece; later it falls open like petals */
     for (let i = 0; i < N; i++) { const a = i * DA, near = Math.cos(a) * .5 + .5, r0 = .012 + (1 - near) * .06, up = back(prog(t, r0, r0 + .075)), dn = prog(t, .455 + (1 - near) * .035 + rnd(i) * .012, .545 + (1 - near) * .035), f = Math.min(1, up) * Math.PI / 2 - ease(dn) * Math.PI / 2 * .985 - Math.max(0, up - 1) * .3 + Math.sin(Math.PI * clamp(dn * 1.0)) * .02;
       if (up <= .01) continue; K.sheet({mesh: this.panel, m: M.chain(M.T(C[0], .004 + i * .0006, C[2]), M.Y(a), M.T(0, 0, R), M.X(Math.PI / 2 - f)), tex: this.wood, gr: K.gr(.5, i * .13), rim: .8}); }
@@ -39,7 +39,7 @@ export default {
     /* he himself */
     const u = this.uni(t, S); K.cut({m: u.m, h: 1, asp: AU, tex: E.tex('unicorn'), head: [.45, .52, .62], dome: .10, op: u.on, sway: .006 * Math.sin(T * 1.1), ph: T});
     /* the seal */
-    if (t > .55) K.sheet({mesh: this.tile, m: this.seal(t, S), tex: E.tex('seal'), paper: 'cb9874', gr: K.gr(.9, .3, .1), rim: 0});
+    if (t > .55) K.sheet({mesh: this.tile, m: this.seal(t, S), tex: E.tex('seal'), paper: 'd98a5c', gr: K.gr(.9, .3, .1), rim: 0});
     bird();
   }
 };

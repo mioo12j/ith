@@ -8,7 +8,7 @@ const F = [
 
 export default {
   own: .2,
-  need: [...Kit.need, 'vase', ['vase-z', {same: true, nomip: true}], 'flowers'], turn: 8, turnColor: [.86, .78, .62], turnInk: [.12, .09, .07],
+  need: [...Kit.need, 'vase', ['vase-z', {same: true, nomip: true}], 'flowers'], turn: 8, turnColor: [.94, .85, .66], turnInk: [.12, .09, .07],
   build(E, S) { this.k = new Kit(E); this.title = this.k.type('title', ['Two', 'countries,', 'one history']); this.t0 = null; },
   lay(S) { const asp = S.asp; if (S.port) { const k = clamp(asp * 1.32, .56, .92), s = 2.05 / PH * k, ts = Math.min((asp * 2 - .13) / 3.62, .30) * .845; const f = .1366 + 2.417 * Math.min(.2541 * asp - .01652, .138) + (S.w < 520 ? 152 : 170) / S.h, dy = 1 - 2 * f; return {k, dy, vx: 0, vy: dy - (PH - TOP - 60) * s, ts, tx: -asp + .062, ty: .79 - ts * .78, lead: .88}; }
     const low = S.h < 560, ts = (low ? .28 : clamp(Math.min(asp * .235, asp * .370 - .2065), .24, .50)) * .845; const k = .96 * clamp(asp / 1.38, .64, 1); return {k, vx: Math.min(asp * lerp(.53, .47, clamp((asp - 1) * 3)), .86), vy: -1.17, ts, tx: -asp + .05, ty: (low ? .725 : .81) - ts * .70, lead: .88}; },
@@ -31,7 +31,7 @@ export default {
     const up = Math.max(out(prog(T, .3, 2.2)), seen), q = P ? 1 : k / .96, sun = [L.vx + (P ? .02 : .04), lerp(-1.0, P ? -.52 : 1.27 * q - 1.17, up), -.42], R = (P ? .40 : .70 * q) * lerp(1, 1.12, step(t, .1, .5));
     K.sheet({mesh: K.disc(3), m: M.chain(M.T(...sun), M.Z(.2 + t * .8), M.S(R, R, 1)), paper: PAPER.white, tint: [OCHRE, 1], gr: K.gr(R * 1.6)});
     /* the title: letters stand behind the flowers, then the wind of his wings takes them */
-    K.write(this.title, {x: L.tx, y: L.ty, size: L.ts, lead: L.lead, z: -.34, at: g => { const i = this.S.opt.titled ? 1 : prog(T, .25 + g.i * .05, .95 + g.i * .05), e = back(clamp(i)), a = ease(prog(t, .065 + g.i * .004, .18 + g.i * .006)), q = g.i * 1.7, n = 1 - Math.max(e, seen); return {op: Math.max(clamp(i * 2.5), seen) * (1 - prog(a, .55, 1)), m: M.chain(M.T(-a * (.7 + .3 * Math.sin(q)), a * (.25 + .5 * Math.cos(q * 1.3)) - n * .10, a * .8), M.Z(a * 1.4 * Math.sin(q) + n * .3 * Math.sin(q)), M.Y(a * 1.8))}; }});
+    K.write(this.title, {x: L.tx, y: L.ty, size: L.ts, lead: L.lead, color: '1d2f73', z: -.34, at: g => { const i = this.S.opt.titled ? 1 : prog(T, .25 + g.i * .05, .95 + g.i * .05), e = back(clamp(i)), a = ease(prog(t, .065 + g.i * .004, .18 + g.i * .006)), q = g.i * 1.7, n = 1 - Math.max(e, seen); return {op: Math.max(clamp(i * 2.5), seen) * (1 - prog(a, .55, 1)), m: M.chain(M.T(-a * (.7 + .3 * Math.sin(q)), a * (.25 + .5 * Math.cos(q * 1.3)) - n * .10, a * .8), M.Z(a * 1.4 * Math.sin(q) + n * .3 * Math.sin(q)), M.Y(a * 1.8))}; }});
     /* flowers of two countries, opening behind and around the vase */
     const tex = E.tex('flowers'), foot = this.px(L, 645, 1125);
     F.forEach((f, i) => { const c = f[1], an = f[P ? 9 : 2], len = f[P ? 10 : 3], z = f[4], at = f[5], g = step(t, .07 + at * .26, .20 + at * .30); if (g <= 0) return; const e = back(Math.min(1, g * 1.15)), w = S.time * (.7 + .1 * (i % 4)) + i * 1.9, a = (an + 1.6 * Math.sin(w * .8)) * Math.PI / 180, q = [foot[0] - Math.sin(a) * burst * (1.0 + (i % 3) * .3), foot[1] + Math.cos(a) * burst * (.8 + (i % 3) * .2), z + burst * (.5 + (i % 4) * .22)];

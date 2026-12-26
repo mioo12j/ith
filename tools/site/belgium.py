@@ -8,22 +8,22 @@ written by this script, so change it here and not in the page. While js/programm
 'closed' the pages ask search engines to stay away: a partnership is announced by the partners, not by a crawler."""
 import html,json,math,os,re,subprocess,sys
 ROOT=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')); DIR=os.path.join(ROOT,'belgium')
-SITE='https://inspiretalenthub.in/belgium/'; V='2'
+SITE='https://inspiretalenthub.in/belgium/'; V='3'
 STATUS=re.search(r"status:\s*'(\w+)'",open(os.path.join(DIR,'js','programme.js'),encoding='utf-8').read()).group(1)
 # file: (title, description, name in the menu, colour of the browser bar)
 PAGES={
- 'index':('The Curiosity Exchange: Inspire Talent Hub and the Embassy of Belgium in India','A season of competitions for school students all over India: policy writing, a history quiz, poetry, songs and bands, comics and speaking. Online, for Classes 6 to 12.','Start','#f6e8c8'),
- 'history':('Two countries, one history: The Curiosity Exchange','Follow a blue bird through ten paper stories that Belgium and India have in common, from a unicorn and a red thread to a triptych, a comic strip and a praline.','History','#f0dfb8'),
- 'competitions':('Choose a competition: The Curiosity Exchange','Fourteen competitions for Classes 6 to 12, each with its own flower: paint, thread, ink, tongues, stage, table and light. Put the ones you like in your vase.','Competitions','#f0dfb8'),
- 'collaboration':('The collaboration: Inspire Talent Hub and the Embassy of Belgium in India','Who is behind the Curiosity Exchange, what each side brings, and what Belgium and India have already made together since 1947, and long before.','The collaboration','#f0dfb8'),
- 'stories':('Ten stories on the loom: The Curiosity Exchange','A tapestry that weaves itself as you read: the unicorn, the red thread, two leaping horses, the praline and the bowl of milk. Ten Belgian stories, each with an Indian twin.','Ten stories','#f0dfb8'),
- 'field-guide':('A field guide to two countries: The Curiosity Exchange','A street of paper houses from Belgium and India. Behind every door: how the two countries speak, govern, paint, draw comics, cook, sing and celebrate.','Field guide','#f0dfb8'),
- 'rules':('The rules: The Curiosity Exchange','Whose work it has to be, how it is judged, what happens to it afterwards, and how we look after the people who enter.','Rules','#f0dfb8'),
- 'questions':('Questions: The Curiosity Exchange','A fox asks, a jackal answers: who can enter, what it costs, what the Embassy does, and what happens after you have paid.','Questions','#f0dfb8'),
- 'register':('Write your letter: The Curiosity Exchange','Tell us who is going. One letter, for one student or a whole school.','','#f0dfb8'),
- 'payment':('Seal it: The Curiosity Exchange','Check the letter, look at the stamps, and press the seal to pay.','','#f0dfb8'),
- 'confirmed':('Your flower is in the carpet: The Curiosity Exchange','Your registration, to keep or to print.','','#f0dfb8'),
- 'credits':('Whose pictures these are: The Curiosity Exchange','Every engraving, painting, lace and flower on these pages, where it is kept, and who made it.','Credits','#f0dfb8'),
+ 'index':('The Curiosity Exchange: Inspire Talent Hub and the Embassy of Belgium in India','A season of competitions for school students all over India: policy writing, a history quiz, poetry, songs and bands, comics and speaking. Online, for Classes 6 to 12.','Start','#fdf3dc'),
+ 'history':('Two countries, one history: The Curiosity Exchange','Follow a blue bird through ten paper stories that Belgium and India have in common, from a unicorn and a red thread to a triptych, a comic strip and a praline.','History','#fdf3dc'),
+ 'competitions':('Choose a competition: The Curiosity Exchange','Fourteen competitions for Classes 6 to 12, each with its own flower: paint, thread, ink, tongues, stage, table and light. Put the ones you like in your vase.','Competitions','#fdf3dc'),
+ 'collaboration':('The collaboration: Inspire Talent Hub and the Embassy of Belgium in India','Who is behind the Curiosity Exchange, what each side brings, and what Belgium and India have already made together since 1947, and long before.','The collaboration','#fdf3dc'),
+ 'stories':('Ten stories on the loom: The Curiosity Exchange','A tapestry that weaves itself as you read: the unicorn, the red thread, two leaping horses, the praline and the bowl of milk. Ten Belgian stories, each with an Indian twin.','Ten stories','#fdf3dc'),
+ 'field-guide':('A field guide to two countries: The Curiosity Exchange','A street of paper houses from Belgium and India. Behind every door: how the two countries speak, govern, paint, draw comics, cook, sing and celebrate.','Field guide','#fdf3dc'),
+ 'rules':('The rules: The Curiosity Exchange','Whose work it has to be, how it is judged, what happens to it afterwards, and how we look after the people who enter.','Rules','#fdf3dc'),
+ 'questions':('Questions: The Curiosity Exchange','A fox asks, a jackal answers: who can enter, what it costs, what the Embassy does, and what happens after you have paid.','Questions','#fdf3dc'),
+ 'register':('Write your letter: The Curiosity Exchange','Tell us who is going. One letter, for one student or a whole school.','','#fdf3dc'),
+ 'payment':('Seal it: The Curiosity Exchange','Check the letter, look at the stamps, and press the seal to pay.','','#fdf3dc'),
+ 'confirmed':('Your flower is in the carpet: The Curiosity Exchange','Your registration, to keep or to print.','','#fdf3dc'),
+ 'credits':('Whose pictures these are: The Curiosity Exchange','Every engraving, painting, lace and flower on these pages, where it is kept, and who made it.','Credits','#fdf3dc'),
 }
 # css files and script of a page, next to belgium.css and site.js
 OWN={'index':(['home'],''),'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept'),'collaboration':(['herd'],'herd'),'field-guide':(['street'],'street'),'rules':(['read'],'charter'),'questions':(['read','ask'],'ask'),'stories':(['read','tell'],'tell'),'credits':(['back'],'back')}
@@ -94,7 +94,7 @@ LOOK={ # how large, how it leans, and what else happens around it
  'day-one':(.70,0,'<span class="ex sun" aria-hidden="true">%s</span>'%''.join(f'<i style="--c:{c};--s:{s};--d:{d};--cp:{cp}"></i>' for c,s,d,cp in (('#33435c',1,0,scallop(30,.035)),('#4a7378',.84,.12,scallop(24,.045)),('#92a78c',.69,.22,scallop(20,.06)),('#d39a88',.55,.32,scallop(16,.09,1.4)),('#e0a748',.42,.42,scallop(14,.12,1.6)),('#fff1c6',.28,.5,scallop(12,.2,1.2))))),
  'a-window-for-two':(.86,3,pane()),
 }
-TONE={'paint':'#f4e7ca','thread':'#f0e2d3','ink':'#e9e3cf','tongues':'#e6e6cf','stage':'#f0dcc4','table':'#f3e2bb','light':'#e4e4da'}
+TONE={'paint':'#f8c84e','thread':'#f2a69c','ink':'#b3ccf6','tongues':'#b4d8a2','stage':'#f9b068','table':'#f4b1c8','light':'#cdb6ec'}
 def commas(n): return f'{n:,}' if n<100000 else str(n)
 def comp(c,i,P):
     n=c['flower']; w,h,rt=FL[n]; k,r,ex=LOOK[c['id']]; I=c['id']; img=lambda cls: f'<img class="{cls}" src="art/cut/{"e" if cls=="et" else "f"}-{n}.webp" alt="" width="{w}" height="{h}" loading="{"eager" if i<1 else "lazy"}" decoding="async">'

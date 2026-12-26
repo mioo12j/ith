@@ -13,7 +13,7 @@ const go = async () => {
   let slow = 0, was = -1;
   S = new Story(canvas, secs, secs.map(s => () => import(`./worlds/${s.dataset.world}.js`)), {base: 'art/', titled: true, onlost: plain, onpin: place, ontick(st, L) {
     if (L.i !== was) { was = L.i; ties.forEach((a, i) => i === was ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
-    const w = secs[L.i].dataset.world, dark = w === 'thread' || (w === 'day' ? L.t < .845 : w === 'praline' && L.t > .945); if (dark !== root.classList.contains('dark')) root.classList.toggle('dark', dark);
+    const w = secs[L.i].dataset.world, dark = /^(thread|unicorn|panels)$/.test(w) || (w === 'day' ? L.t < .845 : w === 'praline' && L.t > .945); if (dark !== root.classList.contains('dark')) root.classList.toggle('dark', dark);
     if (open && (!open.pin.classList.contains('on') || Math.abs(scrollY - open.y) > innerHeight * .4)) fold();
     if (!q.has('move') && st.scale < .62 && st.acc > 105 && ++slow > 45) plain();   /* a computer without a graphics card gets the illustrated paper */
   }});

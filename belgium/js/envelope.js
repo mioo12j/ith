@@ -2,7 +2,7 @@
 import {el} from './site.js'; import {FLOWER} from './vase.js'; import {PROGRAMME as P} from './programme.js';
 const NS = 'http://www.w3.org/2000/svg', svg = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const n in a) e.setAttribute(n, a[n]); e.append(...k); return e; };
 /* the paper of a stamp follows the house of the competition */
-const INKS = {paint: '#f3d9a4', thread: '#f0cdbd', ink: '#ddd6bd', tongues: '#d3dcb4', stage: '#eccba6', table: '#f0d489', light: '#c6d5d6'};
+const INKS = {paint: '#f8c84e', thread: '#f2a69c', ink: '#b3ccf6', tongues: '#b4d8a2', stage: '#f9b068', table: '#f4b1c8', light: '#cdb6ec'};
 export const stamp = (it, i) => { const c = it.c, F = FLOWER[c.flower], s = el('span', 'stamp', undefined, {title: c.name}), f = el('span', 'pic'); s.style.cssText = `--c:${INKS[c.house]};--r:${[-3, 2, 4, -2, 1, -4, 3][i % 7]}deg;--i:${i}`; f.append(el('img', '', undefined, {src: `art/cut/f-${c.flower}.webp`, alt: '', width: F[0], height: F[1]})); s.append(f, el('b', '', String(it.n)), el('small', '', 'India × Belgium')); return s; };
 /* the round mark the post office puts over the stamps, so nobody uses them twice */
 export const postmark = (word, day) => { const s = svg('svg', {class: 'mark-p', viewBox: '0 0 330 130', 'aria-hidden': 'true'}), id = 'pm' + Math.random().toString(36).slice(2, 7), g = svg('g', {fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4}); g.append(svg('circle', {cx: 65, cy: 65, r: 58}), svg('circle', {cx: 65, cy: 65, r: 38})); for (let i = 0; i < 6; i++) g.append(svg('path', {d: `M128 ${22 + i * 17}q12.500 -8 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0`}));

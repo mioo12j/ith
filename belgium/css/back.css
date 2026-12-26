@@ -1,6 +1,7 @@
 /* back.css: the credits. A sheet of ledger paper, and on it the old pages we cut things out of. In each page there is a real hole.
    Without scripts everything is already at home. With scripts (html.go) the pieces hang on a washing line and fly back while you read. */
-.backp{--u:1.875rem;--rule:rgba(48,78,118,.19);--red2:rgba(152,41,31,.42)}
+.backp{--cloth:#5a2a6e;--u:1.875rem;--rule:rgba(29,60,150,.2);--red2:rgba(184,31,45,.45)}
+.led,.slipc,.tag,.look .card,.backp .cap{--ink:#1d1822;--soft:#574338;--red:#a91d2b;--hc:#1d2f73;color:var(--ink)}
 .op{padding:clamp(6.4rem,14vh,8.4rem) 0 0;position:relative;z-index:7;pointer-events:none}.op>*{pointer-events:auto}
 .op h1{max-width:17ch}
 .op .say{display:grid;grid-template-columns:minmax(0,41rem) auto;gap:.4rem 3rem;align-items:end;justify-content:space-between;margin-top:1.1rem}
@@ -10,10 +11,10 @@ html:not(.go) .mv,html:not(.go) .wash canvas,html:not(.go) .tag{display:none}
 /* ---- the washing line ---- */
 .wash{position:sticky;top:0;z-index:6;height:21rem;margin-bottom:-6.6rem;pointer-events:none;--k:0}
 .wash canvas{position:absolute;left:0;top:0;width:100vw;max-width:none;height:100%}
-.wash::before{content:"";position:absolute;inset:-1px 0 auto;height:calc(var(--f,8.8rem) + var(--d,0px));opacity:var(--k);background:var(--tile) var(--grain),var(--white);background-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.wash::before{content:"";position:absolute;inset:-1px 0 auto;height:calc(var(--f,8.8rem) + var(--d,0px));opacity:var(--k);background:linear-gradient(#1d2f73,#1d2f73) 0 calc(100% - 17px)/100% 1.5px no-repeat,linear-gradient(#1d2f73,#1d2f73) 0 calc(100% - 3px)/100% 1.5px no-repeat,url(../art/cotton/hem.webp) 0 calc(100% - 4px)/auto 13px repeat-x,var(--weave) 0 0/420px,#fdf3dc;background-blend-mode:normal,normal,normal,multiply;box-shadow:0 1px 0 rgba(90,50,20,.35),0 8px 16px -6px rgba(30,8,40,.5)}
 .asleep{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none}
 html:not(.go) .wash{position:relative}
-.tag{position:absolute;left:0;top:0;width:5.6rem;margin-left:-2.8rem;padding:1.5rem .3rem .55rem;text-align:center;transform-origin:50% 0;background:var(--tile) var(--grain),var(--kraft);background-blend-mode:multiply;clip-path:polygon(24% 0,76% 0,100% 1.1rem,100% 100%,0 100%,0 1.1rem);color:#2a1c0e;will-change:transform}
+.tag{position:absolute;left:0;top:0;width:5.6rem;margin-left:-2.8rem;padding:1.5rem .3rem .55rem;text-align:center;transform-origin:50% 0;background:var(--tile) var(--grain),#f3b02a;background-blend-mode:multiply;clip-path:polygon(24% 0,76% 0,100% 1.1rem,100% 100%,0 100%,0 1.1rem);color:#2a1c0e;will-change:transform}
 .tag::before{content:"";position:absolute;left:50%;top:.42rem;width:.62rem;height:.62rem;margin-left:-.31rem;border-radius:50%;background:#6f5532;box-shadow:inset 0 1px 1px rgba(0,0,0,.45),0 0 0 2px #e9d3a4}
 .tag b{display:block;font:600 2.1rem/1 var(--head)}.tag span{display:block;font:italic 500 1rem/1.05 var(--head)}
 
@@ -29,10 +30,10 @@ html:not(.go) .wash{position:relative}
 .en{grid-template-rows:auto 1fr}.tx{grid-column:2;grid-row:1}.pile{grid-column:3;grid-row:1/span 2}
 .en .back{grid-column:2;grid-row:2;align-self:end;display:flex;align-items:center;gap:1.5rem;margin:calc(2*var(--u)) 0 0;min-height:calc(4*var(--u));font:italic 500 1.12rem/1 var(--head);color:var(--red)}
 /* a rubber stamp, a little dry */
-.stp{--c:#98291f;display:inline-block;flex:none;position:relative;padding:.5rem 1rem .34rem;border:3px solid var(--c);outline:1px solid var(--c);outline-offset:4px;color:var(--c);font:600 2.3rem/1 var(--head);letter-spacing:.09em;text-transform:uppercase;text-align:center;rotate:-5deg;opacity:.86;mix-blend-mode:multiply;-webkit-mask:url(../art/cut/dry.webp) 0 0/13rem;mask:url(../art/cut/dry.webp) 0 0/13rem}
+.stp{--c:#b81f2d;display:inline-block;flex:none;position:relative;padding:.5rem 1rem .34rem;border:3px solid var(--c);outline:1px solid var(--c);outline-offset:4px;color:var(--c);font:600 2.3rem/1 var(--head);letter-spacing:.09em;text-transform:uppercase;text-align:center;rotate:-5deg;opacity:.86;mix-blend-mode:multiply;-webkit-mask:url(../art/cut/dry.webp) 0 0/13rem;mask:url(../art/cut/dry.webp) 0 0/13rem}
 .en:nth-child(even) .stp{rotate:4deg}.stp:lang(hi){letter-spacing:0;font-size:2.5rem;line-height:1.1}
 .stp time{display:block;margin-top:.24rem;font-size:1.12rem;letter-spacing:.1em}.stp time:empty{display:none}
-.stp.out{--c:#1d4a7c;font-size:1.9rem}.so{color:var(--soft);white-space:nowrap}
+.stp.out{--c:#1d3c96;font-size:1.9rem}.so{color:var(--soft);white-space:nowrap}
 .go .stp:not(.out){opacity:0}.go .done .stp:not(.out){opacity:.86;animation:stamp .42s cubic-bezier(.3,0,.2,1)}
 @keyframes stamp{0%{opacity:0;transform:scale(2.1) rotate(6deg)}55%{opacity:.95;transform:scale(.96)}75%{transform:scale(1.03)}}
 
@@ -72,8 +73,8 @@ html:not(.go) .wash{position:relative}
 .dr li+li{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(120,88,48,.26)}.dr p{line-height:1.45}.dr p+p{margin-top:.3rem}.dr .src{font-size:1rem;color:var(--soft)}.dr .src a{color:var(--ink)}
 
 /* ---- one free peg ---- */
-.free{position:relative;padding:7rem 0 8rem;overflow-x:clip}
-.cord{position:absolute;left:0;right:0;top:5.2rem;height:3.75rem}.cord svg{width:100%;height:100%;max-width:none;overflow:visible}.cord path{fill:none;vector-effect:non-scaling-stroke}.cord .a{stroke:#6f1711;stroke-width:5}.cord .b{stroke:#cf6f62;stroke-width:3.4;stroke-dasharray:3 4}
+.free{--g:#f3b02a;--b:#cc1f70;--pt:#ffe9b4;--ink:#1d1822;padding:calc(var(--hh) + 6rem) 0 8rem;overflow-x:clip}
+.cord{position:absolute;left:0;right:0;top:calc(var(--hh) + 4.2rem);height:3.75rem}.cord svg{width:100%;height:100%;max-width:none;overflow:visible}.cord path{fill:none;vector-effect:non-scaling-stroke}.cord .a{stroke:#7a0f1d;stroke-width:5}.cord .b{stroke:#e0505a;stroke-width:3.4;stroke-dasharray:3 4}
 .slipc{position:relative;width:min(100% - 2*var(--pad),34rem);margin:1.05rem auto 0;padding:3.4rem 2.6rem 2.6rem;text-align:center;background:var(--tile) var(--grain),var(--white);background-blend-mode:multiply;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform-origin:50% 0;z-index:1}
 .free .slipc{filter:drop-shadow(0 2px 2px rgba(66,42,18,.3)) drop-shadow(0 16px 16px rgba(66,42,18,.3));clip-path:none}
 .slipc p{margin-top:.7rem;font-size:1.25rem}.slipc .row{justify-content:center;margin-top:1.5rem;font-size:1.125rem}
@@ -82,7 +83,7 @@ html:not(.go) .wash{position:relative}
 
 /* ---- a sheet picked up ---- */
 .look{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:none;color:var(--ink);overflow:hidden auto}
-.look::backdrop{background:rgba(52,38,22,.78);opacity:0;transition:opacity .4s}.look.on::backdrop{opacity:1}
+.look::backdrop{background:rgba(38,14,48,.84);opacity:0;transition:opacity .4s}.look.on::backdrop{opacity:1}
 .look .desk{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23rem);gap:clamp(1.6rem,4vw,4.4rem);align-items:center;width:min(100% - 2*var(--pad),76rem);margin:auto;padding:2.4rem 0}
 .look .big{position:relative;justify-self:center;aspect-ratio:var(--a);width:min(100%,(100dvh - 4.8rem)*var(--a));perspective:1500px;cursor:zoom-out}
 .look .big .pg,.look .big .pw{rotate:none;z-index:auto}.look .big .pg{filter:drop-shadow(0 2px 2px rgba(30,16,4,.4)) drop-shadow(0 24px 28px rgba(30,16,4,.44))}

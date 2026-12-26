@@ -108,7 +108,7 @@ function start(E) {
   const bobs = Array.from({length: 7}, (_, i) => { const a = Math.round(i * WA / 7), b = Math.round((i + 1) * WA / 7) - 1; return {a, b, x: lerp(a, b, .3 + (i * 37 % 10) / 22), h: .24 + (i * 53 % 10) / 18, d: i % 2 ? 1 : -1, st: 2, th: 0, om: 0, L: 9 + (i * 29 % 13), hot: false, c: ''}; });
   const wood = new Image(); wood.src = 'art/cut/l-bob.webp'; const tint = new Map();
   const reel = c => { let q = tint.get(c); if (q) return q; const h = Math.round(CW * .205 * od), w = Math.round(h * 54 / 263); q = document.createElement('canvas'); q.width = w; q.height = h; const g = q.getContext('2d'); g.drawImage(wood, 0, 0, w, h); g.globalCompositeOperation = 'multiply'; g.fillStyle = c; g.fillRect(0, h * .2, w, h * .382); g.globalCompositeOperation = 'destination-in'; g.drawImage(wood, 0, 0, w, h); if (tint.size > 60) tint.clear(); tint.set(c, q); return q; };
-  const dye = (i, row) => { const k = Math.floor(row / PP), r = row - k * PP, p = PX.get(k); if (!p || r < 0 || r >= PI) return '#e6cf9c'; const j = (Math.floor(r) * WA + cl(i, 0, WA - 1)) * 4; return `rgb(${p[j] & 248},${p[j + 1] & 248},${p[j + 2] & 248})`; };
+  const dye = (i, row) => { const k = Math.floor(row / PP), r = row - k * PP, p = PX.get(k); if (!p || r < 0 || r >= PI) return '#f6cf74'; const j = (Math.floor(r) * WA + cl(i, 0, WA - 1)) * 4; return `rgb(${p[j] & 248},${p[j + 1] & 248},${p[j + 2] & 248})`; };
   /* the edge of the work is a row of hills: every bobbin has its own patch */
   const goal = i => { const r = T - Math.floor(T / PP) * PP, a = 9 * ss(0, 60, r) * (1 - ss(640, 716, r)); return T + a * (Math.sin(i * .055 + T * .009) + .7 * Math.sin(i * .021 - T * .006 + 2)); };
   const weave = dt => {

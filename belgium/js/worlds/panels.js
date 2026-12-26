@@ -1,6 +1,6 @@
 /* World 6. An altarpiece tied up with the red thread. The bird pulls the bow, three painted panels open into one landscape:
    lion, iris and rooster; Dutch, French and German. Then a peacock walks on and opens 22 feathers, one for each language in India's constitution. */
-import {V, M, clamp, lerp, ease, step, prog, out, back} from '../gl.js'; import {Kit} from '../kit.js'; import {Burin, rnd, vn, fb, TAU} from '../burin.js';
+import {V, M, clamp, lerp, ease, step, prog, out, back} from '../gl.js'; import {Kit, PAPER} from '../kit.js'; import {Burin, rnd, vn, fb, TAU} from '../burin.js';
 const W = 1.5, H = 1.83, B = .30, PX = 733, FR = .085, FAN = 22, LF = 1.46, PH = 1342;
 const top = (u, k) => .17 * PH * (.5 - .5 * Math.cos(Math.PI * (k === 'C' ? Math.abs(2 * u - 1) : k === 'L' ? u : 1 - u)));
 export default {
@@ -61,9 +61,9 @@ export default {
   fly: [{t: .0, at: 'top', size: .40, sit: 1, th: .25, p: {size: .30, th: .25}}, {t: .05, at: 'top', size: .40, sit: 1, th: .25, p: {size: .30, th: .25}}, {t: .095, at: 'bow', beak: 1, size: .44, yaw: .3, pitch: .3, amp: .95, hz: 2.2, spread: .8, th: 0, p: {size: .34, th: 0}}, {t: .175, at: 'bow', beak: 1, size: .44, yaw: .3, pitch: .3, amp: .95, hz: 2.2, spread: .8, th: 0, p: {size: .34, th: 0}}, {t: .25, x: .10, y: .70, s: .20, d: 4.6, yaw: -.7, pitch: .3, amp: .85, hz: 1.7, spread: .8, p: {x: .3, y: .84, s: .13}}, {t: .355, at: 'top', size: .36, sit: 1, th: .4, p: {size: .30, th: .4}}, {t: .53, at: 'top', size: .36, sit: 1, th: .4, p: {size: .30, th: .4}}, {t: .62, x: -.08, y: .64, s: .20, d: 4.6, yaw: .3, pitch: .3, amp: .85, hz: 1.7, spread: .8, p: {x: .1, y: .84, s: .13}}, {t: .76, x: -.02, y: .74, s: .18, d: 4.6, yaw: -.6, pitch: .3, amp: .85, hz: 1.7, spread: .8, p: {x: .3, y: .86, s: .12}}, {t: .86, at: 'fan', size: .36, sit: 1, th: .3, p: {size: .28, th: .3}}, {t: .955, at: 'fan', size: .36, sit: 1, th: .3, p: {size: .28, th: .3}}, {t: 1.02, x: -.2, y: .5, s: .24, d: 3, yaw: .3, pitch: .3, amp: .9, hz: 1.8, spread: .8, p: {x: -.1, y: .74, s: .16}}],
   draw(E, t, S, bird) {
     const K = this.k, T = S.time, p = S.port, G = this.g(t, S), th = this.open(t, S), s = p ? .74 : 1, gone = t > .72 ? 1 : 0;
-    K.sweep({color: 'd6b196', shadow: '5e3d30', at: [0, 0], r: 2.6, glow: .10, stain: .5, edge: .85, back: 2.7, bend: 1.5});
+    K.sweep({color: PAPER.rani, shadow: '5a0f3c', at: [0, 0], r: 2.6, glow: .10, stain: .5, edge: .85, back: 2.7, bend: 1.5});
     /* the quiet circle, low behind everything */
-    K.sheet({mesh: K.disc(13), m: M.chain(M.T(0, p ? 1.02 : 1.22, -1.16), M.S(p ? .92 : 1.16)), paper: 'e8cdb4', gr: K.gr(1.6)});
+    K.sheet({mesh: K.disc(13), m: M.chain(M.T(0, p ? 1.02 : 1.22, -1.16), M.S(p ? .92 : 1.16)), paper: 'e4659d', gr: K.gr(1.6)});
     if (gone < 1) { const op = 1; const thick = (mesh, m, tex, z0, z1, n) => { for (let i = 0; i < n; i++) K.sheet({mesh, m: M.mul(m, M.T(0, 0, lerp(z0, z1, n > 1 ? i / (n - 1) : 0))), tex, paper: 'b98a3c', tint: ['b98a3c', 1], gr: K.gr(1), rim: 0, wash: 0}); };
       /* step */
       const PB = M.chain(G, M.T(0, 0, .02)); K.sheet({mesh: this.pbox = this.pbox || E.box(this.pw, B, .62), m: M.chain(G, M.T(0, B / 2, 0)), paper: 'efe0c4', gr: K.gr(2), rim: 0}); K.sheet({mesh: this.q, m: M.chain(G, M.T(0, 0, .314), M.S(this.pw, B, 1)), tex: this.pred, paper: 'f4ead6', gr: K.gr(2.4), rim: 0, cast: false});

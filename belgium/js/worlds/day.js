@@ -20,13 +20,13 @@ const star = (n, R, r, a0 = 0) => { const P = []; for (let i = 0; i < n * 2; i++
 
 /* front to back: colour, hole radius, pattern zone, repeats, turning speed */
 const L = [
-  {c: '17171c', R: 1.20, n: 60, r1: 1.16, w: -.006, cut: k => k.edge(u => 1 + .012 * Math.abs(Math.sin(u * Math.PI))).dot(0, 1.042, .011).dot(k.d / 2, 1.075, .0055).dot(-k.d / 2, 1.075, .0055).dot(0, 1.105, .0036)},
-  {c: '26354a', R: 1.015, n: 1, r1: 1.24, w: .012, text: 1},
-  {c: '456069', R: .860, n: 16, r1: 1.27, w: -.014, cut: k => { k.edge(u => 1.005 + .030 * Math.abs(Math.sin(u * Math.PI * 3))); k.put(star(8, .066, .040), 0, 1.110); for (const s of [-1, 1]) { k.put(star(4, .048, .018, Math.PI / 4), s * k.d / 2, 1.110); k.dot(s * k.d * .27, 1.050, .0115).dot(s * k.d * .27, 1.170, .0115); } }},
-  {c: '8a9684', R: .620, n: 12, r1: 1.42, w: .017, cut: k => { k.edge(() => 1); for (const s of [-1, 1]) { k.put(arch(.058, .205), s * k.d * .25, 1.035); k.put(foil(3, .018, .020), s * k.d / 2, 1.300); } k.put(foil(4, .032, .032), 0, 1.292); }},
-  {c: 'bb8a78', R: .475, n: 16, r1: 1.36, w: -.020, cut: k => { k.edge(u => 1.0 + .17 * Math.pow(Math.abs(u * 2 - 1), 1.55)); k.put(petal(.030, -.20, 1.1), 0, 1.265); for (const s of [-1, 1]) k.put(petal(.012, -.10, 1), s * k.d * .27, 1.292); k.dot(k.d / 2, 1.235, .014).dot(-k.d / 2, 1.235, .014); }},
-  {c: 'cd9f5a', R: .335, n: 10, r1: 1.42, w: .024, cut: k => { k.edge(u => 1 + .050 * Math.abs(Math.sin(u * Math.PI * 2))); k.put(foil(4, .058, .056), 0, 1.225); k.dot(k.d / 2, 1.18, .030).dot(-k.d / 2, 1.18, .030).dot(k.d / 2, 1.30, .018).dot(-k.d / 2, 1.30, .018); }},
-  {c: 'e6bf78', R: .205, n: 24, r1: 1.62, w: -.03, cut: k => { k.edge(u => 1 + .32 * Math.pow(1 - Math.abs(u * 2 - 1), 1.5)); k.dot(k.d / 2, 1.42, .030).dot(-k.d / 2, 1.42, .030); }},
+  {c: '121a4a', R: 1.20, n: 60, r1: 1.16, w: -.006, cut: k => k.edge(u => 1 + .012 * Math.abs(Math.sin(u * Math.PI))).dot(0, 1.042, .011).dot(k.d / 2, 1.075, .0055).dot(-k.d / 2, 1.075, .0055).dot(0, 1.105, .0036)},
+  {c: '1f3f9a', R: 1.015, n: 1, r1: 1.24, w: .012, text: 1},
+  {c: '1f7a6c', R: .860, n: 16, r1: 1.27, w: -.014, cut: k => { k.edge(u => 1.005 + .030 * Math.abs(Math.sin(u * Math.PI * 3))); k.put(star(8, .066, .040), 0, 1.110); for (const s of [-1, 1]) { k.put(star(4, .048, .018, Math.PI / 4), s * k.d / 2, 1.110); k.dot(s * k.d * .27, 1.050, .0115).dot(s * k.d * .27, 1.170, .0115); } }},
+  {c: '6fae62', R: .620, n: 12, r1: 1.42, w: .017, cut: k => { k.edge(() => 1); for (const s of [-1, 1]) { k.put(arch(.058, .205), s * k.d * .25, 1.035); k.put(foil(3, .018, .020), s * k.d / 2, 1.300); } k.put(foil(4, .032, .032), 0, 1.292); }},
+  {c: 'd63f7c', R: .475, n: 16, r1: 1.36, w: -.020, cut: k => { k.edge(u => 1.0 + .17 * Math.pow(Math.abs(u * 2 - 1), 1.55)); k.put(petal(.030, -.20, 1.1), 0, 1.265); for (const s of [-1, 1]) k.put(petal(.012, -.10, 1), s * k.d * .27, 1.292); k.dot(k.d / 2, 1.235, .014).dot(-k.d / 2, 1.235, .014); }},
+  {c: 'e8742a', R: .335, n: 10, r1: 1.42, w: .024, cut: k => { k.edge(u => 1 + .050 * Math.abs(Math.sin(u * Math.PI * 2))); k.put(foil(4, .058, .056), 0, 1.225); k.dot(k.d / 2, 1.18, .030).dot(-k.d / 2, 1.18, .030).dot(k.d / 2, 1.30, .018).dot(-k.d / 2, 1.30, .018); }},
+  {c: 'f8bd3e', R: .205, n: 24, r1: 1.62, w: -.03, cut: k => { k.edge(u => 1 + .32 * Math.pow(1 - Math.abs(u * 2 - 1), 1.5)); k.dot(k.d / 2, 1.42, .030).dot(-k.d / 2, 1.42, .030); }},
   {c: 'f6e6c0', R: 0, w: 0}
 ];
 const Z = k => k < 0 ? 0 : -.17 * k, NK = L.length;

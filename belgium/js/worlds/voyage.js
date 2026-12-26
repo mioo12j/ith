@@ -3,7 +3,7 @@
 import {V, M, clamp, lerp, ease, step, prog, out, back} from '../gl.js'; import {Kit, PAPER, OCHRE} from '../kit.js';
 const TAU = Math.PI * 2, SA = 1600 / 1300, FA = .7093, WI = [.0675, .1912, .7414, .8003], BA = 1214 / 1893, CU = 22, CV = 26, rnd = (i, k = 1) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 /* the boards of an old theatre sea: z, height of the crest, paper, waves per board */
-const SEA = [[-1.45, .52, 'd9ddd0', 9], [-1.0, .38, 'cfd7cd', 8], [-.22, .20, 'c3cec8', 7], [.22, .06, 'b4c3c2', 6], [.70, -.10, 'a5b8ba', 5], [1.2, -.27, '94aab0', 4]];
+const SEA = [[-1.45, .52, 'd3e6f3', 9], [-1.0, .38, 'bfdcf1', 8], [-.22, .20, 'a3cbec', 7], [.22, .06, '83b4e3', 6], [.70, -.10, '6197d6', 5], [1.2, -.27, '4478c4', 4]];
 
 export default {
   need: [...Kit.need, 'ship', 'mons', 'folio', 'border'], turn: 2, thread: 1,
@@ -24,9 +24,9 @@ export default {
   fly: [{t: .03, x: -.05, y: .62, s: .30, d: 3, yaw: .3, pitch: .3, amp: .9, hz: 1.7, spread: .8, th: 1, p: {x: -.4, y: .80, s: .18, th: 1}}, {t: .13, x: -.05, y: .66, s: .26, d: 3.2, yaw: .3, pitch: .3, amp: .8, hz: 1.7, spread: .8, th: 1, p: {x: -.4, y: .82, s: .16, th: 1}}, {t: .23, at: 'tow', size: .42, yaw: .35, pitch: .35, amp: .8, hz: 2.1, spread: .8, th: 0, p: {size: .40, th: 0}}, {t: .555, at: 'tow', size: .42, yaw: .35, pitch: .35, amp: .8, hz: 2.1, spread: .8, th: 0, p: {size: .40, th: 0}}, {t: .66, x: .62, y: .62, s: .24, d: 4, yaw: -.6, pitch: .3, amp: .8, hz: 1.6, spread: .8, p: {x: .4, y: .84, s: .14}}, {t: .755, at: 'album', size: .34, sit: 1, p: {size: .34}}, {t: .93, at: 'album', size: .34, sit: 1, p: {size: .34}}, {t: 1.0, x: .25, y: .55, s: .28, d: 3, yaw: .3, pitch: .3, amp: .9, hz: 1.7, spread: .8, p: {x: .1, y: .76, s: .17}}],
   draw(E, t, S, bird) {
     const K = this.k, T = S.time, p = S.port, P = this.page(t, S), sink = ease(prog(t, .60, .76)), wall = -2.0;
-    K.ground({color: 'c6cec7', z: wall, at: [0, 1.1], r: 2.6, glow: .12, stain: .28, edge: .7});
+    K.ground({color: PAPER.sky, z: wall, at: [0, 1.1], r: 2.6, glow: .12, stain: .28, edge: .7});
     /* the sun */
-    const d = out(prog(t, -.02, .16)); K.sheet({mesh: K.disc(7), m: M.chain(M.T(p ? .1 : -.35, lerp(-.8, p ? 1.42 : 1.36, d), wall + .06), M.Z(t), M.S(p ? .86 : 1.06)), paper: 'f0e6cf', gr: K.gr(1.6), cast: false});
+    const d = out(prog(t, -.02, .16)); K.sheet({mesh: K.disc(7), m: M.chain(M.T(p ? .1 : -.35, lerp(-.8, p ? 1.42 : 1.36, d), wall + .06), M.Z(t), M.S(p ? .86 : 1.06)), paper: 'fff0c6', gr: K.gr(1.6), cast: false});
     /* the sea, board behind board */
     const wide = p ? 5.4 : 10.4, bh = p ? 1.04 : 1.72; SEA.forEach(([z, y, col], i) => { const up = out(prog(t, -.03 + i * .014, .07 + i * .016)), dir = i % 2 ? 1 : -1, x = dir * (.16 * Math.sin(T * .55 + i * 1.9) + (t - .4) * .9), yy = y + .035 * Math.sin(T * .85 + i * 2.3) - (1 - up) * 1.5 - sink * (1.5 + i * .12) * (i > 1 ? 1 : .86) + (p ? -.05 : 0);
       if (sink < 1) K.sheet({mesh: this.strip, m: M.chain(M.T(x, yy + bh * .40, z), M.X(-.05), M.S(wide, bh, 1)), tex: this.boards[i], paper: col, gr: K.gr(2.4, i * .3), rim: .7}); if (i === 5 && p && sink < 1) K.sheet({mesh: this.strip, m: M.chain(M.T(0, yy - bh * .575, z + .034), M.X(-.05), M.S(wide, 6, 1)), paper: col, gr: [wide * .95, 5.7, 0, 0], cast: false}); });
@@ -36,8 +36,8 @@ export default {
     /* the monsters come up between the boards, and dive when they hear the bells */
     for (const b of this.beasts(t, S)) if (b.k > .01) K.cut({p: b.p, rot: b.rot, h: b.h, asp: b.asp, tex: E.tex('mons'), uv: b.uv, head: [.5, .4, .5], dome: .08, rim: .9});
     /* the page */
-    const fold = prog(t, .645, .775); this.bend(E, P.full, T, P.lift); const drawn = prog(t, -.02, .115); K.sheet({mesh: this.pm, m: P.m, tex: E.tex('folio'), paper: 'f6eeda', gr: K.gr(1.5), drawn: drawn >= 1 ? 1 : drawn, flood: [.52, .16, prog(t, .755, .90) * 1.55 - .25], cast: true, rim: .8});
-    if (fold > 0) { const H = P.h / (WI[3] - WI[1]), c = [(WI[0] + WI[2]) / 2, (WI[1] + WI[3]) / 2], X = u => (u - c[0]) * BA * H, Y = v => (c[1] - v) * H, F = (hx, hy, rot, sx, sy, uv, k) => { if (k <= .001) return; const m = M.chain(P.m, M.S(1 / P.h), M.T(hx, hy, -.012), rot, M.S(sx, sy, 1)); K.sheet({mesh: this.flap, m, paper: '2c3d49', gr: K.gr(1.2), rim: 0}); K.sheet({mesh: this.flap, m: M.mul(m, M.T(0, 0, .004)), tex: E.tex('border'), mask: true, uv, paper: 'd9a83c', gr: K.gr(1.2), cast: false, rim: 0}); };
+    const fold = prog(t, .645, .775); this.bend(E, P.full, T, P.lift); const drawn = prog(t, -.02, .115); K.sheet({mesh: this.pm, m: P.m, tex: E.tex('folio'), paper: 'fdf6e4', gr: K.gr(1.5), drawn: drawn >= 1 ? 1 : drawn, flood: [.52, .16, prog(t, .755, .90) * 1.55 - .25], cast: true, rim: .8});
+    if (fold > 0) { const H = P.h / (WI[3] - WI[1]), c = [(WI[0] + WI[2]) / 2, (WI[1] + WI[3]) / 2], X = u => (u - c[0]) * BA * H, Y = v => (c[1] - v) * H, F = (hx, hy, rot, sx, sy, uv, k) => { if (k <= .001) return; const m = M.chain(P.m, M.S(1 / P.h), M.T(hx, hy, -.012), rot, M.S(sx, sy, 1)); K.sheet({mesh: this.flap, m, paper: '1d3a86', gr: K.gr(1.2), rim: 0}); K.sheet({mesh: this.flap, m: M.mul(m, M.T(0, 0, .004)), tex: E.tex('border'), mask: true, uv, paper: 'f2b52a', gr: K.gr(1.2), cast: false, rim: 0}); };
       const a = back(prog(fold, 0, .5)), b = back(prog(fold, .32, 1)), sw = k => Math.PI * (1 - k); F(X(WI[0]), Y(WI[3]), M.Y(-sw(a)), X(0) - X(WI[0]), Y(WI[1]) - Y(WI[3]), [WI[0], WI[1], -WI[0], WI[3] - WI[1]], a); F(X(WI[2]), Y(WI[3]), M.Y(sw(a)), X(1) - X(WI[2]), Y(WI[1]) - Y(WI[3]), [WI[2], WI[1], 1 - WI[2], WI[3] - WI[1]], a); F(X(0), Y(WI[1]), M.X(-sw(b)), X(1) - X(0), Y(0) - Y(WI[1]), [0, 0, 1, WI[1]], b); F(X(0), Y(WI[3]), M.X(sw(b)), X(1) - X(0), Y(1) - Y(WI[3]), [0, 1, 1, WI[3] - 1], b); }
     /* the tow line */
     const k = prog(t, .175, .215) * (1 - prog(t, .56, .575)); if (k > .02 && S.beak) K.rope('tow', K.hang(this.prow(t, S), V.lerp(this.prow(t, S), S.beak, k), .10 + .03 * Math.sin(T * 1.4), 24, .02, T * 2), .020);

@@ -1,12 +1,6 @@
 /* home.css: the start page. First the words on the cloths in the dyers' yard, then the plain cloth after it. */
 .home{--soft-edge:1.5px solid color-mix(in srgb,currentColor 55%,transparent)}
 .yard{--h:1350}.yard .st{display:contents}.yard .mark{top:calc((100% - 100vh)*var(--t,.3))}#six{--t:.25}
-.home .btn.hot{--c:#b81f2d}
-/* the header is the hem of a cloth: plain cotton with a printed edge, readable over anything */
-.home .top,html.dark .home .top{color:#1d2452;padding-block:.62rem 1.1rem}
-.home .top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--weave) 0 0/420px,#fdf3dc;background-blend-mode:multiply;box-shadow:0 1px 0 rgba(90,50,20,.35),0 8px 16px -6px rgba(60,30,20,.4)}
-.home .top::after{content:"";position:absolute;inset:auto 0 3px;height:15px;z-index:-1;background:url(../art/cotton/hem.webp) 0 50%/auto 13px repeat-x;border-block:1.5px solid #1d2f73}
-.home .pair .x,html.dark .home .pair .x{color:#b81f2d}
 
 /* ---- the first cloth ---- */
 .open.beat{left:50%;top:51%;width:min(46vw,43rem);translate:-50% -50%;text-align:center;color:#1c1f4d}
@@ -84,7 +78,6 @@
 
 /* ---- a tall window: the picture above, the words below, one part at a time ---- */
 @media(max-width:819px),(max-aspect-ratio:82/100){
-  .home .top{padding-block:.42rem .95rem}
   .open.beat{left:0;right:0;top:51%;width:auto;padding-inline:max(var(--pad),13vw);translate:0 -50%}.open h1{font-size:clamp(2.7rem,14.2vw,5.6rem);line-height:.92}.open p{font-size:clamp(1.08rem,4.5vw,1.4rem)}.open .row{flex-direction:column;align-items:center;gap:.8rem;margin-top:1.2rem}.line{margin-top:1.1rem;font-size:1.02rem}
   .pair-t.beat{left:var(--pad);right:var(--pad);bottom:max(3.4rem,8vh);width:auto;translate:0 0}
   .sky.beat,.sky.end.beat{left:var(--pad);right:var(--pad);top:max(5.4rem,10vh);width:auto;text-align:center}.pick.beat{left:var(--pad);right:var(--pad);bottom:max(2.4rem,5vh);width:auto;translate:0 0}
@@ -196,7 +189,7 @@ html:not(.mv) .shelf{--rh:clamp(112px,8vw,124px)}.bolt:has(:focus-visible){outli
 .y0{--n:0;--c:#ec6b22}.y1{--n:1;--c:#f0ac1d}.y2{--n:2;--c:#cc1f70}.y3{--n:3;--c:#b01c2a}.y4{--n:4;--c:#26744a}.y5{--n:5;--c:#1d2f73}
 .fl{position:absolute;width:clamp(74px,10.5vw,158px);left:var(--x);top:var(--y);z-index:var(--z);height:auto;filter:drop-shadow(0 6px 4px rgba(40,4,30,.4))}.mv .fl{animation:bob calc(4.6s + var(--x)/40vw*1s) ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(7px) rotate(-7deg)}to{transform:translateY(-9px) rotate(8deg)}}
 .f0{--x:7vw;--y:-9%;--z:1}.f1{--x:25vw;--y:8%;--z:3}.f2{--x:61vw;--y:5%;--z:3}.f3{--x:84vw;--y:-8%;--z:1}.f4{--x:43vw;--y:34%;--z:7}.f5{--x:77vw;--y:32%;--z:7}.f6{--x:11vw;--y:45%;--z:9}
-.home .foot{--kraft:#1d2f73;color:#fff1d6;background:var(--weave) 0 0/420px,#1d2f73;background-blend-mode:multiply;padding-top:3.4rem}.home .foot::before{display:none}.home .foot a{text-decoration-color:transparent}.home .foot a:hover{text-decoration-color:currentColor}.home .foot .fine{border-color:rgba(255,241,214,.4)}.home .slip-n{color:var(--ink);background:var(--weave) 0 0/420px,#fff6e0;background-blend-mode:multiply}
+.home .slip-n{color:var(--ink);background:var(--weave) 0 0/420px,#fff6e0;background-blend-mode:multiply}
 
 @media(max-width:819px),(max-aspect-ratio:82/100){
   .duo,.below,.sum{grid-template-columns:minmax(0,1fr)}
