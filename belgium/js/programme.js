@@ -9,6 +9,45 @@ export const PROGRAMME = {
   name: 'The Curiosity Exchange', status: 'proposal', closes: null, fee: 500, schoolFrom: 15, schoolOff: 40, most: 99, codes: {}, classes: [6, 12], mail: 'info@inspiretalenthub.in'
 };
 
+/* ---- the season: the six competitions the start page opens with, each on its own cloth ----
+   A first draft by Inspire Talent Hub. Whatever hasn't been agreed yet is null, and the page then says "to be announced" by itself:
+   pool     the prize pool, for instance '₹5 lakh'
+   opens, closes, results   dates in words, for instance '1 March 2027'
+   After a change: python3 tools/site/belgium.py */
+export const SEASON = {pool: null, opens: null, closes: null, results: null};
+
+/* say: what it is about · facts: who, how much, what · the rest is for the small thing you can try on the cloth */
+export const SIX = [
+  {id: 'policy', name: 'Policy paper', title: 'Write a policy', say: 'Belgian towns put up a belfry when they had won the right to run their own affairs. Build an idea the same way: four storeys, each one resting on the one below.',
+    facts: ['Alone or in a pair', 'Up to 1,200 words', 'About your school, your town or your country'],
+    floors: ['What’s wrong', 'How you know', 'What you’d change', 'What it costs, and who pays'], ask: 'Pick a question and watch one go up', note: 'Three examples, all made up.',
+    tries: [
+      {q: 'Should street signs speak three languages?', a: ['New arrivals can’t read the signs at the bus stand.', 'We asked sixty people at one stop. Twenty-three had got lost that week.', 'Every name in three scripts, and a picture beside it.', 'A tin of paint a sign. The ward buys it, the school paints.']},
+      {q: 'Who looks after the lake?', a: ['It smells, and nobody has swum in it for years.', 'Three drains run into it. We photographed them all.', 'One bed of reeds to clean the water, one class to test it every month.', 'The town pays for the reeds. The testing is homework.']},
+      {q: 'Should school start later?', a: ['Half of Class 9 is asleep until ten.', 'We counted yawns for two weeks. Mondays won.', 'Start at nine, finish half an hour later.', 'Nothing, once the bus drivers agree. We asked. They’re tired too.']}]},
+  {id: 'quiz', name: 'History quiz', title: 'The history quiz', say: 'In the Mahabharata a crane guards a lake, and nobody may drink before answering his questions. Ours has a Belgian cousin now, and they’ve been reading up on each other’s countries.',
+    facts: ['One big history quiz: India, Belgium and all that lies between', 'Quick quizzes all season long: science, food, sport, maps, music', 'Alone or in a team of up to three'],
+    ask: 'Go on, answer him', note: '',
+    tries: [
+      {q: 'In 1580 the emperor Akbar was given a Bible printed in Antwerp. How many languages stood side by side in it?', o: ['Two', 'Three', 'Five'], r: 2, say: 'Five. Christoffel Plantin fitted them all on the same page.'},
+      {q: 'Around 1722 a small Belgian seaside town traded from two posts in India. Which town?', o: ['Bruges', 'Ostend', 'Ghent'], r: 1, say: 'Ostend. Nine years later it was over. The bigger neighbours saw to that.'},
+      {q: 'Whoever designed Belgium’s embassy in New Delhi had no degree in architecture. What was he?', o: ['A painter', 'A pilot', 'A poet'], r: 0, say: 'A painter. Satish Gujral built it all in brick, round a garden.'},
+      {q: 'Where did Belgium’s men become hockey world champions for the first time?', o: ['Brussels', 'Bhubaneswar', 'Barcelona'], r: 1, say: 'Bhubaneswar, on 16 December 2018, after a shoot-out.'}]},
+  {id: 'poetry', name: 'Poetry', title: 'We give you the last line', say: 'At a mushaira the candle goes to the poet whose turn it is. In the old poets’ guilds of Flanders everybody was handed the same last line. We’ve borrowed both.',
+    facts: ['One poem of up to thirty lines', 'In English, Hindi or your own language, with a translation', 'It ends on the line we give you'],
+    line: 'and the river kept the colour of the cloth', ask: 'What comes just before it?', note: 'The flame likes it when you write.'},
+  {id: 'music', name: 'Song and band', title: 'A song, an instrument, a whole band', say: 'Adolphe Sax of Dinant put a reed on a brass horn, and out came a voice nobody had heard before. Bring yours.',
+    facts: ['Alone, or a band of up to six', 'One recording of up to four minutes. A phone will do', 'Your own song, or a traditional one your way'],
+    notes: [['Sa', 0], ['Re', 2], ['Ga', 4], ['Pa', 7], ['Dha', 9]], ask: 'Tap the flowers', note: 'Five notes. In India they make Raga Bhupali, in Europe the pentatonic scale. Any order works.'},
+  {id: 'comic', name: 'Comic', title: 'A comic on one page', say: 'Belgium calls comics the ninth art and paints them on its houses. In Bengal the patuas unroll a story and sing it, picture by picture. You get one page.',
+    facts: ['Alone or in a pair', 'By hand or on a screen', 'One panel has to manage without words'],
+    talk: ['Do you have waffles?', 'We have jalebis.'], ask: 'The last bubble is empty', note: 'Click on it and finish the comic. It stays on your screen.'},
+  {id: 'speaking', name: 'Speaking', title: 'Three minutes, your own voice', say: 'The rooster on the flag of Wallonia already has one foot in the air. In Belgium he crows in three languages, in India in many more. Your turn.',
+    facts: ['A speech, a story or one side of a debate', 'Filmed on a phone, in one go', 'In English or Hindi'],
+    crow: [['nl', 'kukeleku'], ['fr', 'cocorico'], ['de', 'kikeriki'], ['hi', 'कुकड़ू कूँ']], ask: 'Practise now, one minute', note: 'Nobody hears you but the rooster.',
+    topics: ['The best thing about being late', 'Lunch is a subject and should be marked', 'If rivers could vote', 'A word my language has and yours needs', 'The bravest thing a quiet person can do', 'Why my street deserves a museum', 'In praise of the last bench', 'What the moon thinks of us']}
+];
+
 export const HOUSES = {
   paint: {name: 'Paint', also: [['nl', 'Verf'], ['fr', 'Peinture'], ['hi', 'रंग']]},
   thread: {name: 'Thread', also: [['nl', 'Draad'], ['fr', 'Fil'], ['hi', 'धागा']]},

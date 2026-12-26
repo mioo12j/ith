@@ -9,15 +9,15 @@ const F = [
 export default {
   own: .2,
   need: [...Kit.need, 'vase', ['vase-z', {same: true, nomip: true}], 'flowers'], turn: 8, turnColor: [.86, .78, .62], turnInk: [.12, .09, .07],
-  build(E, S) { this.k = new Kit(E); this.title = this.k.type('title', ['The', 'Curiosity', 'Exchange']); this.t0 = null; },
-  lay(S) { const asp = S.asp; if (S.port) { const k = clamp(asp * 1.32, .56, .92), s = 2.05 / PH * k, ts = Math.min((asp * 2 - .13) / 3.62, .30); const f = .1366 + 2.86 * Math.min(.2541 * asp - .01652, .138) + (S.w < 520 ? 152 : 170) / S.h, dy = 1 - 2 * f; return {k, dy, vx: 0, vy: dy - (PH - TOP - 60) * s, ts, tx: -asp + .062, ty: .79 - ts * .78, lead: .88}; }
-    const low = S.h < 560, ts = low ? .28 : clamp(Math.min(asp * .235, asp * .370 - .2065), .24, .50); const k = .96 * clamp(asp / 1.38, .64, 1); return {k, vx: Math.min(asp * lerp(.53, .47, clamp((asp - 1) * 3)), .86), vy: -1.17, ts, tx: -asp + .05, ty: (low ? .725 : .81) - ts * .70, lead: .88}; },
+  build(E, S) { this.k = new Kit(E); this.title = this.k.type('title', ['Two', 'countries,', 'one history']); this.t0 = null; },
+  lay(S) { const asp = S.asp; if (S.port) { const k = clamp(asp * 1.32, .56, .92), s = 2.05 / PH * k, ts = Math.min((asp * 2 - .13) / 3.62, .30) * .845; const f = .1366 + 2.417 * Math.min(.2541 * asp - .01652, .138) + (S.w < 520 ? 152 : 170) / S.h, dy = 1 - 2 * f; return {k, dy, vx: 0, vy: dy - (PH - TOP - 60) * s, ts, tx: -asp + .062, ty: .79 - ts * .78, lead: .88}; }
+    const low = S.h < 560, ts = (low ? .28 : clamp(Math.min(asp * .235, asp * .370 - .2065), .24, .50)) * .845; const k = .96 * clamp(asp / 1.38, .64, 1); return {k, vx: Math.min(asp * lerp(.53, .47, clamp((asp - 1) * 3)), .86), vy: -1.17, ts, tx: -asp + .05, ty: (low ? .725 : .81) - ts * .70, lead: .88}; },
   px(L, x, y, z = 0) { const s = 2.05 / PH * L.k; return [L.vx + (x - PW / 2) * s, L.vy + (PH - TOP - y) * s, z]; },
   /* while the text is on the left, the vase stands right of the middle */
   camera(t, S) { const L = this.lay(S), go = step(t, .06, .30), p = S.port, near = step(t, .74, 1.02), r = this.px(L, 735, 650, .2), q = p ? 1 : L.k / .96, w = Math.max(S.asp, 1.8) * q, u = step(t, .38, .48), a = lerp(.536, .60, u), room = lerp(215, 277, u) + (S.w < 380 ? 25 : 0), far = Math.max(1.12, 1.953 * L.k / (a + 1 - 2 * room / S.h)); const x = lerp(0, L.vx - (p ? 0 : w * .30), go), y = lerp(0, p ? L.dy - a * far : L.vy + 1.01 * q, go), z = Z * lerp(1, p ? far : 1.06 * w / S.asp, go); return {eye: [lerp(x, r[0], near) + S.px * .13, lerp(y, r[1], near) + S.py * .08, lerp(z, p ? 1.7 : 1.45, near)], at: [lerp(x, r[0], near) + S.px * .02, lerp(y, r[1], near), 0], fov: FOV, near: .05, far: 14, shadow: {c: [lerp(L.vx * .75, L.vx, go), -.08, -.2], r: 1.8}}; },
   light(t, S) { return {dir: V.norm([-.55 + S.px * .2, .75 + S.py * .15, 1.0]), col: [.66, .64, .60], sky: [.42, .42, .43], ground: [.33, .31, .29], soft: 7}; },
   intro(S) { if (this.t0 === null) this.t0 = S.time; return S.time - this.t0; },
-  perch(L) { const g = this.title.g.filter(g => g.li === 1 && g.ch === 'i')[1] || this.title.g[9]; return [L.tx + g.x * L.ts, L.ty - L.ts * L.lead + L.ts * .635, -.30]; },
+  perch(L) { const g = this.title.g.find(g => g.li === 1 && g.ch === 'i'); return [L.tx + g.x * L.ts, L.ty - L.ts * L.lead + L.ts * .635, -.30]; },
   anchor(n, S, t) { const L = this.lay(S); if (n === 'perch') return this.perch(L); if (n === 'rose') return this.px(L, 735, 640, .3); if (n === 'vase') return this.px(L, 800, 1330, .25); const f = F.find(f => f[0] === n); return f ? this.head(L, f, S) : [0, 0, 0]; },
   head(L, f, S) { const a = f[S.port ? 9 : 2] * Math.PI / 180, b = this.px(L, 645, 1125, f[4]), h = f[S.port ? 10 : 3] * L.k, y = f[7] * h, x = (f[6] - .5) * h * .667; return [b[0] + Math.cos(a) * x - Math.sin(a) * y, b[1] + Math.sin(a) * x + Math.cos(a) * y, f[4] + .08]; },
   /* he comes in from the right, over the flowers, and settles on the dot of the second i */

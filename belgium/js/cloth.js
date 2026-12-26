@@ -1,13 +1,49 @@
-/* made by the weaver: where each picture of the tapestry moves, in cells (240 warps, 720 picks) */
-export const CLOTH = {
-  1: {n: 8, mode: 'loop', fps: 6, x: 19, y: 190, w: 202, h: 522, cols: 8},
-  2: {n: 10, mode: 'loop', fps: 7, x: 122, y: 300, w: 43, h: 86, cols: 10},
-  3: {n: 6, mode: 'loop', fps: 7, x: 42, y: 210, w: 173, h: 339, cols: 6},
-  4: {n: 8, mode: 'loop', fps: 5, x: 20, y: 72, w: 201, h: 625, cols: 8},
-  5: {n: 8, mode: 'loop', fps: 7, x: 20, y: 152, w: 201, h: 541, cols: 8},
-  6: {n: 8, mode: 'loop', fps: 6, x: 29, y: 102, w: 169, h: 611, cols: 8},
-  7: {n: 10, mode: 'pong', fps: 8, x: 19, y: 114, w: 202, h: 338, cols: 9},
-  8: {n: 10, mode: 'loop', fps: 7, x: 66, y: 72, w: 118, h: 270, cols: 10},
-  9: {n: 12, mode: 'once', fps: 7, x: 20, y: 75, w: 197, h: 635, cols: 10},
-  10: {n: 8, mode: 'loop', fps: 6, x: 20, y: 84, w: 201, h: 448, cols: 8}
-};
+/* cloth.js: the plain cloth after the yard. A quilt that sews itself together, printing blocks, a certificate that unrolls,
+   a class holding hands, bolts of cloth and six dyes. Without this script everything is simply there already (css/home.css, .mv = it moves). */
+import {$, $$, el, say, calm} from './site.js';
+import {PROGRAMME as P, rupees} from './programme.js';
+const root = document.documentElement, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => 1 - (1 - t) ** 3, svg = (n, at = {}) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in at) e.setAttribute(k, at[k]); return e; };
+if (!calm) root.classList.add('mv');
+
+/* whatever follows the scroll asks here: f(how far it is through the window, its box, the window's height), a little behind the finger */
+const jobs = []; let on = 0, last = 0;
+const run = n => { const dt = Math.min(.05, (n - last) / 1000 || .016), h = innerHeight; last = n; let go = false; for (const j of jobs) { if (!j.near) continue; const r = j.e.getBoundingClientRect(), to = -r.top / h; if (j.at === undefined || calm) j.at = to; j.at += (to - j.at) * (1 - Math.exp(-dt * 11)); if (Math.abs(to - j.at) < .0008) j.at = to; else go = true; j.f(j.at * h, r.height, h); } on = go ? requestAnimationFrame(run) : 0; };
+const ask = () => { if (!on) on = requestAnimationFrame(run); };
+const drive = (e, f) => { const j = {e, f, near: false}; jobs.push(j); new IntersectionObserver(([x]) => { j.near = x.isIntersecting; if (!j.near) j.at = undefined; ask(); }, {rootMargin: '15%'}).observe(e); };
+addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
+
+/* ---- the quilt: 24 patches come flying, a needle sews them together ---- */
+{ const ol = $('.patches'), li = $$('li', ol), cap = $('.cap'), mine = $('.mine', ol); let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647, R = () => rnd() * 2 - 1;
+  const from = li.map(() => { const a = (rnd() - .5) * 3.5, d = .6 + rnd() * .5; return {x: Math.max(-.06, Math.cos(a) * d * .8), y: Math.sin(a) * d * 1.25, z: 260 + 520 * rnd(), a: R() * 190, b: R() * 210, c: R() * 130, d: rnd()}; });
+  const sv = svg('svg', {class: 'seam', 'aria-hidden': 'true'}), mk = svg('mask', {id: 'sewn', maskUnits: 'userSpaceOnUse', x: -20, y: -20, width: 4000, height: 4000}), mp = svg('path'), th = svg('path', {class: 'th', mask: 'url(#sewn)'}), nd = svg('g', {class: 'nd'}); let L = 0, w0 = 0;
+  nd.append(svg('path', {d: 'M-54 0Q-26-3.600 4-1.100L10 0 4 1.100Q-26 3.600-54 0z', fill: '#e9edf4', stroke: '#39404e', 'stroke-width': .9}), svg('path', {d: 'M-49 0h9', stroke: '#4a5160', 'stroke-width': 1.6}), svg('path', {d: 'M-46 0q-10 9-22 2t-24 9', fill: 'none', stroke: '#fff4da', 'stroke-width': 2.4, 'stroke-linecap': 'round'}));
+  mk.append(mp); sv.append(mk, th, nd);
+  const lay = () => { const W = ol.clientWidth, H = ol.clientHeight; if (!W || W === w0) return; w0 = W; const C = Math.round(W / li[0].offsetWidth), Rw = Math.ceil(li.length / C), cw = W / C, rh = H / Rw, q = []; for (let i = 1; i < Rw; i++) q.push(i % 2 ? [0, i * rh] : [W, i * rh], i % 2 ? [W, i * rh] : [0, i * rh]); let up = 1; const right = q[q.length - 1][0] > 1; if (!right) q.push([0, H]); else q.push([W, H]); for (let i = 1; i < C; i++) { const x = right ? W - i * cw : i * cw; q.push(up ? [x, H] : [x, 0], up ? [x, 0] : [x, H]); up = !up; } const d = 'M' + q.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'); mp.setAttribute('d', d); th.setAttribute('d', d); L = mp.getTotalLength(); mp.setAttribute('stroke-dasharray', `${L} ${L}`); };
+  const sew = k => { mp.setAttribute('stroke-dashoffset', L * (1 - k)); nd.style.opacity = k > .001 && k < .999 ? 1 : 0; const a = mp.getPointAtLength(L * k), b = mp.getPointAtLength(Math.max(0, L * k - 3)); nd.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(a.y - b.y, a.x - b.x) * 57.3 - 9}) scale(1.55)`); };
+  if (!calm) { ol.append(sv); lay(); drive($('.qw'), (y, h, vh) => { lay(); const t = y / (h - vh), W = innerWidth, small = W < 820; li.forEach((e, i) => { const f = from[i], k = ease(clamp((t + .34 - f.d * .30) / .34)), u = 1 - k; e.style.transform = u < .0005 ? 'none' : `translate3d(${(f.x * W * u).toFixed(1)}px,${(f.y * vh * u).toFixed(1)}px,${(f.z * (small ? .4 : 1) * u).toFixed(1)}px) rotateX(${(f.a * u).toFixed(1)}deg) rotateY(${(f.b * u).toFixed(1)}deg) rotateZ(${(f.c * u).toFixed(1)}deg)`; }); sew(clamp((t - .36) / .46)); }); }
+  const tell = b => { if (cap.p === b) return; cap.p = b; cap.replaceChildren(el('b', '', b.dataset.p), el('span', '', b.dataset.c)); };
+  li.forEach(e => { const b = $('button', e); b.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') tell(b); }); b.addEventListener('focus', () => tell(b)); b.addEventListener('click', () => { li.forEach(x => x.classList.toggle('up', x === e && !x.classList.contains('up'))); tell(b); if (e === mine) $('#town').focus(); }); });
+  const DY = [['#eda81a', '#7d1220'], ['#1d3c96', '#ffe2a0'], ['#bd1b66', '#ffe9b4'], ['#1f6b43', '#ffe2a0'], ['#e4691f', '#4a0f18']], t = svg('svg', {viewBox: '0 0 100 100', 'aria-hidden': 'true'}), tx = svg('text', {x: 50}); t.append(tx); const inp = $('#town');
+  const put = () => { const v = inp.value.trim(), n = v.length; if (!n) { mine.classList.remove('on'); mine.style.cssText = mine.style.cssText.replace(/--(my|on):[^;]*;?/g, ''); t.remove(); return; } const c = DY[[...v.toLowerCase()].reduce((a, x) => a + x.codePointAt(0), 0) % 5], z = Math.min(27, 142 / n); mine.style.setProperty('--my', c[0]); mine.style.setProperty('--on', c[1]); tx.textContent = v; tx.style.fontSize = z + 'px'; tx.setAttribute('y', 50 + z * .32); tx.style.strokeWidth = Math.max(.55, z / 23); mine.firstElementChild.append(t); };
+  inp.addEventListener('input', put); $('.town').addEventListener('submit', e => { e.preventDefault(); const v = inp.value.trim(); if (!v) { inp.focus(); return; } put(); const b = mine.firstElementChild; b.dataset.p = v; b.dataset.c = `Sewn on. Registration hasn’t opened yet, so nobody from ${v} is ahead of you.`; cap.p = null; tell(b); if (innerWidth < 820) ol.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'}); }); }
+
+/* ---- four prints: the block comes down once by itself, and again whenever somebody presses ---- */
+{ const L = $$('.steps li'), DY = ['#b01c2a', '#1d3c96', '#b84d08', '#1f6b43', '#a3175a', '#5a2a6e']; const press = b => { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); };
+  if (!calm) { const io = new IntersectionObserver(l => l.forEach(x => { if (!x.isIntersecting) return; io.unobserve(x.target); const i = L.indexOf(x.target); setTimeout(() => press($('.pr', x.target)), innerWidth < 820 ? 120 : 200 + i * 620); }), {threshold: .45}); L.forEach(e => io.observe(e)); }
+  L.forEach((e, i) => { const b = $('.pr', e); let n = i; b.addEventListener('click', () => { n = (n + 1) % DY.length; if (calm) b.style.setProperty('--ink2', DY[n]); else { press(b); setTimeout(() => b.style.setProperty('--ink2', DY[n]), 880); } }); }); }
+
+/* ---- the certificate ---- */
+{ const c = $('.cert'), who = $('#who'), o = $('output', c), t = $('.turn'); who.addEventListener('input', () => { o.textContent = who.value.trim() || 'Your Name'; }); const back = $('.back', c), front = $('.front', c), turn = f => { c.classList.toggle('over', f); t.setAttribute('aria-pressed', f); back.inert = !f; front.inert = f; }; turn(false); t.addEventListener('click', () => turn(!c.classList.contains('over'))); who.addEventListener('focus', () => turn(false));
+  if (!calm) drive(c, (y, h, vh) => c.style.setProperty('--o', (.04 + .96 * ease(clamp((y + vh * .86) / (vh * .74)))).toFixed(4))); }
+
+/* ---- the class ---- */
+{ const r = $('#many'), k = $$('.kid'), c = $('.chain'), t = $('.tot'), mail = $('.sum .btn'), base = mail.href; let was = +r.value; const put = () => { const n = +r.value, full = n * P.fee, less = n >= P.schoolFrom; k.forEach((e, i) => { const a = i < n; if (a !== e.classList.contains('in')) { e.classList.toggle('in', a); e.classList.remove('pop'); if (a && !calm) { void e.getBoundingClientRect(); e.classList.add('pop'); } } }); t.children[0].textContent = n; t.children[1].textContent = n === 1 ? 'place' : 'places'; t.children[2].textContent = rupees(less ? full * (100 - P.schoolOff) / 100 : full); t.children[3].textContent = less ? rupees(full) : ''; mail.href = `${base}%2C%20${n}%20places`;
+    if (less && was < P.schoolFrom && !calm) { c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); } if (!less) c.classList.remove('hop'); was = n; }; r.addEventListener('input', put); put(); }
+
+/* ---- the shelf: the bolt under the middle of the window is the one that unrolls. One is always open, so nothing below it moves ---- */
+if (!calm) { const B = $$('.bolt'); let i = B.findIndex(b => b.classList.contains('open')), busy = 0; const show = j => { if (j === i || j < 0) return; B[i].classList.remove('open'); B[i = j].classList.add('open'); busy = performance.now() + 420; setTimeout(ask, 440); };
+  drive($('.shelf'), (y, h, vh) => { if (performance.now() < busy) return; const m = vh * .5; let j = i; const r = B[i].getBoundingClientRect(); if (m > r.bottom + 6) j = B.findIndex((b, n) => n > i && b.getBoundingClientRect().bottom + 6 > m); else if (m < r.top - 6) { j = -1; B.forEach((b, n) => { if (n < i && b.getBoundingClientRect().top - 6 <= m) j = n; }); if (j < 0) j = 0; } if (j < 0) j = B.length - 1; show(j); });
+  B.forEach((b, j) => $('a', b).addEventListener('focus', e => { if (e.target.matches(':focus-visible')) show(j); })); }
+
+/* ---- the dyes rise ---- */
+if (!calm) { const f = $('.finale'), y = $$('.dye', f), fl = $$('.fl', f); drive(f, (t, h, vh) => { const p = clamp((t + vh * .55) / (h - vh * .3)); y.forEach((e, n) => e.style.setProperty('--k', ease(clamp(p * 1.5 - n * .07)).toFixed(4))); fl.forEach((e, n) => { e.style.translate = `0 ${((1 - ease(clamp(p * 1.6 - .1 - n * .05))) * 46).toFixed(2)}vh`; }); }); }

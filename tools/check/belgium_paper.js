@@ -2,7 +2,7 @@
 // and checks that the page is back where you were afterwards. An embassy prints things, and a page that scrolls through scenes can easily turn into fifty empty sheets.
 const { chromium } = require('playwright');
 const U = 'http://localhost:8099/belgium/', arg = process.argv[2] || '', [k, K] = /^\d+\/\d+$/.test(arg) ? arg.split('/').map(Number) : [0, 1], only = K === 1 && !/^\d/.test(arg) ? arg : '';
-const SHEETS = { index: [4, 6], collaboration: [3, 3], competitions: [4, 6], 'field-guide': [5, 7], stories: [10, 10], rules: [1, 1], questions: [2, 2], credits: [5, 7], confirmed: [1, 1] };
+const SHEETS = { index: [4, 8], history: [4, 6], collaboration: [3, 3], competitions: [4, 6], 'field-guide': [5, 7], stories: [10, 10], rules: [1, 1], questions: [2, 2], credits: [5, 7], confirmed: [1, 1] };
 /* left out on purpose: what only makes sense on a screen */
 const SCREEN = '.row,.btn,.lnk,.go,.hint,.act,.last,.skip,.nojs,[hidden]:not(.pin>div),nosc' + 'ript,script,dialog,.vh,button,.snap,[role=status],[aria-hidden=true],.live-only,.tag,.map,.bye,.urn,.chp .first,.askp .all,.boards,.above,.wait2,.inked,.loom,.ten,.tb,.hang,.pin p:has(>a:only-child)';
 const letter = { name: 'Asha Example', grade: 'Class 8', grades: '', school: 'Example Public School', city: 'Raipur, Chhattisgarh', email: 'parent@example.com', phone: '98765 43210', tname: '', temail: '', tphone: '', same: false };
@@ -12,7 +12,7 @@ const posted = { at: Date.now(), mode: 'me', letter, items: [{ id: 'day-one', n:
   const one = async n => {
     const c = await b.newContext({ viewport: { width: 1280, height: 720 } }), p = await c.newPage(), out = []; p.setDefaultTimeout(60000); p.on('pageerror', e => out.push('ERROR ' + e.message.slice(0, 200)));
     if (n === 'confirmed') await c.addInitScript(o => sessionStorage.setItem('ith_posted', JSON.stringify(o)), posted);
-    await p.goto(U + (n === 'index' ? '?move' : n), { waitUntil: 'load' }); await p.waitForTimeout(1500);
+    await p.goto(U + (n === 'index' ? '?move' : n === 'history' ? 'history?move' : n), { waitUntil: 'load' }); await p.waitForTimeout(1500);
     const now = () => p.evaluate(() => [Math.round(scrollY), document.documentElement.className]);
     /* where the page stands once it has come to rest: the same place and the same state five times in a row */
     const rest = async () => { let a = await now(), same = 0; for (let i = 0; i < 60 && same < 5; i++) { await p.waitForTimeout(200); const z = await now(); same = String(z) === String(a) ? same + 1 : 0; a = z; } return a; };

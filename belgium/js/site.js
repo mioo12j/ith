@@ -18,7 +18,7 @@ const head = $('.top'); if (head) { let y0 = scrollY, on = false; const f = () =
 let at = 0; const back = () => scrollTo({top: at, behavior: 'instant'}); addEventListener('beforeprint', () => { at = scrollY; }); addEventListener('afterprint', () => requestAnimationFrame(() => { back(); setTimeout(back, 60); }));
 
 /* ---- words arrive one by one ---- */
-export const words = e => { let i = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = d.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; } const s = el('span', 'wd', w); s.style.setProperty('--i', i++); f.append(s); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.matches('.btn,.row,button,svg,.vh')) walk(c); }); }; walk(e); };
+export const words = e => { let i = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = d.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; } const s = el('span', 'wd', w); s.style.setProperty('--i', i++); f.append(s); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.matches('a,.btn,.row,.b,button,svg,.vh')) walk(c); }); }; walk(e); };
 if (!calm) $$('.beat').forEach(words);
 
 /* ---- anything marked data-in wakes when it comes into view ---- */

@@ -96,7 +96,7 @@ export class Engine {
   }
   use(P, vals) { const gl = this.gl; if (this.cur !== P) { gl.useProgram(P.p); this.cur = P; } let unit = 0; for (const k in vals) { const f = P.u[k]; if (!f) continue; const v = vals[k];
       switch (f.type) { case gl.FLOAT: f.size > 1 ? gl.uniform1fv(f.loc, v) : gl.uniform1f(f.loc, v); break; case gl.FLOAT_VEC2: gl.uniform2fv(f.loc, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(f.loc, v); break; case gl.FLOAT_VEC4: gl.uniform4fv(f.loc, v); break;
-        case gl.FLOAT_MAT4: gl.uniformMatrix4fv(f.loc, false, v); break; case gl.INT: gl.uniform1i(f.loc, v); break; case gl.SAMPLER_2D: gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (v && v.t) || this.white.t); gl.uniform1i(f.loc, unit++); break;
+        case gl.FLOAT_MAT4: gl.uniformMatrix4fv(f.loc, false, v); break; case gl.FLOAT_MAT3: gl.uniformMatrix3fv(f.loc, false, v); break; case gl.INT: gl.uniform1i(f.loc, v); break; case gl.SAMPLER_2D: gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (v && v.t) || this.white.t); gl.uniform1i(f.loc, unit++); break;
         case gl.SAMPLER_2D_SHADOW: gl.activeTexture(gl.TEXTURE0 + 7); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(f.loc, 7); break; } } }
   /* ---- textures ---- */
   setup(t, w, h, o = {}) { const gl = this.gl; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, o.repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, o.repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -142,7 +142,7 @@ export class Engine {
     this.use(this.lit, {uM: c.m || M.I(), uTex: c.tex, uUv: c.uv || [0, 0, 1, 1], uTint: c.tint || [0, 0, 0, 0], uMul: c.mul || [1, 1, 1, 1], uMat: c.mat || [0, 0, 20, 0], uFx: [c.cut ? c.cut * .25 : 0, c.glow || 0, k, c.thin || 0], uWv: c.weave || [1, 1, 0, 1], uShOn: c.noshade ? 0 : this.shOn});
     gl.bindVertexArray(c.mesh.a); gl.drawElements(gl.TRIANGLES, c.mesh.n, c.mesh.ty, 0); }
   /* a full-screen pass or any mesh with its own program */
-  pass(P, vals, mesh, st = {}) { const gl = this.gl; if (st.blend) { gl.enable(gl.BLEND); gl.blendFuncSeparate(st.add ? gl.ONE : gl.SRC_ALPHA, st.add ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } else gl.disable(gl.BLEND); st.a2c ? gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE) : gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+  pass(P, vals, mesh, st = {}) { const gl = this.gl; if (st.mul) { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.DST_COLOR, gl.ZERO, gl.ZERO, gl.ONE); } else if (st.blend) { gl.enable(gl.BLEND); gl.blendFuncSeparate(st.add ? gl.ONE : gl.SRC_ALPHA, st.add ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } else gl.disable(gl.BLEND); st.a2c ? gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE) : gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
     st.depth ? gl.enable(gl.DEPTH_TEST) : gl.disable(gl.DEPTH_TEST); gl.depthMask(!!st.depth && !st.nowrite); this.use(P, {...this.common(), ...vals}); mesh = mesh || this.full; gl.bindVertexArray(mesh.a); if (st.inst) gl.drawElementsInstanced(gl.TRIANGLES, mesh.n, mesh.ty, 0, st.inst); else gl.drawElements(gl.TRIANGLES, mesh.n, mesh.ty, 0); }
   bind(t) { if (t !== undefined) this.target = t; const gl = this.gl, g = this.target; gl.bindFramebuffer(gl.FRAMEBUFFER, g ? g.f : null); gl.viewport(0, 0, g ? g.w : this.canvas.width, g ? g.h : this.canvas.height); }
   /* an off-screen canvas with smooth edges; resolve() turns it into a texture */
