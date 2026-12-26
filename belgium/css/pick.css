@@ -101,6 +101,8 @@ html:has(.crn.on){scroll-padding-bottom:6.500rem}
 .last{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(4rem,14vh,9rem) var(--pad) clamp(4rem,12vh,8rem);gap:1.1rem}.last .bq{--w:min(23rem,74vw)}.last h2{font-size:clamp(2.6rem,6vw,5.4rem)}.last p{max-width:32em}
 
 @media(max-width:1180px){.crn .bq{--w:7rem}}
+/* room for the vase in the corner */
+@media(min-width:820px) and (max-width:1240px){.fl{--fh:min(74vh,39rem,43vw)}.pk:not(.r) .fl{grid-column:1/6}.pk:not(.r) .tx{grid-column:6/13;width:min(25rem,57vw - 12.6rem)}}
 @media(max-width:1100px){.its li{grid-template-columns:3.6rem minmax(0,1fr) auto}.its .nm{grid-column:2;grid-row:1}.its .step{grid-column:2;grid-row:2;justify-self:start}.its b{grid-column:3;grid-row:1}.its .rm{grid-column:3;grid-row:2;text-align:right}.its .odd{grid-column:1/-1;grid-row:3}.cart .pic .bq{--w:min(27rem,47vh,29vw)}}
 @media(max-width:819px){
   .bed-h{min-height:0}.bed-h .wrap{grid-template-columns:minmax(0,1fr)}.bed-h h1{font-size:clamp(3.2rem,16vw,5.4rem)}.names{font-size:1.2rem;line-height:1.62;padding-top:.3rem}.bed{height:15rem;margin-top:3.2rem}

@@ -7,6 +7,7 @@ const QV = `layout(location=0) in vec3 aP; uniform mat4 uVP,uLVP,uM; out vec2 vT
 const QF = LIGHT + `uniform sampler2D uTex; uniform float uK,uSoftL; in vec2 vT; in vec4 vS; out vec4 o; void main(){ vec2 g=max(-vT,vT-1.); float inn=smoothstep(.07,0.,max(g.x,g.y)); if(uK>.5){ float a=textureLod(uTex,clamp(vT,.002,.998),uSoftL).a*inn; o=vec4(.13,.08,.04,a*uK*.55); return; } if(max(g.x,g.y)>0.) discard; vec4 t=texture(uTex,vT); if(t.a<.02) discard; vec3 x=t.rgb*t.rgb*(mix(uAg,uAs,.8)+uLc*.84*mix(.62,1.,shade(vS)))*1.10; o=vec4(sqrt(max(x,0.)),t.a); }`;
 const LAND = 1.25, high = S => (S.port ? Math.min(17, 6.7 / S.asp) : Math.max(6.75, 11.2 / S.asp)) * lerp(1.16, 1, ease(prog(S.time, 0, 4.2)));   // the camera's height: the whole carpet fits into any window
 export default {
+  own: 9,
   need: [...Kit.need], thread: 1, floor: .012, n: 0,
   async build(E) { const K = this.k = new Kit(E); carpet.sow(this, E); this.qp = E.program('laid', QV, QF); const n = this.n = chosen.length; await Promise.all(chosen.map(c => E.load('cut/f-' + c.flower, {same: true}))); this.from = [];
     /* up to four lie like a bunch, five or more like the rays of a flower */

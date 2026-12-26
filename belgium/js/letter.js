@@ -12,7 +12,7 @@ const wish = () => { const L = basket.items, all = L.reduce((a, i) => a + i.n, 0
 const odd = () => basket.items.find(it => !fits(it.c, it.n));
 basket.on(() => {
   const L = basket.items, n = L.length, p = basket.price; $('#nil').hidden = !!n; $('#desk').hidden = !n; if (!n) return;
-  vase.fill(L.map(i => i.id), true); $('.life p').textContent = `${Cap(word(n))} ${n === 1 ? 'flower' : 'flowers'}, for ${p.heads === 1 ? 'one of you' : word(p.heads) + ' of you'}`;
+  vase.fill(L.map(i => i.id), true); $('.life p').textContent = `${Cap(word(n))} ${n === 1 ? 'flower' : 'flowers'}, ${word(p.heads)} ${p.heads === 1 ? 'place' : 'places'}`;
   const w = $('#what'), o = odd(); w.replaceChildren(wish(), ' ', el('a', '', 'Change the flowers', {href: 'competitions#/vase'})); if (o) w.append(el('span', 'bad', ` ${o.c.name} is for ${team(o.c).toLowerCase()}, and ${word(o.n)} doesn’t come out even.`, {role: 'alert'}));
   form.elements.mode.value = basket.mode; turn();
 });

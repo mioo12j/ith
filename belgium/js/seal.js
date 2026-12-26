@@ -13,7 +13,7 @@ else page();
 function page() {
   /* ---- what it costs, and what you wrote ---- */
   $('.bill').append(...L.map(i => { const r = el('li'); r.append(el('p', '', i.c.name), el('span', '', `${i.n} × ${rupees(P.fee)}`), el('b', '', rupees(P.fee * i.n))); return r; }));
-  const row = (a, b, c) => [el('dt', c, a), el('dd', c, b)]; $('.sum').append(...(q.school ? [...row(many(q.heads, 'student'), rupees(q.sub)), ...row(`One school, ${P.schoolFrom} or more: ${P.schoolOff}% less`, '−' + rupees(q.school))] : []), ...row('Together', rupees(q.total), 't'));
+  const row = (a, b, c) => [el('dt', c, a), el('dd', c, b)]; $('.sum').append(...(q.school ? [...row(many(q.heads, 'place'), rupees(q.sub)), ...row(`One school, ${P.schoolFrom} or more: ${P.schoolOff}% less`, '−' + rupees(q.school))] : []), ...row('Together', rupees(q.total), 't'));
   const said = [['Name', v.name], [school ? 'Classes' : 'Class', school ? v.grades : v.grade.replace('Class ', '')], ['School', v.school], ['City and state', v.city], ['Email', v.email], ['WhatsApp', v.phone], ...(school ? [['Teacher in charge', v.same ? v.name : [v.tname, v.temail, v.tphone].join(', ')]] : [])];
   $('.said').append(...said.map(([a, b]) => { const d = el('div'); d.append(...row(a, b)); return d; }));
 

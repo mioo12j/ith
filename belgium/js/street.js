@@ -42,7 +42,7 @@ function thread(gy, dt) {
 }
 function where(gy, dt) {
   if (!bird || !bird.on) return; const r = stg.getBoundingClientRect(), k = lerp(62, vw < 1100 ? 74 : 86, m); let T; bird.k += (k - bird.k) * Math.min(1, dt * 4);
-  if (r.bottom < 60) T = [vw * .85, -160, {}]; else if (m < .5) { const h = A[hot >= 0 ? hot : t > END ? 7 : 3]; T = [...roof(h, gy), {sit: true, left: h.i > 5}]; T[1] += r.top + 3; } else { const h = A[Math.min(N - 1, Math.round(walk + .22))], q = roof(h, gy, h.p); T = [q[0] + 4, Math.max(q[1], vh * .09) + r.top + 3, {sit: true, left: walk % 1 < .04 || walk % 1 > .9}]; }
+  if (r.bottom < 60) T = [vw * .85, -160, {}]; else if (m < .5) { const h = A[hot >= 0 ? hot : t > END ? 7 : 3]; T = [...roof(h, gy), {sit: true, left: h.i > 5}]; T[1] += r.top + 3; } else { const h = A[Math.min(N - 1, Math.round(walk + .22))], q = roof(h, gy, h.p); T = [walk % 1 > .04 && walk % 1 < .96 ? q[0] + 4 : Math.min(q[0] + 4, .525 * vw - k * .8), Math.max(q[1], vh * .09) + r.top + 3, {sit: true, left: walk % 1 < .04 || walk % 1 > .9}]; }
   bird.aim(...T); const gone = bird.p[1] < -150 && T[1] < -150; bird.c.style.visibility = gone ? 'hidden' : ''; if (!gone) bird.tick(dt);
 }
 function frame(now) {
@@ -58,7 +58,7 @@ const knock = (h, then) => { const [s, l] = TOK[tok++ % TOK.length], k = documen
 
 let paper = false, y0 = 0; /* on paper the houses stand open, one below the other */
 function setup() {
-  const w = !paper && !calm && innerWidth >= 900 && innerWidth / innerHeight > 1.12 && innerHeight >= 500 ? 'wide' : calm || paper ? 'calm' : 'tall'; if (w === mode) { if (w === 'wide') { const k = (scrollY - S.offsetTop) / vh; size(); if (k > 0 && k < LAST) scrollTo({top: S.offsetTop + k * vh, behavior: 'instant'}); draw(); } return; }
+  const w = !paper && !calm && innerWidth >= 900 && innerWidth / innerHeight > 1.12 && innerHeight >= 560 ? 'wide' : calm || paper ? 'calm' : 'tall'; if (w === mode) { if (w === 'wide') { const k = (scrollY - S.offsetTop) / vh; size(); if (k > 0 && k < LAST) scrollTo({top: S.offsetTop + k * vh, behavior: 'instant'}); draw(); } return; }
   mode = w; root.classList.toggle('live', w !== 'calm'); root.classList.toggle('wide', w === 'wide'); root.classList.toggle('tall', w === 'tall'); if (io) { io.disconnect(); io = null; } A.forEach(h => { h.e.classList.remove('on'); h.near = h.vis = undefined; for (const e of [h.ho, h.sh]) e.removeAttribute('style'); }); hello.removeAttribute('style'); root.classList.remove('walking'); cur = -1;
   if (w === 'wide') { S.style.setProperty('--len', `${((LAST + 1) * 100).toFixed(0)}vh`); size(); t = goal = cl((scrollY - S.offsetTop) / vh, 0, LAST); last = performance.now(); draw(); requestAnimationFrame(frame); if (!bird) new Guide({size: 62}).start().then(g => { bird = g; g.hop(vw * .92, -90); g.c.style.zIndex = 5; }).catch(() => {}); else if (!bird.on) { document.body.append(bird.c); bird.on = true; } }
   else { if (bird && bird.on) bird.off(); if (w === 'tall') { io = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) x.target.closest('.hs').classList.add('on'); else if (x.boundingClientRect.top > 0) x.target.closest('.hs').classList.remove('on'); }), {rootMargin: '0px 0px -30% 0px', threshold: .35}); A.forEach(h => io.observe(h.ho)); } }

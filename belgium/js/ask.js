@@ -24,6 +24,9 @@ if (!calm) {
   const pop = b => { if (b.classList.contains('pop')) return; b.classList.add('pop'); A[b.classList.contains('j') ? 1 : 0].say = 1.15; };
   const io = new IntersectionObserver(L => L.filter(e => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); setTimeout(pop, i * 170, e.target); }), {rootMargin: `0px 0px ${-Math.round(R * 1.12)}px 0px`, threshold: .3});
   bals.forEach(b => { io.observe(b); b.addEventListener('focusin', () => pop(b)); });
+  /* the last words wait until they are clear of the roofs */
+  const up = e => { end.unobserve(e); e.classList.add('up'); }, end = new IntersectionObserver(L => L.filter(e => e.isIntersecting).forEach(e => up(e.target)), {rootMargin: `0px 0px ${-Math.round(R * 1.12)}px 0px`, threshold: .9});
+  [...last.children].forEach(e => { end.observe(e); e.addEventListener('focusin', () => up(e)); });
 
   /* what the bird can sit on: near things (place, height) or, at sea, the peak of the boat */
   const PERCH = [[-1, 3.9, 2.1, 1.215], [3.9, 9.4, 6.12, .985], [9.4, 19.3, null, 0], [19.3, 25, 20.72, 1.60], [25, 99, 28.15, 1.215]];

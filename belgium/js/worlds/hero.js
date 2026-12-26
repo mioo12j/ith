@@ -7,13 +7,14 @@ const F = [
   ['bomb', 3, 72, 1.34, -.16, .50, .5, .6, .45, 70, 1.12], ['mari1', 6, 106, 1.14, .06, .62, .46, .82, .32, 104, .94], ['peon', 1, -107, 1.14, .06, .70, .52, .57, .31, -103, .96], ['tulip', 7, -140, .98, .14, .80, .5, .62, .4, -138, .84]];
 
 export default {
+  own: .2,
   need: [...Kit.need, 'vase', ['vase-z', {same: true, nomip: true}], 'flowers'], turn: 8, turnColor: [.86, .78, .62], turnInk: [.12, .09, .07],
   build(E, S) { this.k = new Kit(E); this.title = this.k.type('title', ['The', 'Curiosity', 'Exchange']); this.t0 = null; },
   lay(S) { const asp = S.asp; if (S.port) { const k = clamp(asp * 1.32, .56, .92), s = 2.05 / PH * k, ts = Math.min((asp * 2 - .13) / 3.62, .30); const f = .1366 + 2.86 * Math.min(.2541 * asp - .01652, .138) + (S.w < 520 ? 152 : 170) / S.h, dy = 1 - 2 * f; return {k, dy, vx: 0, vy: dy - (PH - TOP - 60) * s, ts, tx: -asp + .062, ty: .79 - ts * .78, lead: .88}; }
-    const low = S.h < 560, ts = low ? .28 : clamp(asp * .235, .28, .50); return {k: .96, vx: Math.min(asp * .47, .86), vy: -1.17, ts, tx: -asp + .05, ty: (low ? .725 : .81) - ts * .70, lead: .88}; },
+    const low = S.h < 560, ts = low ? .28 : clamp(Math.min(asp * .235, asp * .370 - .2065), .24, .50); const k = .96 * clamp(asp / 1.38, .64, 1); return {k, vx: Math.min(asp * lerp(.53, .47, clamp((asp - 1) * 3)), .86), vy: -1.17, ts, tx: -asp + .05, ty: (low ? .725 : .81) - ts * .70, lead: .88}; },
   px(L, x, y, z = 0) { const s = 2.05 / PH * L.k; return [L.vx + (x - PW / 2) * s, L.vy + (PH - TOP - y) * s, z]; },
   /* while the text is on the left, the vase stands right of the middle */
-  camera(t, S) { const L = this.lay(S), go = step(t, .06, .30), p = S.port, near = step(t, .74, 1.02), r = this.px(L, 735, 650, .2); const x = lerp(0, L.vx - (p ? 0 : S.asp * .30), go), y = lerp(0, p ? -.60 + L.dy : -.16, go), z = Z * lerp(1, p ? 1.12 : 1.06, go); return {eye: [lerp(x, r[0], near) + S.px * .13, lerp(y, r[1], near) + S.py * .08, lerp(z, p ? 1.7 : 1.45, near)], at: [lerp(x, r[0], near) + S.px * .02, lerp(y, r[1], near), 0], fov: FOV, near: .05, far: 14, shadow: {c: [lerp(L.vx * .75, L.vx, go), -.08, -.2], r: 1.8}}; },
+  camera(t, S) { const L = this.lay(S), go = step(t, .06, .30), p = S.port, near = step(t, .74, 1.02), r = this.px(L, 735, 650, .2), q = p ? 1 : L.k / .96, w = Math.max(S.asp, 1.8) * q, u = step(t, .38, .48), a = lerp(.536, .60, u), room = lerp(215, 277, u) + (S.w < 380 ? 25 : 0), far = Math.max(1.12, 1.953 * L.k / (a + 1 - 2 * room / S.h)); const x = lerp(0, L.vx - (p ? 0 : w * .30), go), y = lerp(0, p ? L.dy - a * far : L.vy + 1.01 * q, go), z = Z * lerp(1, p ? far : 1.06 * w / S.asp, go); return {eye: [lerp(x, r[0], near) + S.px * .13, lerp(y, r[1], near) + S.py * .08, lerp(z, p ? 1.7 : 1.45, near)], at: [lerp(x, r[0], near) + S.px * .02, lerp(y, r[1], near), 0], fov: FOV, near: .05, far: 14, shadow: {c: [lerp(L.vx * .75, L.vx, go), -.08, -.2], r: 1.8}}; },
   light(t, S) { return {dir: V.norm([-.55 + S.px * .2, .75 + S.py * .15, 1.0]), col: [.66, .64, .60], sky: [.42, .42, .43], ground: [.33, .31, .29], soft: 7}; },
   intro(S) { if (this.t0 === null) this.t0 = S.time; return S.time - this.t0; },
   perch(L) { const g = this.title.g.filter(g => g.li === 1 && g.ch === 'i')[1] || this.title.g[9]; return [L.tx + g.x * L.ts, L.ty - L.ts * L.lead + L.ts * .635, -.30]; },
@@ -27,7 +28,7 @@ export default {
     const s = 2.05 * k, sh = Math.max(ease(prog(T, .9, 2.4)), seen);
     K.ground({color: PAPER.buff, at: [L.vx, .1], sh, ghost: {tex: E.tex('vase'), x: P ? -.05 : -S.asp * .52, y: P ? .02 : -1.02, s: P ? 1.25 : 2.05, k: .07 * (1 - step(t, .04, .16)) + .03}});
     /* a paper sun rises behind the vase */
-    const up = Math.max(out(prog(T, .3, 2.2)), seen), sun = [L.vx + (P ? .02 : .04), lerp(-1.0, P ? -.52 : .10, up), -.42], R = (P ? .40 : .70) * lerp(1, 1.12, step(t, .1, .5));
+    const up = Math.max(out(prog(T, .3, 2.2)), seen), q = P ? 1 : k / .96, sun = [L.vx + (P ? .02 : .04), lerp(-1.0, P ? -.52 : 1.27 * q - 1.17, up), -.42], R = (P ? .40 : .70 * q) * lerp(1, 1.12, step(t, .1, .5));
     K.sheet({mesh: K.disc(3), m: M.chain(M.T(...sun), M.Z(.2 + t * .8), M.S(R, R, 1)), paper: PAPER.white, tint: [OCHRE, 1], gr: K.gr(R * 1.6)});
     /* the title: letters stand behind the flowers, then the wind of his wings takes them */
     K.write(this.title, {x: L.tx, y: L.ty, size: L.ts, lead: L.lead, z: -.34, at: g => { const i = this.S.opt.titled ? 1 : prog(T, .25 + g.i * .05, .95 + g.i * .05), e = back(clamp(i)), a = ease(prog(t, .065 + g.i * .004, .18 + g.i * .006)), q = g.i * 1.7, n = 1 - Math.max(e, seen); return {op: Math.max(clamp(i * 2.5), seen) * (1 - prog(a, .55, 1)), m: M.chain(M.T(-a * (.7 + .3 * Math.sin(q)), a * (.25 + .5 * Math.cos(q * 1.3)) - n * .10, a * .8), M.Z(a * 1.4 * Math.sin(q) + n * .3 * Math.sin(q)), M.Y(a * 1.8))}; }});

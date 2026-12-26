@@ -197,7 +197,7 @@ html.flat .story main{padding:0}html.flat .story .w{display:block;columns:2;colu
 html.flat .story .w .pin{display:block;position:static;visibility:visible;opacity:1;width:auto;height:auto;transform:none!important;break-inside:avoid;margin:0 0 .15cm;padding-left:.28cm;border-left:1.2pt solid #a33025}.story .pin button{display:none!important}.story .pin>div[hidden]{display:block!important}.story .pin h3{font-size:10pt;margin:0}.story .pin :is(p,small){display:block;font-size:8pt;line-height:1.28;margin:0;max-width:none}.story .pin p:has(>a:only-child){display:none}}
 
 /* the title is real text until the stage has set the same letters in the same place */
-.story{--fs:clamp(12.88vh,10.81vw,23vh)}
+.story{--fs:clamp(11.04vh,min(10.81vw,17.02vw - 9.5vh),23vh)}
 .title{position:absolute;z-index:2;margin:0;left:calc(4vw + 2.3vh);top:calc(12.74vh + .7*var(--fs) - var(--up,.735)*var(--fs));font-size:var(--fs);line-height:.88;letter-spacing:0;color:#231d18;transition:opacity .35s}
 .title span{display:block;white-space:nowrap}.live .title{opacity:0}
 .flat .title{position:static;font-size:clamp(3.4rem,7.4vw,6.6rem);line-height:.92}.flat .title span{display:block}
@@ -208,7 +208,7 @@ html.flat .story .w .pin{display:block;position:static;visibility:visible;opacit
 @media(max-width:819px),(max-aspect-ratio:82/100){.story{--fs:min(25.41vw - 1.652vh,13.8vh)}.title{left:calc(4vw + 2.85vh);top:calc(13.66vh + .78*var(--fs) - var(--up,.735)*var(--fs))}.beat.end .row{gap:.8rem}}
 /* a phone held sideways: the words stand beside the scene again, everything a size smaller */
 @media screen and (max-height:559px) and (min-aspect-ratio:1/1){.story{--fs:12.88vh}.title{left:calc(4vw + 2.3vh);top:calc(16.65vh + .7*var(--fs) - var(--up,.735)*var(--fs))}
-  html:not(.flat) .story .beat{top:50%;bottom:auto;width:min(31vw,18rem);translate:0 -50%}html:not(.flat) .story .beat.l{left:var(--pad);right:auto}html:not(.flat) .story .beat.r{right:var(--pad);left:auto}html:not(.flat) .story .beat.lo{top:62%}html:not(.flat) .story .beat.hi{top:36%}
+  html:not(.flat) .story .beat{top:50%;bottom:auto;width:min(31vw,18rem);translate:0 -50%}html:not(.flat) .story .beat.l{left:var(--pad);right:auto}html:not(.flat) .story .beat.r{right:var(--pad);left:auto}html:not(.flat) .story .beat.lo{top:62%}html:not(.flat) .story .beat.hi{top:36%}html:not(.flat) .story [data-world=leaps] .beat.l{top:32%}
   html:not(.flat) .story .beat h2{font-size:1.5rem;margin-bottom:.3em}html:not(.flat) .story .beat p{font-size:.98rem;line-height:1.36}html:not(.flat) .story .beat p+p{margin-top:.45em}html:not(.flat) .story .beat .big{font-size:1.75rem}html:not(.flat) .story .beat .tale{margin-top:.4em;font-size:.98rem}
   html:not(.flat) .story .beat.c{left:50%;right:auto;width:min(80vw,34rem);translate:-50% 0;top:14vh}html:not(.flat) .story .beat.c.card{top:auto;bottom:.9rem;padding:.7rem 1.4rem .8rem}html:not(.flat) .story .beat.c.end{top:11vh}html:not(.flat) .story .beat.end h2{font-size:2rem}html:not(.flat) .story .beat.end .row{margin-top:.6rem}
   html:not(.flat) .story .hero-t.beat{top:calc(16.65vh + 2.7*var(--fs));translate:0 0;width:min(46vw,24rem)}.story .hero-t p{max-width:20rem}.story .hero-t :is(.btn,.lnk){white-space:nowrap;font-size:1.02rem}.story .hero-t .wide{display:none}html:not(.flat) .story .hero-t .row{margin-top:.6rem;flex-wrap:nowrap;gap:.9rem}.helm{top:auto;bottom:.35rem;right:.5rem}}

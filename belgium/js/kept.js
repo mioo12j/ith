@@ -6,7 +6,7 @@ if (!items.length) { $('#nil').hidden = false; $('#kept').hidden = true; } else 
 function show() {
   const v = o.letter || {}, q = o.price || {heads: 0, total: 0}, n = items.length, many = n > 1, day = new Date(o.at || Date.now()), date = day.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}), trial = !!o.trial;
   $('#kept h1').textContent = many ? 'Your flowers are in the carpet.' : 'Your flower is in the carpet.'; document.title = (many ? 'Your flowers are' : 'Your flower is') + ' in the carpet: The Curiosity Exchange';
-  $('#kept .lede').textContent = trial ? 'This is how it will look when registration opens. Nothing was sent today, and nobody paid.' : `${Cap(word(q.heads))} ${q.heads === 1 ? 'student' : 'students'}, ${word(n)} ${many ? 'competitions' : 'competition'}. There’s a reply for you further down, and it’s worth keeping.`;
+  $('#kept .lede').textContent = trial ? 'This is how it will look when registration opens. Nothing was sent today, and nobody paid.' : `${Cap(word(q.heads))} ${q.heads === 1 ? 'place' : 'places'} in ${word(n)} ${many ? 'competitions' : 'competition'}. There’s a reply for you further down, and it’s worth keeping.`;
   /* ---- the reply ---- */
   const name = String(v.name || '').trim(), hello = o.mode === 'school' ? name : name.split(/\s+/)[0]; $('#hello').textContent = `Dear ${hello || 'friend'},`; $('#date').textContent = date;
   const st = $('.row-s'); items.forEach((it, i) => st.append(stamp(it, i))); st.append(postmark(trial ? 'REHEARSAL' : 'NEW DELHI · BRUSSELS', today(o.at))); st.dataset.n = n;
