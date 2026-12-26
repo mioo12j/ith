@@ -2,7 +2,7 @@
    The words are in index.html, the six competitions in programme.js, the cloths in worlds/yard.js. */
 import {$, $$, el, say, calm} from './site.js';
 import {SIX} from './programme.js';
-import './cloth.js';
+import './sewing.js';
 const root = document.documentElement, yard = $('.yard'), prizes = $('.prizes'), q = new URLSearchParams(location.search), flat = () => root.classList.contains('flat'), six = Object.fromEntries(SIX.map(c => [c.id, c]));
 const port = () => innerWidth / innerHeight < .82, turns = matchMedia('(max-width:1199px),(max-height:799px),(max-aspect-ratio:82/100)'), INK = {policy: 1, quiz: 1, music: 1, comic: 1, prizes: 1};       // cloths dark enough for light letters
 
