@@ -15,7 +15,7 @@ PAGES={
  'index':('The Curiosity Exchange: Inspire Talent Hub and the Embassy of Belgium in India','Follow a blue bird through ten paper stories that Belgium and India have in common, and then enter one of fourteen competitions for school students.','The story','#eadcbc'),
  'competitions':('Choose a competition: The Curiosity Exchange','Fourteen competitions for Classes 6 to 12, each with its own flower: paint, thread, ink, tongues, stage, table and light. Put the ones you like in your vase.','Competitions','#eadcbc'),
  'collaboration':('The collaboration: Inspire Talent Hub and the Embassy of Belgium in India','Who is behind the Curiosity Exchange, what each side brings, and what Belgium and India have already made together since 1947, and long before.','The collaboration','#eadcbc'),
- 'stories':('Ten stories with a twin: The Curiosity Exchange','The unicorn, the red thread, two leaping horses, the praline and the bowl of milk: all ten stories told plainly, with the places to read more.','Ten stories','#eadcbc'),
+ 'stories':('Ten stories on the loom: The Curiosity Exchange','A tapestry that weaves itself as you read: the unicorn, the red thread, two leaping horses, the praline and the bowl of milk. Ten Belgian stories, each with an Indian twin.','Ten stories','#eadcbc'),
  'field-guide':('A field guide to two countries: The Curiosity Exchange','A street of paper houses from Belgium and India. Behind every door: how the two countries speak, govern, paint, draw comics, cook, sing and celebrate.','Field guide','#eadcbc'),
  'rules':('The rules: The Curiosity Exchange','Whose work it has to be, how it is judged, what happens to it afterwards, and how we look after the people who enter.','Rules','#eadcbc'),
  'questions':('Questions: The Curiosity Exchange','A fox asks, a jackal answers: who can enter, what it costs, what the Embassy does, and what happens after you have paid.','Questions','#eadcbc'),
@@ -25,7 +25,7 @@ PAGES={
  'credits':('Whose pictures these are: The Curiosity Exchange','Every engraving, painting, lace and flower on these pages, where it is kept, and who made it.','Credits','#eadcbc'),
 }
 # css files and script of a page, next to belgium.css and site.js
-OWN={'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept'),'collaboration':(['herd'],'herd'),'field-guide':(['street'],'street'),'rules':(['read'],'charter'),'questions':(['read','ask'],'ask'),'stories':(['read'],'tell'),'credits':(['read'],'')}
+OWN={'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept'),'collaboration':(['herd'],'herd'),'field-guide':(['street'],'street'),'rules':(['read'],'charter'),'questions':(['read','ask'],'ask'),'stories':(['read','tell'],'tell'),'credits':(['read'],'')}
 MENU=['competitions','collaboration','field-guide','stories']; SMALL=['rules','questions','credits','index']
 E=html.escape
 def url(p): return './' if p=='index' else p
@@ -147,7 +147,13 @@ def road():
         if t==b'VP8L': v=int.from_bytes(b[21:25],'little'); return (v&0x3fff)+1,((v>>14)&0x3fff)+1
         return struct.unpack('<HH',b[26:30])
     return W.road(size)
-MADE={'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip,'charter':charter,'leaves':leaves,'ask':ask,'boards':boards,'road':road}
+def tales():
+    import belgium_tales as T; return T.tales(programme())
+def ten():
+    import belgium_tales as T; return T.ten()
+def hung():
+    import belgium_tales as T; return T.hung(programme())
+MADE={'tales':tales,'ten':ten,'hung':hung,'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip,'charter':charter,'leaves':leaves,'ask':ask,'boards':boards,'road':road}
 def stamp(p):
     f=os.path.join(DIR,p+'.html'); s=old=open(f,encoding='utf-8').read()
     for k,fn in (('head',head),('top',top),('foot',foot)):
