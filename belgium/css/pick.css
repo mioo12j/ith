@@ -3,7 +3,7 @@
 /* ---- the paper changes its tone from house to house, quietly ---- */
 .tone{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1}.tone,.tone i{background:var(--weave) 0 0/420px,var(--t,#f6b3c8);background-blend-mode:multiply}
 .tone i{position:absolute;inset:0;opacity:0;transition:opacity 0s 1.3s}.tone i.on{z-index:1;opacity:1;transition:opacity 1.3s}
-.pickp{background:none;--hc:#1d2f73;--red:#8c1220;--soft:#43303a}.br .pg,.crn .lb,.cart .sheet{--ink:#1d1822;--soft:#574338;--red:#a91d2b;--hc:#1d2f73;color:var(--ink)}.pickp main{position:relative;z-index:4;overflow-x:clip}
+.pickp{background:none;--hc:#1d2f73;--red:#7f101c;--soft:#43303a}.br .pg,.crn .lb,.cart .sheet{--ink:#1d1822;--soft:#574338;--red:#a91d2b;--hc:#1d2f73;color:var(--ink)}.pickp main{position:relative;z-index:4;overflow-x:clip}
 
 /* ---- the bed ---- */
 .bed-h{position:relative;min-height:max(100svh,43rem);display:flex;flex-direction:column;padding-top:clamp(6.9rem,17vh,9.6rem);overflow:clip}

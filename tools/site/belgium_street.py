@@ -27,7 +27,7 @@ STREET=[
    ('The ballot box comes to you','Deep in the Gir forest in Gujarat, one man looks after a temple. At every general election a team drives in, past the lions, and sets up a polling station for him alone.',[t('t-tent',420,307,1.02)])],
   ['the-town-with-three-languages']),
  ('steps','words','How do you say it?','Belgium has three official languages. India’s constitution lists twenty-two. Nobody speaks them all, so everybody learns to listen.',
-  [('Enough to make a friend',SAY,[t('t-bubbles',420,365,1.08)]),
+  [('Enough to make a friend',SAY,[t('t-bubbles-2x',420,365,1.08)]),
    ('Goesting','A Flemish word, voted the loveliest in the Dutch language in 2004. It’s an appetite: for soup, for work, for life. Hindi gets close with <i lang="hi">मन करना</i>, when your heart is in the mood.',[t('t-spoon',391,316,1.02)]),
    ('Drache','Belgian French for a downpour. The <i lang="fr">drache nationale</i> is said to fall every year on 21 July, right on the national parade. The records say it hardly ever does.',[t('t-umbrella',397,404,1.05,0,'hop')])],
   ['a-word-for-belgium']),
@@ -57,7 +57,7 @@ STREET=[
    ('The gate at Ypres','Indian soldiers fought in Flanders in 1914. More than four hundred of their names are on the Menin Gate. Every evening at eight the traffic stops there and buglers play the Last Post.',[t('t-poppy',247,420,.98,-.12),t('f-marigold',406,620,.96,.12)])],
   []),
  ('winds','building','Letting the air in','The Palace of the Winds in Jaipur has 953 small windows, so that the women of the court could watch the street unseen, and the breeze could find them.',
-  [('One entry, two addresses','In 2016 seventeen buildings by Le Corbusier went on the World Heritage List as one. One is a painter’s house in Antwerp. Another is the Capitol of Chandigarh.',[t('t-letterbox',269,420,1.05)]),
+  [('One entry, two addresses','In 2016 seventeen buildings by Le Corbusier went on the World Heritage List as one. One is a painter’s house in Antwerp. Another is the Capitol of Chandigarh.',[t('t-letterbox-2x',269,420,1.05)]),
    ('Iron that grows','In 1893 Victor Horta let iron curl through a house in Brussels like a plant looking for light, and gave it a glass roof to find some. It’s often called the first Art Nouveau house.',[t('t-iron',297,420,1.05)]),
    ('A painter builds an embassy','Satish Gujral was a painter and sculptor, without a degree in architecture, when Belgium asked him for an embassy in New Delhi. He gave it one of brick, round a garden.',[t('t-arch',420,334,1)])],
   ['a-window-for-two']),
@@ -72,7 +72,7 @@ STREET=[
    ('A boat that flies','The painters of Shekhawati loved the newest things: trains, motor cars, flying machines. Beside one aeroplane somebody wrote, to be on the safe side, that it was a boat that flies.',[t('t-airboat',420,279,.94,0,'fly')])],
   ['impossible-bouquet','no-bigger-than-your-hand']),
  ('kolkata','stage','Strings and stages','Come in, and bring something that makes a noise.',
-  [('Two Nobel prizes','Maurice Maeterlinck of Ghent, who sent two children after a blue bird, won the one for literature in 1911, and Rabindranath Tagore of Kolkata in 1913. In one of his plays a boy waits for a letter from the king.',[t('t-poets',420,331,1)]),
+  [('Two Nobel prizes','Maurice Maeterlinck of Ghent, who sent two children after a blue bird, won the one for literature in 1911, and Rabindranath Tagore of Kolkata in 1913. In one of his plays a boy waits for a letter from the king.',[t('t-poets-2x',420,331,1)]),
    ('Sax and sitar','Adolphe Sax of Dinant called his horn after himself, which is one way to be remembered. The sitar keeps a secret: under the strings you play are others that nobody plucks, and they hum along.',[t('t-sax',254,420,1.04,-.2),t('t-sitar',420,173,.5,.2)]),
    ('Two wooden actors','Woltje, a small man on a rod, has a part in every play at the Toone theatre in Brussels. His cousins in Rajasthan have no legs, only a long skirt and one string. They’re the better dancers.',[t('t-woltje',187,420,1.02,-.16),t('t-kathputli',244,420,1.02,.15,'swing')])],
   ['sax-sitar-you']),
@@ -80,6 +80,8 @@ STREET=[
 def thing(o,H,W,R):
     n,w,h,k,dx,life=o; x0,y0,x1,y1=R; rh=y1-y0; rw=x1-x0; a=w/h; hh=min(k*rh,1.16*rw/a); foot=y1-rh*.045
     return '<img class="l-%s" src="art/cut/%s.webp" alt="" width="%d" height="%d" loading="lazy" decoding="async" style="left:%.1f%%;bottom:%.2f%%;height:%.2f%%">'%(life,n,w,h,((x0+x1)/2+dx*rw)/W*100,(H-foot)/H*100,hh/H*100)
+# the houses that hang before a dark cloth (the dyes are in belgium/css/street.css): cream words there
+DARK={'who-decides','table','numbers','feasts','painting','stage'}
 def rooms(names):
     """names: id of a competition -> its name"""
     o=[]
@@ -87,7 +89,7 @@ def rooms(names):
         W,H,R,pe,ro=G[h]; obs=''.join('<span class="ob" style="--i:%d">%s</span>'%(i,''.join(thing(x,H,W,R[i]) for x in n[2])) for i,n in enumerate(notes))
         nt=''.join('<div class="nt"><h3>%s</h3>%s</div>'%(a,b if b.startswith('<table') else f'<p>{b}</p>') for a,b,_ in notes)
         gf='<p class="gf">Good for %s</p>'%' and '.join(f'<a href="competitions#{g}">{E(names[g])}</a>' for g in good) if good else ''
-        o.append(f'''<li class="hs" id="{I}" data-r="{R[0][1]},{R[2][3]}" data-p="{pe[0]},{pe[1]}" data-t="{ro[0]},{ro[1]}" style="--W:{W};--H:{H}"><div class="ho" aria-hidden="true"><div class="pp"><div class="in"><img class="wa" src="art/cut/i-{h}.webp" alt="" width="{round(W*1.45)}" height="{round(H*1.45)}" loading="lazy" decoding="async">{obs}</div><div class="fc"><img src="art/cut/h-{h}.webp" alt="" width="{W}" height="{H}" decoding="async"><span class="bk"><i style="-webkit-mask-image:url(art/cut/h-{h}.webp);mask-image:url(art/cut/h-{h}.webp)"></i><img src="art/cut/h-{h}.webp" alt="" width="{W}" height="{H}" decoding="async"></span></div></div></div>
+        o.append(f'''<li class="hs wv hem{" dkc"*(I in DARK)}" id="{I}" data-r="{R[0][1]},{R[2][3]}" data-p="{pe[0]},{pe[1]}" data-t="{ro[0]},{ro[1]}" style="--W:{W};--H:{H}"><div class="ho" aria-hidden="true"><div class="pp"><div class="in"><img class="wa" src="art/cut/i-{h}.webp" alt="" width="{round(W*1.45)}" height="{round(H*1.45)}" loading="lazy" decoding="async">{obs}</div><div class="fc"><img src="art/cut/h-{h}.webp" alt="" width="{W}" height="{H}" decoding="async"><span class="bk"><i style="-webkit-mask-image:url(art/cut/h-{h}.webp);mask-image:url(art/cut/h-{h}.webp)"></i><img src="art/cut/h-{h}.webp" alt="" width="{W}" height="{H}" decoding="async"></span></div></div></div>
 <div class="sh"><div class="hd"><h2>{E(title)}</h2><p class="ld">{lead}</p>{gf}</div>{nt}</div></li>''')
     return '<ol class="row">\n'+'\n'.join(o)+'\n</ol>'
 def strip():

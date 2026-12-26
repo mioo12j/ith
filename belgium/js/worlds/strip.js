@@ -67,7 +67,7 @@ export default {
     const pop = (w, a, b, x, s, z, h, r) => { const e = back(prog(t, a, a + .022)), o = 1 - prog(t, b, b + .02); if (e <= 0 || o <= 0) return; K.cut({p: at(x, s, z), rot: r, ry, h: h * e * (.6 + .4 * o), asp: w.asp, tex: w.tex, op: o, rim: .8}); };
     pop(this.hup, .25, .42, 655, 470, .30, .44, .16); pop(this.hop, .40, .56, 640, 1330, .34, .44, -.12); pop(this.hopp, .525, .66, 590, 1905, .40, .44, .14);
     for (const [n, b] of [[0, this.b1], [1, this.b2]]) { const l = this.bal(n, t, S); if (l.e > .01) K.cut({p: l.p, ry, h: l.h, asp: b.asp, tex: b.tex, rot: .012 * Math.sin(T * .9 + n * 2), rim: .9}); }
-    const fu = back(prog(t, .915, .945)); if (fu > 0) K.cut({p: at(p ? 600 : 1040, p ? 2340 : 2560, .75), rot: .14, ry: p ? ry : 0, h: .42 * fu, asp: this.furr.asp, tex: this.furr.tex, rim: .8});
+    const fu = back(prog(t, .915, .945)); if (fu > 0) K.cut({p: at(p ? 600 : 1160, p ? 2340 : 3190, p ? .75 : .45), rot: .14, ry: p ? ry : 0, h: .42 * fu, asp: this.furr.asp, tex: this.furr.tex, rim: .8});
     bird();
   }
 };
