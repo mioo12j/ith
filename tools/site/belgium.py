@@ -64,7 +64,7 @@ def programme():
     src=os.path.join(DIR,'js','programme.js').replace('\\','/'); js='import * as P from "file://%s"; console.log(JSON.stringify({P:P.PROGRAMME,H:P.HOUSES,C:P.COMPETITIONS.map(c=>({...c,team:P.team(c)}))}))'%src
     return json.loads(subprocess.run(['node','--input-type=module','-e',js],capture_output=True,text=True,check=True).stdout)
 # width, height, where the stem leaves the picture, and where a bird could sit (all from the pictures in art/cut)
-FL={'tulip':(396,620,.675),'violet':(477,620,.787),'cornflower':(350,620,.523),'camellia':(427,620,.182),'dahlia':(497,620,.505),'fritillary':(423,620,.623),'narcissus':(355,620,.385),'iris':(492,620,.379),'bombax':(471,620,.54),'peony':(508,620,.534),'carnation':(295,620,.511),'marigold':(406,620,.456),'daisy':(485,620,.351),'palash':(452,620,.235)}
+FL={'tulip':(396,620,.675),'violet':(477,620,.787),'cornflower':(350,620,.523),'camellia':(427,620,.182),'dahlia':(497,620,.505),'fritillary':(423,620,.623),'narcissus':(355,620,.385),'iris':(492,620,.379),'bombax':(471,620,.54),'peony':(508,620,.534),'carnation':(295,620,.511),'marigold':(406,620,.456),'daisy':(485,620,.351),'palash':(331,620,.377)}
 def scallop(n,d,p=1):
     P=[]
     for i in range(n*8):
