@@ -25,7 +25,7 @@ PAGES={
  'credits':('Whose pictures these are: The Curiosity Exchange','Every engraving, painting, lace and flower on these pages, where it is kept, and who made it.','Credits','#eadcbc'),
 }
 # css files and script of a page, next to belgium.css and site.js
-OWN={'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept'),'collaboration':(['herd'],'herd'),'field-guide':(['street'],'street'),'rules':(['read'],'charter'),'questions':(['read','ask'],'ask'),'stories':(['read','tell'],'tell'),'credits':(['read'],'')}
+OWN={'competitions':(['pick'],'pick'),'register':(['post'],'letter'),'payment':(['post'],'seal'),'confirmed':(['post'],'kept'),'collaboration':(['herd'],'herd'),'field-guide':(['street'],'street'),'rules':(['read'],'charter'),'questions':(['read','ask'],'ask'),'stories':(['read','tell'],'tell'),'credits':(['back'],'back')}
 MENU=['competitions','collaboration','field-guide','stories']; SMALL=['rules','questions','credits','index']
 E=html.escape
 def url(p): return './' if p=='index' else p
@@ -85,10 +85,10 @@ LOOK={ # how large, how it leans, and what else happens around it
  'impossible-bouquet':(1,-3,''),'no-bigger-than-your-hand':(.31,2,'<i class="ex card10" aria-hidden="true"></i>'),
  'a-thousand-flowers':(.88,0,'<span class="ex field" aria-hidden="true">%s</span>'%''.join(flower('cornflower',f' style="--x:{x}%;--y:{y}%;--h:{h}%;--r:{r}deg;--d:{d}"') for x,y,h,r,d in ((-7,2,56,-7,.1),(7,-3,42,5,.3),(14,8,64,-3,.2),(56,6,60,4,.25),(66,-3,42,-3,.4),(30,-6,34,-4,.5),(51,-6,32,6,.55)))),
  'a-gift-of-thread':(.82,5,''),'one-page-two-worlds':(.96,-4,'<span class="ex strip2" aria-hidden="true"><i></i><i></i><i></i></span>'),
- 'the-fox-and-the-jackal':(.94,0,'<span class="ex foxes" aria-hidden="true"><img class="f" src="art/cut/fable0.webp" alt="" loading="lazy"><img class="j" src="art/cut/fable3.webp" alt="" loading="lazy"></span>'),
+ 'the-fox-and-the-jackal':(.94,0,'<span class="ex foxes" aria-hidden="true"><img class="f" src="art/cut/fable0.webp" alt="" width="620" height="462" loading="lazy"><img class="j" src="art/cut/fable3.webp" alt="" width="620" height="543" loading="lazy"></span>'),
  'a-word-for-belgium':(.92,3,'<span class="ex say" aria-hidden="true"><b lang="hi" style="--x:4%;--y:12%;--r:-6deg;--d:.3">अपनापन</b><b style="--x:70%;--y:6%;--r:5deg;--d:.55">goesting</b><b lang="hi" style="--x:76%;--y:70%;--r:-4deg;--d:.8">जुगाड़</b><b style="--x:0%;--y:64%;--r:4deg;--d:1">drache</b></span>'),
  'the-town-with-three-languages':(.95,-2,'<span class="ex sign" aria-hidden="true"><b lang="nl" style="--y:46%;--r:-3deg;--c:#f6e3ae;--d:.35">school</b><b class="l" lang="fr" style="--y:57%;--r:2deg;--c:#efc9bd;--d:.5">école</b><b lang="de" style="--y:68%;--r:4deg;--c:#d5dfc4;--d:.65">Schule</b></span>'),
- 'sax-sitar-you':(1,4,''),'the-leap':(.70,-2,'<span class="ex leap" aria-hidden="true"><img class="b1" src="art/cut/bayard.webp" alt="" loading="lazy"><img class="b2" src="art/cut/chetak.webp" alt="" loading="lazy"></span>'),
+ 'sax-sitar-you':(1,4,''),'the-leap':(.70,-2,'<span class="ex leap" aria-hidden="true"><img class="b1" src="art/cut/bayard.webp" alt="" width="820" height="577" loading="lazy"><img class="b2" src="art/cut/chetak.webp" alt="" width="820" height="680" loading="lazy"></span>'),
  'the-next-praline':(.94,3,''),'the-recipe-exchange':(.92,-3,''),
  'day-one':(.70,0,'<span class="ex sun" aria-hidden="true">%s</span>'%''.join(f'<i style="--c:{c};--s:{s};--d:{d};--cp:{cp}"></i>' for c,s,d,cp in (('#33435c',1,0,scallop(30,.035)),('#4a7378',.84,.12,scallop(24,.045)),('#92a78c',.69,.22,scallop(20,.06)),('#d39a88',.55,.32,scallop(16,.09,1.4)),('#e0a748',.42,.42,scallop(14,.12,1.6)),('#fff1c6',.28,.5,scallop(12,.2,1.2))))),
  'a-window-for-two':(.86,3,pane()),
@@ -153,7 +153,11 @@ def ten():
     import belgium_tales as T; return T.ten()
 def hung():
     import belgium_tales as T; return T.hung(programme())
-MADE={'tales':tales,'ten':ten,'hung':hung,'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip,'charter':charter,'leaves':leaves,'ask':ask,'boards':boards,'road':road}
+def opening():
+    import belgium_credits as K; return K.opening()
+def ledger():
+    import belgium_credits as K; return K.ledger()
+MADE={'opening':opening,'ledger':ledger,'tales':tales,'ten':ten,'hung':hung,'houses':houses,'names':names,'bed':bed,'rooms':rooms,'strip':strip,'charter':charter,'leaves':leaves,'ask':ask,'boards':boards,'road':road}
 def stamp(p):
     f=os.path.join(DIR,p+'.html'); s=old=open(f,encoding='utf-8').read()
     for k,fn in (('head',head),('top',top),('foot',foot)):
