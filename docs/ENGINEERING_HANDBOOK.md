@@ -9,6 +9,9 @@
 >
 > The whole repository is published with the site, this file included. Don't write anything here that you
 > wouldn't put on a page: no names of students, no certificate IDs, no keys.
+>
+> **The site with the Embassy of Belgium** (`belgium/`) has a look, scripts and checks of its own, and its own handbook:
+> [BELGIUM.md](BELGIUM.md). Nothing below is about it, except where it says so.
 
 ## Contents
 
@@ -125,8 +128,10 @@ sets no cookies of its own.
 
 ```
 /
-├── *.html                  60 pages (§5). They are the source: edit them directly
-├── functions/api/          create-order.js, verify-payment.js (Cloudflare Functions)
+├── *.html                  59 pages (§5). They are the source: edit them directly
+├── belgium/                the Curiosity Exchange, eleven pages with everything they need (BELGIUM.md)
+├── functions/api/          create-order.js, verify-payment.js, exchange-order.js for belgium/ (Cloudflare Functions)
+├── functions/index.js      only on hosts that begin with “belg”: the front page leads to /belgium/
 ├── _headers                response headers: caching, what stays out of search
 ├── sitemap.xml             written by tools/site/sitemap.py
 ├── llms.txt                the site in plain words, for AI assistants (kept by hand)
@@ -147,7 +152,7 @@ sets no cookies of its own.
 │
 ├── data/certificates.js    the certificate register: real people's results. Only admin.html writes it
 ├── data/coverage/          the question bank report
-├── docs/                   this handbook and a short overview
+├── docs/                   this handbook, BELGIUM.md and a short overview
 └── tools/
     ├── site/               shared parts of the pages, sitemap, calm.css, study file list, stills
     ├── world/              builds the islands (Python + C)
@@ -207,7 +212,7 @@ the ride. Every inside page is a stop with its own small island behind the title
 | `about.html`, `how-we-work.html`, `impact.html`, `technology.html` | Who we are, how a season is made, what's true today, how the site is built | garden, workshop, garden, hero |
 | `message-for-participants.html` | General J.J. Singh | garden |
 | `news.html`, `media.html`, `gallery.html`, `reviews.html`, `faq.html`, `contact.html` | News, press, pictures, notes, questions, contact | news has none; speaking, art, wish, signal, post |
-| `belgium.html`, `writingcompetitionthemereveal.html` | A proposal, and a look back at the writing competition | canal, writing |
+| `writingcompetitionthemereveal.html` | A look back at the writing competition | writing |
 | **Small print** | | |
 | `privacy.html`, `terms.html`, `refund.html`, `cookies.html`, `disclaimer.html`, `accessibility.html`, `security.html` | Policies | none |
 | `safety.html`, `code-of-conduct.html` | Safety, fair play | crossing |
@@ -575,11 +580,12 @@ rewritten every time and must come out the same unless you changed `tex.py` or `
 The checks drive a real browser with [Playwright](https://playwright.dev) (Node). Nothing else is needed.
 
 ```
-node tools/check/run.js                     everything, under four minutes on four cores
+node tools/check/run.js                     everything, seven to eight minutes on four cores
 node tools/check/run.js heads               titles, FAQ data, shared parts, prices, exam papers (seconds)
 node tools/check/run.js pages               every page: desktop, phone, reduced motion, no JavaScript
 node tools/check/run.js forms               registration and payment, results, verify, records office, the ticket
 node tools/check/run.js study               the Study Hub and the Practice Arena
+node tools/check/run.js belgium             the site with the Embassy (BELGIUM.md, section 7)
 node tools/check/run.js "node tools/check/pages.js 375x812 0/4"      or any command, with the site running beside it
 ```
 

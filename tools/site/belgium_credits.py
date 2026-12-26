@@ -89,8 +89,8 @@ LEDGER = [
   rows=[('Headings', '<a href="https://fontsource.org/fonts/im-fell-dw-pica/about" rel="noopener">IM Fell DW Pica</a>, by Igino Marini'), ('Text', '<a href="https://www.tiro.com/fonts/tiro-devanagari-hindi" rel="noopener">Tiro Devanagari Hindi</a>, by John Hudson and Fiona Ross, the slanted letters by Paul Hanslow, Tiro Typeworks'), ('Licence', 'SIL Open Font License, both of them')],
   size=(1.3, .9), extra='letters', sheets=[]),
  dict(id='emblems', h='Two emblems',
-  p=['The arms belong to the Kingdom of Belgium. We carry them only as long as the Embassy lets us. The drawing we’re using for now comes from Wikimedia Commons, and it will make room for the Embassy’s own.', 'The other emblem is that of Inspire Talent Hub.'],
-  rows=[], size=(1.5, 1.3), extra='emblems', sheets=[]),
+  p=['The arms belong to the Kingdom of Belgium. We carry them only as long as the Embassy lets us. The drawing we’re using for now will make room for the Embassy’s own.', 'The other emblem is that of Inspire Talent Hub.'],
+  rows=[('Drawing', 'From Wikimedia Commons, as far as we know by ' + a('https://commons.wikimedia.org/wiki/User:Sodacan', 'Sodacan') + '. The inks and the paper are ours'), ('Licence', a('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0') + ', and that goes for our version too')], size=(1.5, 1.3), extra='emblems', sheets=[]),
  dict(id='facts', h='And the facts?', p=['{n} of them, each with the people we asked. Where they disagreed we said so, or left it out. If you know better, <a href="mailto:info@inspiretalenthub.in?subject=A%20fact%20to%20check">write to us</a>. We mean that.'], rows=[], size=None, extra='facts', sheets=[]),
 ]
 STAMP = [('nl', 'Terug'), ('fr', 'Rendu'), ('de', 'Zurück'), ('hi', 'वापस')]

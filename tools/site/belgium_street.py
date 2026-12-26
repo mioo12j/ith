@@ -73,7 +73,7 @@ STREET=[
   ['impossible-bouquet','no-bigger-than-your-hand']),
  ('kolkata','stage','Strings and stages','Come in, and bring something that makes a noise.',
   [('Two Nobel prizes','Maurice Maeterlinck of Ghent, who sent two children after a blue bird, won the one for literature in 1911, and Rabindranath Tagore of Kolkata in 1913. In one of his plays a boy waits for a letter from the king.',[t('t-poets',420,331,1)]),
-   ('Sax and sitar','Adolphe Sax of Dinant called his horn after himself, which is one way to be remembered. The sitar keeps a secret: under the strings you play are others that nobody touches, and they hum along.',[t('t-sax',254,420,1.04,-.2),t('t-sitar',420,173,.5,.2)]),
+   ('Sax and sitar','Adolphe Sax of Dinant called his horn after himself, which is one way to be remembered. The sitar keeps a secret: under the strings you play are others that nobody plucks, and they hum along.',[t('t-sax',254,420,1.04,-.2),t('t-sitar',420,173,.5,.2)]),
    ('Two wooden actors','Woltje, a small man on a rod, has a part in every play at the Toone theatre in Brussels. His cousins in Rajasthan have no legs, only a long skirt and one string. They’re the better dancers.',[t('t-woltje',187,420,1.02,-.16),t('t-kathputli',244,420,1.02,.15,'swing')])],
   ['sax-sitar-you']),
 ]

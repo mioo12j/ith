@@ -5,6 +5,7 @@ const root = document.documentElement, q = new URLSearchParams(location.search),
 /* ---- ten knots on one thread ---- */
 const knots = $('.knots'); secs.forEach(s => { const a = el('a', '', undefined, {href: '#' + $('.mark', s)?.id}); a.append(el('span', '', s.dataset.name)); knots.append(a); }); const ties = $$('a', knots);
 
+if (scrollY > innerHeight * .5) $('.hero-t').classList.remove('on');   /* the first words don't wait for the pictures, unless you arrive further down */
 let S = null, lead = false;
 const go = async () => {
   const {Story} = await import('./story.js'), canvas = $('.stage');

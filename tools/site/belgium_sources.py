@@ -218,6 +218,25 @@ FACTS = [
 ]
 
 # the pictures themselves: what the entries of the credits page rest on, besides the libraries they link to
+FACTS.append(('The competitions and their flowers', [
+  ('A painted bouquet often has flowers of different seasons in it. Jan Brueghel’s letters to Cardinal Borromeo say that he painted his from life, and that the good flowers were only out from April to August.',
+   [('Nationalmuseum, Stockholm', 'https://collection.nationalmuseum.se/en/collection/item/18102/'), ('Ambrosiana, Milan', 'https://ambrosiana.it/en/?p=2802')]),
+  ('Striped tulips were the most prized of all. A virus made the stripes, which nobody knew then.',
+   [('National Gallery', 'https://www.nationalgallery.org.uk/exhibitions/past/dutch-flowers/dutch-flower-painting-in-detail'), ('Encyclopaedia Romana', 'https://penelope.uchicago.edu/encyclopaedia_Romana/aconite/broken.html')]),
+  ('In the Arnolfini Portrait of 1434 a round mirror on the wall shows the room again, with two people coming in.',
+   [('National Gallery', 'https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait')]),
+  ('Tapestries from the southern Netherlands with a ground full of small flowers are called mille-fleurs, a thousand flowers.',
+   [('The Met', 'https://www.metmuseum.org/en/essays/european-tapestry-production-and-patronage-1400-1600'), ('LibreTexts', 'https://human.libretexts.org/Bookshelves/Art/Art_History_and_Theory/Art_History_(Boundless)/20%3A_The_Northern_Renaissance/20.06%3A_Textiles_of_the_Northern_Renaissance')]),
+  ('Phulkari means flower work.',
+   [('Textile Research Centre, Leiden', 'https://trc-leiden.nl/trc-needles/regional-traditions/indian-subcontinent/phulkari'), ('Philadelphia Museum of Art', 'https://philamuseum.org/collection/curated/phulkari'), ('Ministry of Textiles, India', 'https://handicrafts.gov.in/crafts/All_Crafts/Craft_Categories/Textile/Embroidery/Phulkari/Phulkariwebpage.html')]),
+  ('The carnation, or clove pink, was put in wine and ale for its spice.',
+   [('University of Washington', 'https://depts.washington.edu/hortlib/keyword/dianthus/'), ('Wikipedia', 'https://www.wikipedia.org/wiki/Carnation')]),
+  ('Daisy comes from day’s eye, because the flower opens in the morning.',
+   [('Etymonline', 'https://www.etymonline.com/word/Daisy'), ('Merriam-Webster', 'https://merriam-webster.com/dictionary/daisy')]),
+  ('The yellow iris of the marshes is the sign of Brussels.',
+   [('Wikipedia', 'https://en.wikipedia.org/wiki/Flag_of_the_Brussels-Capital_Region'), ('VRT', 'https://www.vrt.be/vrtnws/nl/2024/01/18/big-city-waarom-is-de-iris-het-symbool-van-brussel/')]),
+]))
+
 PRINTS = [
  ('Jan Jonston’s plates are not signed; they go back to the workshop of Matthäus Merian.', [('Forum Rare Books', 'https://www.forumrarebooks.com/item/jonston_johannes_matthias_graus_translator__naeukeurige_beschryving_van_de_natuur_der_vier_voetige_dieren_.html?c=RECENT'), ('University of Warsaw Library', 'https://urus.uw.edu.pl/design/31650')]),
  ('The elephant hunt belongs to the Venationes of Stradanus.', [('Cooper Hewitt', 'https://collection.cooperhewitt.org/objects/18392001/people'), ('Smithsonian', 'https://si.edu/object/fight-between-elephants-and-snakes-plate-2-venationes-ferarum-avium-piscium-series:chndm_1952-37-4'), ('Te Papa', 'https://collections.tepapa.govt.nz/object/577012')]),
@@ -239,7 +258,7 @@ OPEN = [
  'What the Qissa-i Sanjan says about milk and sugar: the bowl is told as a story, nothing more.',
  'The official status of the marigold as India’s flower of remembrance: it is disputed, so the pages only say that it stands beside the poppy.',
  'How trains in Belgium announce the stations by language area.',
- 'The exact author of the drawing of the royal arms that is on the pages now (see below).',
+ 'The exact author of the drawing of the royal arms that is on the pages now (see above).',
 ]
 NEVER = [
  'The giants of Ath: UNESCO took the procession off its list in 2022.',

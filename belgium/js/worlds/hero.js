@@ -10,7 +10,7 @@ export default {
   need: [...Kit.need, 'vase', ['vase-z', {same: true, nomip: true}], 'flowers'], turn: 8, turnColor: [.86, .78, .62], turnInk: [.12, .09, .07],
   build(E, S) { this.k = new Kit(E); this.title = this.k.type('title', ['The', 'Curiosity', 'Exchange']); this.t0 = null; },
   lay(S) { const asp = S.asp; if (S.port) { const k = clamp(asp * 1.32, .56, .92), s = 2.05 / PH * k, ts = Math.min((asp * 2 - .13) / 3.62, .30); const f = .1366 + 2.86 * Math.min(.2541 * asp - .01652, .138) + (S.w < 520 ? 152 : 170) / S.h, dy = 1 - 2 * f; return {k, dy, vx: 0, vy: dy - (PH - TOP - 60) * s, ts, tx: -asp + .062, ty: .79 - ts * .78, lead: .88}; }
-    const ts = clamp(asp * .235, .28, .50); return {k: .96, vx: Math.min(asp * .47, .86), vy: -1.17, ts, tx: -asp + .05, ty: .81 - ts * .70, lead: .88}; },
+    const low = S.h < 560, ts = low ? .28 : clamp(asp * .235, .28, .50); return {k: .96, vx: Math.min(asp * .47, .86), vy: -1.17, ts, tx: -asp + .05, ty: (low ? .725 : .81) - ts * .70, lead: .88}; },
   px(L, x, y, z = 0) { const s = 2.05 / PH * L.k; return [L.vx + (x - PW / 2) * s, L.vy + (PH - TOP - y) * s, z]; },
   /* while the text is on the left, the vase stands right of the middle */
   camera(t, S) { const L = this.lay(S), go = step(t, .06, .30), p = S.port, near = step(t, .74, 1.02), r = this.px(L, 735, 650, .2); const x = lerp(0, L.vx - (p ? 0 : S.asp * .30), go), y = lerp(0, p ? -.60 + L.dy : -.16, go), z = Z * lerp(1, p ? 1.12 : 1.06, go); return {eye: [lerp(x, r[0], near) + S.px * .13, lerp(y, r[1], near) + S.py * .08, lerp(z, p ? 1.7 : 1.45, near)], at: [lerp(x, r[0], near) + S.px * .02, lerp(y, r[1], near), 0], fov: FOV, near: .05, far: 14, shadow: {c: [lerp(L.vx * .75, L.vx, go), -.08, -.2], r: 1.8}}; },

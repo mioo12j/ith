@@ -167,7 +167,13 @@ def stamp(p):
         if k in MADE: s=re.sub(r'(<!--be:%s-->).*?(<!--/be:%s-->)'%(k,k),lambda m:m.group(1)+'\n'+MADE[k]()+'\n'+m.group(2),s,count=1,flags=re.S)
     if s!=old and '--check' not in sys.argv: open(f,'w',encoding='utf-8').write(s)
     return s!=old
+def handbook():
+    # the sources again, for docs/BELGIUM.md
+    import belgium_sources as Q
+    f=os.path.join(ROOT,'docs','BELGIUM.md'); old=open(f,encoding='utf-8').read(); s=re.sub(r'(<!--be:sources-->).*?(<!--/be:sources-->)',lambda m:m.group(1)+'\n'+Q.markdown()+m.group(2),old,count=1,flags=re.S)
+    if s!=old and '--check' not in sys.argv: open(f,'w',encoding='utf-8').write(s)
+    return s!=old
 if __name__=='__main__':
-    have=[p for p in PAGES if os.path.exists(os.path.join(DIR,p+'.html'))]; n=[p for p in have if stamp(p)]
+    have=[p for p in PAGES if os.path.exists(os.path.join(DIR,p+'.html'))]; n=[p for p in have if stamp(p)]+(['docs/BELGIUM.md'] if handbook() else [])
     print('%d of %d pages %s%s'%(len(n),len(have),'differ' if '--check' in sys.argv else 'written',': '+', '.join(n) if n else ''))
     if n and '--check' in sys.argv: sys.exit(1)
