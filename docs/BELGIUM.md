@@ -23,7 +23,7 @@ search engines are asked to stay away. Section 3 says how to open it.
 
 | Page | What it is | What comes to life |
 |---|---|---|
-| `belgium/` (`index.html`) | The start page: what the collaboration is, the six competitions, the prizes, all of India on one quilt, how it works, what the two of you offer besides, the questions people ask first | A dyers’ yard. Two printed trees part, a lion and a peacock are pulled apart into their four inks, and behind them six cloths hang to dry, one for each competition: a belfry grows storey by storey, two cranes ask the history quiz, a candle listens while you write, five flowers play Raga Bhupali, a comic waits for its last bubble, a rooster gives you one minute. Then coins, printing blocks, a certificate on a roller, a chain of paper children, rolls of old cloth, six dyes |
+| `belgium/` (`index.html`) | The start page: what the collaboration is, the six competitions, the prizes, all of India on one quilt, how it works, what else Inspire Talent Hub offers, the questions people ask first | A dyers’ yard. Two printed trees part, a lion and a peacock are pulled apart into their four inks, and behind them six cloths hang to dry, one for each competition: a belfry grows storey by storey, two cranes ask the history quiz, a candle listens while you write, five flowers play Raga Bhupali, a comic waits for its last bubble, a rooster gives you one minute. Then coins, printing blocks, a certificate on a roller, a chain of paper children, rolls of old cloth, six dyes |
 | `history.html` | Ten stories that Belgium and India share, as one long scroll. Until December 2026 this was the start page | The bouquet colours itself, the unicorn's fence opens, the page becomes a ship, the triptych unfolds, the peacock opens its fan, the square gets its carpet |
 | `competitions.html` | Fourteen competitions, each with its own flower, and the cart, which is a vase (`#/vase`) | Flowers fly into the vase, the red thread runs from one to the next |
 | `register.html` | Registration, written as a letter | The bird writes with one of his own feathers |
@@ -112,10 +112,12 @@ Every page hangs on a cloth of its own and the weave always shows, so no colour 
 | Turmeric | `#f3b02a` | ink `#1d1822`, headings `#8c1220` | registration, payment, “How it works” |
 | Rani pink | `#cc1f70` | cream | song, the wishes on the collaboration page |
 | Leaf green | `#1f6b43` | cream | stories, comic, what each of the two brings |
-| Saffron | `#f0953f` | ink | speaking |
+| Saffron | `#f7ae40`, deep `#f0953f` | ink, headings indigo | collaboration, speaking |
 | Plum | `#5a2a6e` | cream | credits |
 | Washed indigo | `#b9d5f7` | ink | questions, the certificate |
-| Cotton | `#fdf3dc` | ink, headings indigo | start page, collaboration, history without movement |
+| Cotton | `#fdf3dc` | ink, headings indigo | start page, header, history without movement |
+
+The field guide has a cloth for each house, and the competitions keep to washed tones until that page is made again.
 
 In `css/belgium.css` a page sets its cloth with `--cloth` on the body. `.wv` is one more cloth further down the page (its dye is `--g`), `.hem` puts
 a printed border along its upper edge, `.dkc` says that the cloth is dark: cream words, turmeric buttons. The red thread goes through every page,
@@ -127,7 +129,7 @@ the text of the page.
 
 | Files in `belgium/` | What they do |
 |---|---|
-| `js/story.js`, `js/gl.js`, `js/kit.js`, `js/worlds/*.js` | The scenes: a small WebGL engine, a paper shader, one file for each scene. `yard.js` and `coins.js` belong to the start page, the other ten to `history.html`, and `square.js` also lays the carpet on `confirmed.html` |
+| `js/story.js`, `js/gl.js`, `js/kit.js`, `js/worlds/*.js` | The scenes: a small WebGL engine, a paper shader, one file for each scene. `yard.js` and `coins.js` belong to the start page, `laid.js` is the carpet on `confirmed.html`, the other ten are `history.html` |
 | `js/history.js` | Starts the ten scenes, the pins, “Play the story” |
 | `js/home.js` | Starts the yard and the coins, and runs the six things to try: storeys, quiz, last line, five notes, last bubble, one minute |
 | `js/sewing.js` | The start page below the coins: quilt, printing blocks, certificate, paper children, rolls of cloth, dyes |

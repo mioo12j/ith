@@ -28,7 +28,7 @@ export default {
     /* the sun */
     const d = out(prog(t, -.02, .16)); K.sheet({mesh: K.disc(7), m: M.chain(M.T(p ? .1 : -.35, lerp(-.8, p ? 1.42 : 1.36, d), wall + .06), M.Z(t), M.S(p ? .86 : 1.06)), paper: 'fff0c6', gr: K.gr(1.6), cast: false});
     /* the sea, board behind board */
-    const wide = p ? 5.4 : 10.4, bh = p ? 1.04 : 1.72; SEA.forEach(([z, y, col], i) => { const up = out(prog(t, -.03 + i * .014, .07 + i * .016)), dir = i % 2 ? 1 : -1, x = dir * (.16 * Math.sin(T * .55 + i * 1.9) + (t - .4) * .9), yy = y + .035 * Math.sin(T * .85 + i * 2.3) - (1 - up) * 1.5 - sink * (1.5 + i * .12) * (i > 1 ? 1 : .86) + (p ? -.05 : 0);
+    const wide = p ? 5.4 : 10.4, bh = p ? 1.04 : 1.72; SEA.forEach(([z, y, tone], i) => { const col = p && i === 5 ? '2d5fae' : tone, up = out(prog(t, -.03 + i * .014, .07 + i * .016)), dir = i % 2 ? 1 : -1, x = dir * (.16 * Math.sin(T * .55 + i * 1.9) + (t - .4) * .9), yy = y + .035 * Math.sin(T * .85 + i * 2.3) - (1 - up) * 1.5 - sink * (1.5 + i * .12) * (i > 1 ? 1 : .86) + (p ? -.05 : 0);
       if (sink < 1) K.sheet({mesh: this.strip, m: M.chain(M.T(x, yy + bh * .40, z), M.X(-.05), M.S(wide, bh, 1)), tex: this.boards[i], paper: col, gr: K.gr(2.4, i * .3), rim: .7}); if (i === 5 && p && sink < 1) K.sheet({mesh: this.strip, m: M.chain(M.T(0, yy - bh * .575, z + .034), M.X(-.05), M.S(wide, 6, 1)), paper: col, gr: [wide * .95, 5.7, 0, 0], cast: false}); });
     /* the ship; bells ring, circles of sound run out */
     const s = this.ship(t, S); if (t > .12 && t < .74) K.cut({m: s.m, h: 1, asp: SA, tex: E.tex('ship'), gr: K.gr(1.9), rim: .9});

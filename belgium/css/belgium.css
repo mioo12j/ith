@@ -192,10 +192,11 @@ html:not(.js) .top{position:absolute;top:auto}.top>*{pointer-events:auto}.top.up
   .beat.c.card{top:auto;bottom:4.3rem;padding:1.1rem 1.25rem 1.2rem}.beat.c.end{top:12vh}.beat .row{gap:.9rem 1.1rem}.beat .row .btn{padding-inline:1.15rem;font-size:1.08rem}
   .helm{top:auto;bottom:.55rem;right:.6rem}.hero-t.beat{top:calc(13.66vh + 2.96*var(--fs));bottom:auto}.hero-t .row{margin-top:.95rem}.hero-t .wide{display:none}
   .pin .nm{font-size:1.02rem}.slip{left:1.2rem!important;right:1.2rem;width:auto;top:auto!important;bottom:4.2rem}
+  html:not(.flat) .story [data-world=voyage] .beat.hi{color:var(--cream);--hc:var(--cream)}html:not(.flat) .story [data-world=leaps] .beat:not(.card) .tale{color:inherit}
   .flat .w,.flat .w:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.flat .w>.still,.flat .w:nth-of-type(even)>.still{grid-row:auto;grid-column:1;position:static}.flat .w>*,.flat .w:nth-of-type(even)>*{grid-column:1}
   .foot .in{grid-template-columns:1fr 1fr}.foot .in>:first-child{grid-column:1/-1}
 }
-@media(max-width:520px){.hero-t .row,.beat.end .row{flex-wrap:nowrap;gap:.7rem}.beat .hero-t .btn,.beat .row .btn{padding-inline:.95rem;font-size:1.02rem}.hero-t .lnk{font-size:1.02rem}.fold .sm ul{grid-template-columns:1fr}.foot .in{grid-template-columns:1fr}.vase-b span:not(.vh){display:none}}
+@media(max-width:520px){.hero-t .row,.beat.end .row{flex-wrap:nowrap;gap:.7rem}.beat .hero-t .btn,.beat .row .btn{padding-inline:.95rem;font-size:1.02rem}.hero-t .lnk{font-size:1.02rem}.foot .in{grid-template-columns:1fr}.vase-b span:not(.vh){display:none}}
 /* fingers: on a phone or a tablet nothing you can press is lower than 44 pixels */
 @media(max-width:819px),(pointer:coarse){.vase-b,.menu-b{min-height:44px;padding-inline:.45rem}.btn{min-height:46px}.lnk{padding-block:.66em}.foot li a,.foot .fine a{display:inline-block;padding-block:.52rem}.foot .fine{row-gap:0}.foot .fine a{padding-block:.66rem}.flat .notes .pin button{min-height:44px}.fold a,.fold button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
