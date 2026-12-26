@@ -63,7 +63,7 @@ export default {
       K.solid({mesh: this.cup, m: A, tint: [mix('5e3823', 'b9862f'), .92], sec: 'ecd08a', pat: [3, 16, BAND, k], ink: '2a1a10', lines: [30, 76], edge: .24, size: 1});
       const op = ease(prog(t, .435, .52)); if (op < 1) K.solid({mesh: this.lid, m: M.chain(Bm, M.T(op * 2.6, .665 + op * 1.5 + .5 * Math.sin(Math.PI * op), 0), M.Z(-op * 2.2), M.Y(c.ry)), tint: ['5e3823', .93], sec: 'f3e2c0', pat: [2, 2.6, 0, .9], lines: [22, 60], edge: .30, size: 1});
       const d = DROPS.map(([x, y], i) => { const a = .722 + i * .034; return [x, y, prog(t, a, a + .12), t > a ? 1 - prog(t, a + .035, a + .115) : 0]; }), idle = .10 + .16 * step(t, .56, .66) * (1 - step(t, .82, .9));
-      K.pool({mesh: this.round, m: M.chain(Bm, M.T(0, MILK, 0), M.S(.965, 1, .965)), d, idle: k * idle, time: T, night: ease(prog(t, .855, .965)) * 1.45, scl: 1});
+      K.pool({mesh: this.round, m: M.chain(Bm, M.T(0, MILK, 0), M.S(.965, 1, .965)), d, idle: k * idle, time: T, night: ease(prog(t, .872, .968)) * 1.45, scl: 1});
       /* sugar */
       for (let i = 0; i < 3; i++) { const di = i, a = .684 + i * .034, b = a + .040, u = prog(t, a, b); if (t < a - .03 || u >= 1 || t < .672) continue; const from = S.beak || this.anchor('pour', S, t), to = M.pt(Bm, [DROPS[di][0], MILK - .05, DROPS[di][1]]).slice(0, 3), q = [lerp(from[0], to[0], u), lerp(from[1], to[1], u * u), lerp(from[2], to[2], u)]; K.solid({mesh: this.cube, m: M.chain(M.T(...q), M.X(.5 + i + u * 5), M.Y(.7 + i * 2 + u * 4), M.S(.092 * s)), paper: 'fffaf0', pat: [-4, 0, 0, 1], edge: .002, size: .3}); } }
     bird();

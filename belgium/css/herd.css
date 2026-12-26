@@ -13,7 +13,7 @@
 .cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.sc .cord2{left:-50vw;top:calc(-1*var(--cyp,60vh));width:100vw;height:var(--sth,100vh)}
 
 /* the words stand in the sky */
-.herdp .beat.c{position:absolute;top:max(5.4rem,11.5vh);left:50%;width:min(88vw,40rem);translate:-50% 0;z-index:3}
+.herdp .beat.c{position:absolute;top:max(5.4rem,11.5vh);left:50%;width:min(88vw,47rem);translate:-50% 0;z-index:3}.live .herdp .beat.c>p{max-width:40rem;margin-inline:auto}
 .herdp .beat h2{font-size:clamp(1.9rem,3.1vw,3rem);margin-bottom:.28em}.herdp .beat p{font-size:clamp(1.06rem,1.32vw,1.26rem);line-height:1.42}
 .herdp .beat.ht{top:max(5.8rem,14vh);width:min(94vw,66rem)}.herdp .ht h1{font-size:clamp(3rem,7.3vw,6.8rem);line-height:.96;margin-bottom:.2em}.herdp .ht .lede{width:min(100%,41rem);margin-inline:auto;font-size:clamp(1.12rem,1.5vw,1.4rem)}
 .beat .go{display:inline-flex;flex-direction:column;align-items:center;margin-top:1rem}.beat .go::after{content:"";width:2px;height:2.6rem;margin-top:.5rem;background:repeating-linear-gradient(var(--red) 0 6px,#7c1d16 6px 8px);transform-origin:50% 0;animation:pull 2.4s ease-in-out infinite}@keyframes pull{50%{transform:scaleY(1.45)}}
