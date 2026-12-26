@@ -54,7 +54,8 @@ html:not(.go) .wash{position:relative}
 .go .pc.hung{visibility:hidden}.air{position:absolute;left:0;top:0;height:auto;max-width:none;z-index:8;pointer-events:none;will-change:transform}
 
 /* the samples, the things we drew, the letters, the emblems */
-.samples .sw{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:auto;rotate:var(--r);filter:drop-shadow(0 1px 1px rgba(66,42,18,.4)) drop-shadow(0 7px 8px rgba(66,42,18,.3))}
+:is(.samples,.cloths) .sw{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:auto;rotate:var(--r);filter:drop-shadow(0 1px 1px rgba(66,42,18,.4)) drop-shadow(0 7px 8px rgba(66,42,18,.3))}
+.cloths .sw{transition:transform .45s cubic-bezier(.3,1.7,.5,1),opacity .3s}.cloths .sw img{display:block;width:100%;height:auto}.cloths .sw:is(:hover,.up){transform:translateY(-.5rem) scale(1.14);z-index:3}.cloths:has(.up) .sw:not(.up){opacity:.42}#cloths dd a{transition:color .2s,background .2s}#cloths dd a.up{background:#f3b02a;color:#1d1822}
 .ours .gr{position:absolute;left:-2%;right:-2%;bottom:14%;height:2px;background:var(--ink);opacity:.55;border-radius:2px}
 .ours .our{position:absolute;left:calc(var(--x)*1%);bottom:calc(var(--b)*1%);width:calc(var(--w)*1%);height:auto;transform-origin:50% 100%;filter:drop-shadow(0 2px 2px rgba(66,42,18,.3));transition:transform .5s cubic-bezier(.3,1.9,.5,1)}.ours .our:hover{transform:rotate(-3deg) translateY(-.4rem)}
 .letters{font-family:var(--head);display:flex;flex-direction:column;justify-content:center;gap:.6rem;aspect-ratio:auto;min-height:20rem;padding-left:1rem}
@@ -109,7 +110,7 @@ html:not(.go) .wash{position:relative}
 }
 @media(max-width:599px){
   .pile{aspect-ratio:var(--B);margin-right:calc(-1*var(--pad) + .7rem);margin-left:1rem}.letters,.emblems{aspect-ratio:auto}.letters{margin-left:3.7rem}.f1{font-size:3.3rem}
-  .pl,.samples .sw{left:calc(var(--X)*1%);top:calc(var(--Y)*1%);width:calc(var(--W)*1%)}.pg,.pw,.samples .sw{rotate:var(--R)}
+  .pl,:is(.samples,.cloths) .sw{left:calc(var(--X)*1%);top:calc(var(--Y)*1%);width:calc(var(--W)*1%)}.pg,.pw,:is(.samples,.cloths) .sw{rotate:var(--R)}
   .en .back{gap:1.1rem}.stp{font-size:2rem}.stp.out{font-size:1.34rem;letter-spacing:.05em;padding-inline:.7rem}.stp:lang(hi){font-size:2.2rem}
 }
 @media(prefers-reduced-motion:reduce){.slipc.in{animation:none}}

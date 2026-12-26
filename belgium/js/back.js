@@ -23,6 +23,10 @@ look.addEventListener('click', e => { if (!e.target.closest('.card') || e.target
 if (live) look.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || busy) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; big.style.setProperty('--ry', `${(x * 9).toFixed(2)}deg`); big.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`); big.style.setProperty('--mx', `${(x * 26).toFixed(1)}px`); big.style.setProperty('--my', `${(y * 20).toFixed(1)}px`); });
 $$('.pl .hit').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; const pl = a.parentNode; if (window.back) window.back.home(pl); if (pick(pl)) e.preventDefault(); }));
 
+/* in the swatch book a name lifts its cloth, and a cloth lights up its name */
+const same = e => $$(`#cloths [data-c="${e.dataset.c}"]`), lift = (e, up) => same(e).forEach(x => x.classList.toggle('up', up));
+$$('#cloths [data-c]').forEach(e => { for (const n of ['pointerenter', 'focus']) e.addEventListener(n, () => lift(e, true)); for (const n of ['pointerleave', 'blur']) e.addEventListener(n, () => lift(e, false)); });
+
 /* ---- the washing line ---- */
 const wash = $('.wash'); if (!live) wash.prepend(el('img', 'asleep', null, {src: 'art/home/wash.webp', alt: '', width: 1700, height: 336})); else {
   root.classList.add('go'); const cv = $('canvas', wash), x = cv.getContext('2d'), tag = $('.tag', wash), num = $('b', tag), word = $('span', tag), head = $('.top'), op = $('.op'), free = [], air = new Set();
@@ -36,7 +40,7 @@ const wash = $('.wash'); if (!live) wash.prepend(el('img', 'asleep', null, {src:
   /* a cut-out as it hangs, with its shadow. q: pixels of the picture per pixel of the sheet */
   const hang = (p, im, box, q) => { const [, , w, h, px, py, rest, l, r, dn, up] = p.g, m = 14 * q, c = document.createElement('canvas'); c.width = Math.ceil((l + r) * q + 2 * m); c.height = Math.ceil((dn + up) * q + 2 * m); const o = c.getContext('2d'); o.shadowColor = 'rgba(62,38,14,.40)'; o.shadowBlur = 6 * q; o.shadowOffsetX = 2.4 * q; o.shadowOffsetY = 5 * q; o.imageSmoothingQuality = 'high'; o.translate(m + l * q, m + up * q); o.rotate(rest); o.drawImage(im, ...box, -px * w * q, -py * h * q, w * q, h * q); p.sp = {c, q, x: m + l * q, y: m + up * q}; };
   const ropeY = X => { const q = X / W; let y = lerp(LH * .135, W < 700 ? 44 : 58, k) + lerp(LH * .06, 9, k) * 4 * q * (1 - q) + drop - gone * 260; for (const j of jumps) { const a = t - j.t; y -= j.a * Math.exp(-3.4 * a) * Math.sin(17 * a) * Math.exp(-(((X - j.x) / 170) ** 2)); } return y; };
-  const home = p => { if (p.s === 'home') return; p.s = 'home'; p.e.classList.remove('hung'); left--; num.textContent = left || '41'; if (!left) word.textContent = 'all home'; if (A.every(q => q.en !== p.en || q.s === 'home')) { const s = $('.stp time', p.en); if (s) s.textContent = day; p.en.classList.add('done'); } };
+  const home = p => { if (p.s === 'home') return; p.s = 'home'; p.e.classList.remove('hung'); left--; num.textContent = left || A.length; if (!left) word.textContent = 'all home'; if (A.every(q => q.en !== p.en || q.s === 'home')) { const s = $('.stp time', p.en); if (s) s.textContent = day; p.en.classList.add('done'); } };
   const letGo = (p, hop) => { free.push({x: R0 - p.px, y: 0, v: hop ? -190 : 0, a: 0, w: hop ? (p.i % 2 ? 9 : -9) : 0}); if (hop) jumps = [...jumps.filter(j => t - j.t < 1.6), {x: p.px, t, a: 13 * S + 3}]; };
   /* down it sails: up from the peg, over in a bow, a little tumbling, and into the hole from above. All in page coordinates */
   const sail = p => {
