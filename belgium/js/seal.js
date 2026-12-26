@@ -4,8 +4,8 @@ import {$, $$, calm, el, say} from './site.js'; import {basket} from './basket.j
 import {envelope} from './envelope.js'; import {rope, measured, flow, Thread} from './thread.js'; import {Guide} from './guide.js';
 const v = basket.letter.get() || {}, L = basket.items, q = basket.price, school = basket.mode === 'school', clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, wait = ms => new Promise(k => setTimeout(k, ms));
 const need = ['name', 'school', 'city', 'email', 'phone', school ? 'grades' : 'grade', ...(school && !v.same ? ['tname', 'temail', 'tphone'] : [])];
-const nil = (h, p, b, to) => { const n = $('#nil'); n.hidden = false; $('#seal').hidden = true; $('h1', n).textContent = h; $('p', n).textContent = p; const a = $('a', n); a.textContent = b; a.href = to; };
-if (!L.length) nil('There’s nothing to seal yet.', 'Your vase is empty. Pick a flower, write your letter, and then the envelope will be lying here.', 'Pick a flower', 'competitions');
+const nil = (h, p, b, to) => { const n = $('#nil'), a = $('a', n); n.hidden = false; $('#seal').hidden = true; if (!h) return; $('h1', n).textContent = h; $('p', n).textContent = p; a.textContent = b; a.href = to; };
+if (!L.length) nil();
 else if (L.some(i => !fits(i.c, i.n))) nil('One of the teams doesn’t come out even.', 'Have another look at the numbers in your vase, and then come back.', 'Back to the vase', 'competitions#/vase');
 else if (need.some(k => !v[k])) nil('There’s no letter in it yet.', 'The flowers are ready. Now they need to know who’s sending them.', 'Write the letter', 'register');
 else page();

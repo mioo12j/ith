@@ -1,14 +1,16 @@
 // The checks. They need Playwright (npm i -g playwright, or have it on NODE_PATH); the site itself needs nothing.
 //
-//   node tools/check/run.js                    everything, as many at a time as there are cores (four: under four minutes)
-//   node tools/check/run.js pages              one group, or several: heads, pages, forms, study
+//   node tools/check/run.js                    everything, as many at a time as there are cores (four: about eight minutes)
+//   node tools/check/run.js pages              one group, or several: heads, pages, forms, study, belgium
 //   node tools/check/run.js "node ..." "..."   any commands
 //   node tools/check/run.js serve              nothing but the site, until you press Ctrl+C
 //
 // The site is served on http://localhost:8099 while they run, the way Cloudflare Pages serves it.
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process'), R = path.join(__dirname, '..', '..');
 const parts = (size, mode = '') => [0, 1, 2, 3].map(i => `node tools/check/pages.js ${size} ${i}/4 ${mode}`.trim());
+const share = (size, K, mode = '') => Array.from({ length: K }, (_, i) => `node tools/check/belgium.js ${size} ${i}/${K} ${mode}`.trim());
 const GROUPS = {   // the long ones first, so that nobody waits for them at the end
+  belgium: [...share('1280x720', 5), ...share('390x844', 5), ...share('820x1180', 3, 'calm'), ...share('360x640', 3, 'flat'), ...share('1440x900', 2, 'nojs'), ...['walk', 'pay', 'school', 'trouble', 'quiet', 'server'].map(x => 'node tools/check/exchange.js ' + x), 'python3 tools/check/belgium_files.py', 'python3 tools/site/belgium.py --check'],
   study: ['node tools/check/arena.js', "node tools/check/study.js 'routes|turning|tools|cards|match|home'", "node tools/check/study.js 'test|paper|offline|plain|phone'"],
   forms: ['tickets', 'results', 'ticket'].map(x => `node tools/check/${x}.js`),
   pages: [...parts('1440x900'), ...parts('375x812'), ...parts('375x812', 'calm'), ...parts('1440x900', 'nojs'), 'node tools/check/home.js 390x844', 'node tools/check/home.js 1440x900', ...['390x844 0/2', '390x844 1/2', '1440x900 0/2', '1440x900 1/2'].map(x => 'node tools/check/jumps.js ' + x)],

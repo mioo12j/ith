@@ -30,3 +30,11 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /assets/fonts/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# The Belgian edition (the folder belgium/): its engravings stay out of image search,
+# and browsers may keep them for a day, its typefaces for a week.
+/belgium/art/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/belgium/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

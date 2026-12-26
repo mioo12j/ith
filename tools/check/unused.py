@@ -15,7 +15,7 @@ CODE, TEXT = ('.js', '.mjs', '.css', '.html', '.json'), ('.html', '.css', '.js',
 # not loaded by a page and not meant to be: tools, documents, server files, licences, pictures other sites ask for
 KEEP = re.compile(r'^(tools/|docs/|functions/|\.|_|README|robots\.txt|sitemap\.xml|llms\.txt|data/coverage/|assets/og-cover\.jpg|assets/og/|.*OFL.*\.txt$)')
 aside = {f for f in files if KEEP.match(f)}
-live = {f for f in files if re.fullmatch(r'[^/]+\.html|manifest\.webmanifest', f)}
+live = {f for f in files if re.fullmatch(r'(belgium/)?[^/]+\.html|manifest\.webmanifest', f)}
 rest, todo = files - aside - live, sorted(live) + ['_headers']
 words, folders, bare = set(), set(), set()
 
@@ -32,9 +32,11 @@ while todo:
             if q.endswith('/') and f.endswith('.js'): folders.add(q.lstrip('/'))
             if '/' not in q: bare.add(q)
             use(q.lstrip('/')); use(P.normpath(P.join(P.dirname(f), q)))
+        if f.endswith('.js'):   # `./worlds/${name}.js`: the folder is in the script, the names are somewhere in the pages
+            for q in re.findall(r'([\w./\-]*/)[\w\-]*\$\{', s): folders |= {P.normpath(P.join(d, q)) + '/' for d in (P.dirname(f), P.dirname(P.dirname(f)))}
     for g in sorted(rest):
         b = P.basename(g); d = P.dirname(g) + '/'
-        if g.endswith(CODE): hit = b in bare and d in folders
+        if g.endswith(CODE): hit = (b in bare or b.rsplit('.', 1)[0] in words) and d in folders
         else: hit = b in words or b.rsplit('.', 1)[0] in words or d in folders
         if hit: use(g)
 

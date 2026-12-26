@@ -76,6 +76,8 @@
 .said{display:grid;gap:.75rem}.said div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.2rem 1.2rem;align-items:baseline}.said dt{color:var(--soft)}.said dd{font:italic 400 1.34rem/1.25 var(--fell);color:#1b3f6b;overflow-wrap:anywhere}
 .steps .row{margin-top:1.3rem}.oops{color:var(--red);margin-top:.9rem;font-size:1.12rem}.steps .tick{margin-top:.2rem}.fineprint{margin-top:1.2rem;color:var(--soft);font-size:1.05rem;max-width:32em}
 .nil{min-height:78vh;display:grid;align-content:center;justify-items:start;gap:1.2rem;padding-top:7rem;max-width:44rem}
+/* without scripts nothing can have been chosen, written or sent, and the page says so */
+body:has(.nojs) .nil[hidden]{display:grid!important}body:has(.nojs) :is(#desk,#seal,#kept){display:none}
 .reh{border:0;padding:0;width:min(100% - 2rem,34rem);background:none;color:var(--ink);overflow:visible;filter:drop-shadow(0 20px 30px rgba(38,27,16,.45))}.reh::backdrop{background:rgba(38,27,16,.55)}.reh>div{background:var(--tile) var(--grain),#fff6e2;background-blend-mode:multiply;clip-path:var(--deckle);padding:2.2rem 2.2rem 2rem}.reh h2{font-size:2.3rem;margin-bottom:.4em}.reh p+p{margin-top:.7em}.reh .row{margin-top:1.4rem}.reh[open]{animation:drop .5s var(--e)}@keyframes drop{from{transform:translateY(-40px) rotate(-3deg);opacity:0}}
 
 /* ---- the reply ---- */
@@ -104,9 +106,10 @@
 @media(max-width:819px),(max-aspect-ratio:82/100){.above .say{top:max(5.4rem,9vh);translate:0 0;width:auto;right:var(--pad)}.above h1{font-size:clamp(2.2rem,9.4vw,3.6rem);margin-bottom:.25em}.above .lede{font-size:1.14rem}.above .row{margin-top:1rem}.above::before,.strewn{right:auto;left:50%;top:auto;bottom:6%;width:104vw;translate:-50% 0}}
 @media(max-width:640px){
   .paid div{grid-template-columns:minmax(0,1fr)}.row-s{--sw:5rem!important}.row-s[data-n="8"],.row-s[data-n="9"],.row-s[data-n^="1"]:not([data-n="1"]){--sw:3.700rem!important}.row-s .mark-p{left:1.4rem;width:14rem}.reply .inked{position:relative;right:auto;top:auto;display:inline-block;margin:0 0 1.2rem 1.4rem!important;order:-1}.roll .sheet{margin:0 .7rem}
-  .letter p,.letter .ln2{font-size:1.36rem;line-height:2.86}.letter .pk-l{line-height:1.5}.f{width:calc(100% - .45em);margin:0}.f.sh{width:min(var(--w,9em),100%);margin-right:.2em}.f label,.f .bad{white-space:normal;width:max-content;max-width:100%}.letter .bye{line-height:1.4}.quill{width:2.2rem}.letter .d8{margin-bottom:.3rem}.said div{grid-template-columns:minmax(0,1fr)}.peg{width:1rem;height:3.7rem;top:-1.55rem}
+  .letter p,.letter .ln2{font-size:1.36rem;line-height:2.86}.letter .pk-l{line-height:1.5}.f{width:calc(100% - .45em);margin:0}.f.sh{width:min(var(--w,9em),100%);margin-right:.2em}.f label,.f .bad{white-space:normal;width:max-content;max-width:100%}.f input,.f select{height:2.06em;margin-top:-.44em;padding-top:.56em}.letter .bye{line-height:1.4}.quill{width:2.2rem}.letter .d8{margin-bottom:.3rem}.said div{grid-template-columns:minmax(0,1fr)}.peg{width:1rem;height:3.7rem;top:-1.55rem}
   .radios{font-size:1.18rem}.radios legend{float:none;width:100%}.letter .end .btn{width:100%}
 }
 @media(max-height:560px) and (max-width:1023px){.env-w{position:relative}}
+@media(max-width:819px),(pointer:coarse){.steps p>a:only-child{display:inline-block;padding-block:.62rem}}
 @media(prefers-reduced-motion:reduce){.sway,.folding{animation:none}}
 @media print{.postp{background:#fff}.above,.pr,.wait2,.rod{display:none!important}.below{padding:0}.roll{filter:none;width:100%}.js .roll .sheet{display:block;background:none;margin:0}.reply p,.reply li{font-size:11pt;line-height:1.4}.reply>*{margin-inline:0}.reply>:first-child{margin-top:0}.reply h2{font-size:24pt;margin:.1em 0 .3em}.reply h3{margin-top:.9em}.row-s{--sw:2.1cm!important}.knot{break-inside:avoid}.reply .bye{margin-top:.8em;break-after:avoid}.reply .sg{font-size:17pt;margin-bottom:0;break-inside:avoid}.stmp{width:2.2cm;bottom:0;right:.4cm}.reply .inked{top:auto;right:3.5cm;bottom:.3cm;font-size:14pt}}

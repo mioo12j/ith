@@ -31,6 +31,7 @@ for n, s in pages.items():
 text = '\n'.join(list(pages.values()) + [read(f) for f in glob.glob(B + '/js/**/*.js', recursive=True) + glob.glob(B + '/css/*.css')]); idle = []
 for f in glob.glob(B + '/**/*', recursive=True):
     r = os.path.relpath(f, B); stem = os.path.splitext(os.path.basename(f))[0]
+    if re.fullmatch(r'art/cloth/[cm]\d+\.webp', r): continue   # the ten bands of the tapestry, wide and narrow: tell.js counts them
     if os.path.isfile(f) and not f.endswith('.html') and not re.search(r'(?<![\w-])' + re.escape(stem) + r'(?![\w-])', text): idle.append(r)
 if idle: print('Nothing mentions:', ', '.join(sorted(idle)))
 print('\n'.join(bad) if bad else f'ok   {len(pages)} Belgian pages: links, anchors, ids and pictures')

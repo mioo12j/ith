@@ -21,18 +21,19 @@ def main():
     changed = {l[3:] for l in git('status', '--porcelain').splitlines()}
     today = datetime.date.today().isoformat()
     rows, seen = [], set()
-    for f in sorted(ROOT.glob('*.html'), key=lambda f: (FIRST.index(f.name) if f.name in FIRST else 99, f.name.lower())):
-        s = f.read_text(encoding='utf-8')
+    belgium = [f for f in sorted((ROOT / 'belgium').glob('*.html')) if f.name[0] != '_']   # all noindex while it's a proposal, so they appear by themselves once it's open
+    for f in sorted(ROOT.glob('*.html'), key=lambda f: (FIRST.index(f.name) if f.name in FIRST else 99, f.name.lower())) + belgium:
+        s, name = f.read_text(encoding='utf-8'), str(f.relative_to(ROOT))
         robots = re.search(r'<meta name="robots" content="([^"]*)"', s)
         if robots and 'noindex' in robots.group(1):
             continue
         canon = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         if not canon:
-            raise SystemExit(f'{f.name}: no canonical link')
+            raise SystemExit(f'{name}: no canonical link')
         if canon.group(1) in seen:
             continue
         seen.add(canon.group(1))
-        date = today if f.name in changed else (git('log', '-1', '--format=%cs', '--', f.name) or today)
+        date = today if name in changed else (git('log', '-1', '--format=%cs', '--', name) or today)
         rows.append(f'  <url><loc>{canon.group(1)}</loc><lastmod>{date}</lastmod></url>')
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n', encoding='utf-8')
     print(len(rows), 'addresses')
