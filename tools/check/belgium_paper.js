@@ -2,9 +2,9 @@
 // and checks that the page is back where you were afterwards. An embassy prints things, and a page that scrolls through scenes can easily turn into fifty empty sheets.
 const { chromium } = require('playwright');
 const U = 'http://localhost:8099/belgium/', arg = process.argv[2] || '', [k, K] = /^\d+\/\d+$/.test(arg) ? arg.split('/').map(Number) : [0, 1], only = K === 1 && !/^\d/.test(arg) ? arg : '';
-const SHEETS = { index: [4, 8], history: [4, 6], collaboration: [3, 3], competitions: [4, 6], 'field-guide': [5, 7], stories: [10, 10], rules: [1, 1], questions: [2, 2], credits: [5, 7], confirmed: [1, 1] };
+const SHEETS = { index: [4, 8], history: [4, 6], collaboration: [3, 3], competitions: [4, 6], 'field-guide': [4, 6], stories: [10, 10], rules: [1, 1], questions: [2, 2], credits: [5, 7], confirmed: [1, 1] };
 /* left out on purpose: what only makes sense on a screen */
-const SCREEN = '.row,.btn,.lnk,.go,.hint,.act,.last,.skip,.nojs,[hidden]:not(.pin>div),nosc' + 'ript,script,dialog,.vh,button,.snap,[role=status],[aria-hidden=true],.live-only,.tag,.map,.bye,.urn,.chp .first,.askp .all,.boards,.above,.wait2,.inked,.loom,.ten,.tb,.hang,.pin p:has(>a:only-child)';
+const SCREEN = '.row,.btn,.lnk,.go,.hint,.act,.last,.skip,.nojs,[hidden]:not(.pin>div),nosc' + 'ript,script,dialog,.vh,button,.snap,[role=status],[aria-hidden=true],.live-only,.tag,.map,.bye,.urn,.chp .first,.askp .all,.boards,.above,.wait2,.inked,.loom,.ten,.tb,.hang,.pin p:has(>a:only-child),.home .cert .back,.home .say h3+p:not(.topic):not(.couplet),.home .sky.end,.home .pick,.home .nm,.home [data-st=music] .b,.home :is([data-st=poetry],[data-st=speaking]) small,.home .asked .lede';
 const letter = { name: 'Asha Example', grade: 'Class 8', grades: '', school: 'Example Public School', city: 'Raipur, Chhattisgarh', email: 'parent@example.com', phone: '98765 43210', tname: '', temail: '', tphone: '', same: false };
 const posted = { at: Date.now(), mode: 'me', letter, items: [{ id: 'day-one', n: 2 }], price: { sub: 1000, heads: 2, school: 0, cut: 0, total: 1000 }, trial: true };
 (async () => {

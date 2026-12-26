@@ -65,7 +65,9 @@ prizes.addEventListener('click', e => { if (!S || S.cur !== 1 || e.target.closes
 function hush() { window.hushTimer && window.hushTimer(); }
 
 /* on paper: the still version */
-let was = null; addEventListener('beforeprint', () => { was = root.className; root.classList.remove('live', 'dark'); root.classList.add('flat'); $$('.still,.after img').forEach(i => { i.loading = 'eager'; }); }); addEventListener('afterprint', () => { if (was !== null) root.className = was; was = null; });
+const asked = $$('.qs details'); let was = null, opened = [];
+addEventListener('beforeprint', () => { was = root.className; opened = asked.map(q => q.open); asked.forEach(q => { q.removeAttribute('name'); q.open = true; }); root.classList.remove('live', 'dark'); root.classList.add('flat'); $$('.still,.after img').forEach(i => { i.loading = 'eager'; }); }); 
+addEventListener('afterprint', () => { if (was !== null) root.className = was; was = null; asked.forEach((q, i) => { q.open = !!opened[i]; q.setAttribute('name', 'ask'); }); });
 
 window.exchange = {S: null, plain};
 if (flat()) root.classList.add('ready'); else go().catch(e => { console.warn(e); plain(); });

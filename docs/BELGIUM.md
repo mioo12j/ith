@@ -168,7 +168,7 @@ were made by hand, one by one, and aren't covered by this.
 | A graphics card, or WebGL gives up on the way | The start page and the history page turn into illustrated articles at the same place. Too slow for the scenes: the same. `?move` insists on the scenes, `?plain` on the article |
 | Movement (the visitor's own setting) | No scroll scenes, no flying, everything readable at once |
 | Scripts | Every story, rule, fact and competition can be read, and whatever couldn’t work is left out. Registering needs scripts, and the page says so |
-| A screen | Every page has a layout for A4: the ten stories on five sheets, the fourteen briefs with their marks on five, the collaboration on three |
+| A screen | Every page has a layout for A4: the start page on five sheets with all seven answers opened, the field guide on four, the ten stories on five, the fourteen briefs with their marks on five, the collaboration on three |
 | The internet, in the middle of paying | The letter stays written and the vase stays full; the page says what happened and that nothing was charged |
 
 ## 7. Checks
