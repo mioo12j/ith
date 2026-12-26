@@ -145,7 +145,7 @@ function start(E) {
   let bird = null; new Guide({size: innerWidth < 700 ? 74 : Math.round(cl(CW * .23, 66, 118))}).start().then(g => { bird = g; g.hop(X0 + CW * 1.4, -120); g.c.addEventListener('webglcontextlost', () => { bird = null; }); }).catch(() => {});
 
   const frame = now => {
-    requestAnimationFrame(frame); const dt = Math.min(.05, (now - old) / 1000 || .016); old = now; const L = loom.getBoundingClientRect(), y = scrollY;
+    requestAnimationFrame(frame); const dt = Math.min(.05, (now - old) / 1000 || .016); old = now; const L = loom.getBoundingClientRect(), y = scrollY; if (!L.width) return;   /* no loom on paper */
     if (L.bottom < -60 || L.top > innerHeight + 60) { if (bird) { if (bird.p[1] > -100) { bird.aim(innerWidth * .7, -160); bird.tick(dt); } else bird.c.style.visibility = 'hidden'; } return; }
     if (bird) bird.c.style.visibility = '';
     /* which picture, and how far */

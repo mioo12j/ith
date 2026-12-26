@@ -88,6 +88,9 @@ if (!calm) {
   if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, {passive: true});
   t = goal = cl(-H.getBoundingClientRect().top / Math.max(1, H.offsetHeight - innerHeight)) * LAST; requestAnimationFrame(frame);
   new Guide({size: port ? 64 : 104}).start().then(g => { bird = g; g.hop(innerWidth * .9, -120); g.c.style.zIndex = 5; }).catch(() => {});
+  /* on paper: the last picture, the words under it, and the years as a list */
+  addEventListener('beforeprint', () => { live = false; root.classList.remove('live'); years.trk.style.transform = ''; $$('.yrs .ob').forEach(o => { o.style.transform = ''; }); });
+  addEventListener('afterprint', () => { live = true; root.classList.add('live'); all(); });
   /* somebody tabbing through the years should see them */
   years.li.forEach((l, i) => l.addEventListener('focusin', () => scrollTo({top: years.box.offsetTop + cl((years.N[i][0] - innerWidth / 2) / years.len) * (years.box.offsetHeight - innerHeight)})));
 }

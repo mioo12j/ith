@@ -16,9 +16,9 @@ export class Vase {
     return got; }
   img(id) { const f = this.at.get(id); return f && f.img; }
 }
-/* a flower flies from where it grew into the vase */
-export const fly = (from, vase, id, done) => { const to = vase.img(id); if (calm || !from || !to || !from.animate) { done && done(); return; } const a = from.getBoundingClientRect(), v = vase.e.getBoundingClientRect(); if (!a.width || !v.width) { done && done(); return; } to.style.visibility = 'hidden';
+/* a flower flies from where it grew into the vase, and if the vase is still coming up from below, to where it will stand */
+export const fly = (from, vase, id, done) => { const to = vase.img(id); if (calm || !from || !to || !from.animate) { done && done(); return; } const a = from.getBoundingClientRect(), v = vase.e.getBoundingClientRect(), c = vase.e.closest('.crn'), low = c ? c.getBoundingClientRect().top - c.offsetTop : 0; if (!a.width || !v.width) { done && done(); return; } to.style.visibility = 'hidden';
   const g = from.cloneNode(true); g.removeAttribute('id'); g.className = 'flying'; g.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;z-index:40;pointer-events:none;transform-origin:50% 90%`; document.body.append(g);
-  const w = parseFloat(to.style.width) / 100 * v.width, k = w / a.width, cx = v.left + v.width / 2, cy = v.bottom - v.width * .56, x = cx - (a.left + a.width / 2), y = cy - (a.top + a.height * .9), ang = to.style.getPropertyValue('--a');
+  const w = parseFloat(to.style.width) / 100 * v.width, k = w / a.width, cx = v.left + v.width / 2, cy = v.bottom - low - v.width * .56, x = cx - (a.left + a.width / 2), y = cy - (a.top + a.height * .9), ang = to.style.getPropertyValue('--a');
   const K = []; for (let i = 0; i <= 18; i++) { const t = i / 18, e = t * t * (3 - 2 * t), s = 1 + (k - 1) * Math.pow(t, 1.3) + .10 * Math.sin(Math.PI * t) * (1 - t), h = -Math.sin(Math.PI * t) * Math.min(230, innerHeight * .26); K.push({transform: `translate(${(x * e).toFixed(1)}px,${(y * e + h).toFixed(1)}px) rotate(calc(${ang} * ${e.toFixed(3)} + ${(Math.sin(t * Math.PI * 2) * 13).toFixed(1)}deg)) scale(${s.toFixed(3)})`, offset: t}); }
   const A = g.animate(K, {duration: 980, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'forwards'}); A.onfinish = () => { to.style.visibility = ''; g.remove(); vase.e.classList.remove('thud'); void vase.e.offsetWidth; vase.e.classList.add('thud'); done && done(); }; };

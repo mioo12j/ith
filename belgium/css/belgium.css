@@ -187,7 +187,14 @@ html.dark .top,.top.on-dark{color:var(--cream)}html.dark .pair .x{color:#e7988b}
 @media(max-width:819px),(pointer:coarse){.vase-b,.menu-b{min-height:44px;padding-inline:.45rem}.btn{min-height:46px}.lnk{padding-block:.66em}.foot li a,.foot .fine a{display:inline-block;padding-block:.52rem}.foot .fine{row-gap:0}.foot .fine a{padding-block:.66rem}.flat .notes .pin button{min-height:44px}.fold a,.fold button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 @media(prefers-reduced-motion:reduce){.bq .fw.in{animation:none}}
-@media print{.top,.foot,.helm,.knots,.stage,.skip{display:none!important}body{background:#fff}}
+/* on paper: no walls, no windows, and one line at the end that says what these sheets are */
+.pr-pic{display:none}
+@media print{.top,.helm,.knots,.stage,.skip,.hop,.slip,.nojs,.crn{display:none!important}body{background:#fff}.pr-pic{display:block;width:100%;height:auto}
+.foot{background:none;padding:.35cm 0 0;margin-top:.3cm;break-inside:avoid}.foot::before,.foot .em,.foot .fine,.foot .in>div+div{display:none!important}.foot .wrap{width:100%}.foot .in{display:block}.foot .in>div{border-top:.5pt solid #8b7a5e;padding-top:.15cm;font-size:8.2pt;line-height:1.35}.foot .in p{display:inline;font-size:8.2pt!important;line-height:1.35;margin:0;padding:0;background:none;box-shadow:none}.foot .in p+p::before{content:" · "}
+html.flat .story main{padding:0}html.flat .story .w{display:block;columns:2;column-gap:.9cm;width:100%;margin:0;padding:0 0 .45cm;break-inside:avoid}html.flat .story .w>.still{column-span:all;display:block;position:static;width:100%;height:5.1cm;object-fit:cover;object-position:50% var(--oy,50%);box-shadow:none;margin:0 0 .25cm}[data-world=hero]{--oy:4%}[data-world=unicorn]{--oy:40%}[data-world=thread]{--oy:44%}[data-world=voyage]{--oy:20%}[data-world=strip]{--oy:92%}[data-world=leaps]{--oy:22%}[data-world=panels]{--oy:42%}[data-world=square]{--oy:88%}
+.flat .story .title{column-span:all;font-size:30pt;line-height:1;margin:0 0 .3cm}.flat .story .title span{display:inline}
+.flat .story .beat{break-inside:avoid;margin:0 0 .2cm}.story .beat h2{font-size:13pt!important;line-height:1.1;margin:0 0 .08cm}.story .beat p{font-size:9pt!important;line-height:1.32;margin:0}.story .beat .big{font-size:13pt!important}.flat .story .beat .row{display:none}.story .beat .tale{font-size:9pt!important;margin:0}
+html.flat .story .w .pin{display:block;position:static;visibility:visible;opacity:1;width:auto;height:auto;transform:none!important;break-inside:avoid;margin:0 0 .15cm;padding-left:.28cm;border-left:1.2pt solid #a33025}.story .pin button{display:none!important}.story .pin>div[hidden]{display:block!important}.story .pin h3{font-size:10pt;margin:0}.story .pin :is(p,small){display:block;font-size:8pt;line-height:1.28;margin:0;max-width:none}.story .pin p:has(>a:only-child){display:none}}
 
 /* the title is real text until the stage has set the same letters in the same place */
 .story{--fs:clamp(12.88vh,10.81vw,23vh)}

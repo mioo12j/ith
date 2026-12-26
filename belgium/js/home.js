@@ -23,6 +23,9 @@ const go = async () => {
 /* no WebGL, lost it, or it is too slow here: the same stories as an illustrated page, with the pins as small notes under the words */
 const notes = () => secs.forEach(s => { const P = $$('.pin', s); if (!P.length || $('.notes', s)) return; const n = el('div', 'notes'); n.append(...P); s.append(n); });
 function plain() { notes(); if (S) S.stop(); const y = S ? S.cur || 0 : 0; root.classList.add('flat'); root.classList.remove('live', 'dark'); lead = false; if (y) secs[y].scrollIntoView(); }
+/* paper gets the illustrated page too */
+let was = ''; addEventListener('beforeprint', () => { if (flat()) return; was = root.className; root.classList.remove('live', 'dark'); root.classList.add('flat'); $$('.still').forEach(i => { i.loading = 'eager'; }); });
+addEventListener('afterprint', () => { if (was) root.className = was; was = ''; });
 if (flat()) notes(); else go().catch(e => { console.warn(e); plain(); });
 
 /* ---- pins: press one and a slip of paper unfolds beside it ---- */

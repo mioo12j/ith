@@ -14,6 +14,9 @@ if (menu) { const shut = () => { menu.classList.remove('in'); setTimeout(() => m
 /* ---- the header steps aside while you read down ---- */
 const head = $('.top'); if (head) { let y0 = scrollY, on = false; const f = () => { on = false; const y = scrollY, dn = y > y0 + 6 && y > innerHeight * .5, up = y < y0 - 6; if (dn) head.classList.add('up'); else if (up || y < 60) head.classList.remove('up'); if (!d.body.classList.contains('story')) head.classList.toggle('paper', y > (+head.dataset.from || 40)); if (Math.abs(y - y0) > 6) y0 = y; }; addEventListener('scroll', () => { if (!on) { on = true; requestAnimationFrame(f); } }, {passive: true}); f(); head.addEventListener('focusin', () => head.classList.remove('up')); }
 
+/* ---- paper presses the page flat, and afterwards you are back where you were ---- */
+let at = 0; const back = () => scrollTo({top: at, behavior: 'instant'}); addEventListener('beforeprint', () => { at = scrollY; }); addEventListener('afterprint', () => requestAnimationFrame(() => { back(); setTimeout(back, 60); }));
+
 /* ---- words arrive one by one ---- */
 export const words = e => { let i = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = d.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; } const s = el('span', 'wd', w); s.style.setProperty('--i', i++); f.append(s); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.matches('.btn,.row,button,svg,.vh')) walk(c); }); }; walk(e); };
 if (!calm) $$('.beat').forEach(words);
