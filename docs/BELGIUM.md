@@ -23,7 +23,8 @@ search engines are asked to stay away. Section 3 says how to open it.
 
 | Page | What it is | What comes to life |
 |---|---|---|
-| `belgium/` (`index.html`) | Ten stories that Belgium and India share, as one long scroll | The bouquet colours itself, the unicorn's fence opens, the page becomes a ship, the triptych unfolds, the peacock opens its fan, the square gets its carpet |
+| `belgium/` (`index.html`) | The start page: what the collaboration is, the six competitions, the prizes, all of India on one quilt, how it works, what the two of you offer besides, the questions people ask first | A dyers’ yard. Two printed trees part, a lion and a peacock are pulled apart into their four inks, and behind them six cloths hang to dry, one for each competition: a belfry grows storey by storey, two cranes ask the history quiz, a candle listens while you write, five flowers play Raga Bhupali, a comic waits for its last bubble, a rooster gives you one minute. Then coins, printing blocks, a certificate on a roller, a chain of paper children, rolls of old cloth, six dyes |
+| `history.html` | Ten stories that Belgium and India share, as one long scroll. Until December 2026 this was the start page | The bouquet colours itself, the unicorn's fence opens, the page becomes a ship, the triptych unfolds, the peacock opens its fan, the square gets its carpet |
 | `competitions.html` | Fourteen competitions, each with its own flower, and the cart, which is a vase (`#/vase`) | Flowers fly into the vase, the red thread runs from one to the next |
 | `register.html` | Registration, written as a letter | The bird writes with one of his own feathers |
 | `payment.html` | The letter folds itself into an envelope, gets its stamps and is sealed. Pressing the seal pays | Folding, stamps, wax |
@@ -33,7 +34,7 @@ search engines are asked to stay away. Section 3 says how to open it.
 | `stories.html` | The ten stories in full, with what is true about them | A loom weaves a picture for each |
 | `rules.html` | Twelve promises under red and green wax | A charter unrolls |
 | `questions.html` | Twenty questions: the fox asks, the jackal answers | Balloons above a little stage |
-| `credits.html` | Where every picture comes from, and all sources | The cut-outs fly home to the prints they came from |
+| `credits.html` | Where every picture comes from, and all sources | The cut-outs fly home to the prints they came from; a book of eighteen swatches lights up with their names |
 
 ## 2. To settle with the Embassy
 
@@ -41,8 +42,11 @@ The site says nothing that hasn't been agreed as if it had been. These points ar
 
 1. **The name and the arms in writing.** The arms on the pages come from Wikimedia Commons. Ask for the official file and the rules for using it,
    then replace `art/cut/arms.webp`, `arms-s.webp` and the left half of `art/emblem.webp`.
-2. **The competitions.** Fourteen drafts, for Classes 6 to 12, ₹500 each, 40% less for a school with fifteen or more. All of it can change.
-3. **Dates, prizes and judges.** Left out on purpose. The pages say that they are still open.
+2. **The competitions.** The start page introduces six: policy paper, history quiz (with quick quizzes all season), poetry, song or band, comic,
+   speaking. `competitions.html`, the cart, the letter and the payment still work with the fourteen earlier drafts, for Classes 6 to 12, ₹500 each,
+   40% less for a school with fifteen or more. They change once the details of the six are settled. All of it can change.
+3. **Dates, prizes and judges.** Left out on purpose. The start page says “to be announced” until `SEASON` in `belgium/js/programme.js` has the
+   size of the prize pool, the day registration opens, the last day to send something in and the day of the results.
 4. **What we ask of the Embassy:** the four wishes in its letter on `collaboration.html`.
 5. **The Dutch, French, German and Hindi.** Somebody who grew up with each language should read those lines once.
 6. **What we could not confirm.** Section 8 ends with a list. None of it is on the pages; if the Embassy knows better, it can be.
@@ -80,13 +84,14 @@ After each of these: `python3 tools/site/belgium.py`.
 
 | What | Where |
 |---|---|
-| Titles, descriptions, header, menu, footer | `tools/site/belgium.py` |
+| Titles, descriptions, header, menu, footer, the cloth each page hangs on | `tools/site/belgium.py` |
+| The start page | `tools/site/belgium_six.py`; the six competitions, their questions, last lines and topics in `SIX` in `belgium/js/programme.js`; the first words in the page itself |
 | Rules, questions | `tools/site/belgium_words.py` |
 | The ten stories on the loom | `tools/site/belgium_tales.py` |
 | The houses of the field guide | `tools/site/belgium_street.py` |
 | Where the pictures come from | `tools/site/belgium_credits.py`, `belgium_home.json` |
 | Every fact and its sources, also section 8 below | `tools/site/belgium_sources.py` |
-| The ten scenes on the start page, the collaboration, the letter | in the page itself |
+| The ten scenes of `history.html`, the collaboration, the letter | in the page itself |
 
 Anything between `<!--be:…-->` and `<!--/be:…-->` in a page is written by the script, so change it there and not in the page. After a change
 to a style sheet, raise `V` in `belgium.py`, or visitors keep the old one for a while.
@@ -97,28 +102,51 @@ How we write there: short, warm, no claim without a source, legends called legen
 
 No framework, no build step, no request to another server. Plain HTML, CSS and modules, like the main site.
 
-**The look.** Old engravings from Antwerp, Amsterdam and the Mughal court, cut out with a white edge as if by scissors and coloured by hand:
-ink lines stay ink, the colour lies thinly under them and the paper shows through. The grain is real, from a sheet of 1590. Colours are few:
-paper `#e2d3b1`, ink `#1b1714`, madder red, marigold, Bruges blue, leaf green. Titles in IM Fell (type cut in the 1600s), text in Tiro.
-The red thread goes through every page, and the blue bird leads.
+**The look.** Indian dyes on cotton, with old engravings from Antwerp, Amsterdam and India on top, cut out with a white edge as if by scissors.
+Every page hangs on a cloth of its own and the weave always shows, so no colour is ever flat:
+
+| Dye | Cloth | Words on it | Pages |
+|---|---|---|---|
+| Indigo | `#1d3c96`, deep `#1d2f73`, night `#1b2c70` | cream `#fff3d9` | rules, receipt, footer, headings on cotton |
+| Madder | `#b81f2d` | cream | buttons, history quiz, the red thread |
+| Turmeric | `#f3b02a` | ink `#1d1822`, headings `#8c1220` | registration, payment, “How it works” |
+| Rani pink | `#cc1f70` | cream | song, the wishes on the collaboration page |
+| Leaf green | `#1f6b43` | cream | stories, comic, what each of the two brings |
+| Saffron | `#f0953f` | ink | speaking |
+| Plum | `#5a2a6e` | cream | credits |
+| Washed indigo | `#b9d5f7` | ink | questions, the certificate |
+| Cotton | `#fdf3dc` | ink, headings indigo | start page, collaboration, history without movement |
+
+In `css/belgium.css` a page sets its cloth with `--cloth` on the body. `.wv` is one more cloth further down the page (its dye is `--g`), `.hem` puts
+a printed border along its upper edge, `.dkc` says that the cloth is dark: cream words, turmeric buttons. The red thread goes through every page,
+and the blue bird leads.
+
+**Letters.** Titles in EB Garamond, drawn after a sheet of type printed in 1592, text in Tiro, Hindi in Tiro Devanagari. Words inside pictures are
+printed at twice the size they are shown at (files that end in `-2x`) and in nearly black ink. Do the same with new ones, or they look soft next to
+the text of the page.
 
 | Files in `belgium/` | What they do |
 |---|---|
-| `js/story.js`, `js/gl.js`, `js/kit.js`, `js/worlds/*.js` | The scenes of the start page and the carpet on `confirmed.html`: a small WebGL engine, a paper shader, one file for each scene |
-| `js/home.js` | Starts the story, the pins, “Play the story” |
+| `js/story.js`, `js/gl.js`, `js/kit.js`, `js/worlds/*.js` | The scenes: a small WebGL engine, a paper shader, one file for each scene. `yard.js` and `coins.js` belong to the start page, the other ten to `history.html`, and `square.js` also lays the carpet on `confirmed.html` |
+| `js/history.js` | Starts the ten scenes, the pins, “Play the story” |
+| `js/home.js` | Starts the yard and the coins, and runs the six things to try: storeys, quiz, last line, five notes, last bubble, one minute |
+| `js/sewing.js` | The start page below the coins: quilt, printing blocks, certificate, paper children, rolls of cloth, dyes |
 | `js/thread.js`, `js/guide.js`, `js/bird.js` | The red thread, the bird |
 | `js/basket.js`, `js/vase.js` | The cart: what is in it (kept in the visitor's own browser as `ith_vase`), and the bouquet it becomes |
 | `js/pick.js`, `letter.js`, `envelope.js`, `seal.js`, `kept.js` | Choosing, registering, folding, paying, the receipt |
 | `js/herd.js`, `street.js`, `tell.js` + `cloth.js`, `charter.js`, `ask.js`, `back.js` + `pegs.js` | One page each |
-| `js/burin.js`, `js/houses.js` | A drawing pen that hatches like an engraver, and eleven façades drawn with it. The start page draws its square, cliffs, triptych and chocolates while it loads. The houses, the things inside them, the loom and the stage of the questions were drawn beforehand: `tools/belgium-art/` |
-| `css/belgium.css` | Paper, letters, buttons, header, menu, footer, the start page. The other sheets belong to one or two pages each |
+| `js/burin.js`, `js/houses.js` | A drawing pen that hatches like an engraver, and eleven façades drawn with it. The history page draws its square, cliffs, triptych and chocolates while it loads. The houses, the things inside them, the loom and the stage of the questions were drawn beforehand: `tools/belgium-art/` |
+| `css/belgium.css` | Cloth, letters, buttons, header, menu, footer, the scroll scenes. `home.css` is the start page; the other sheets belong to one or two pages each |
 | `art/*.webp` | Sheets for the WebGL scenes. Their colours are codes for the paper shader, so they look odd on their own |
 | `art/cut/*.webp` | Finished cut-outs for the pages: `f-` flowers, `h-` houses, `t-` things, `s-` seals, `l-` loom, `q-` the stage of the questions |
-| `art/still/*.webp` | One picture for each scene, for paper and for computers that can't show the scenes. `cover.jpg` is what WhatsApp shows |
+| `art/cotton/` | The weave, the printed borders and everything on the start page: the sheets for the yard and the coins, patches of the quilt (`q/`), printed blocks (`p-`), rolls of cloth (`s-`), loose flowers (`c-`) |
+| `art/home/` | The credits page: the prints the cut-outs fly home to, the washing line, the swatches (`c-`) |
+| `art/still/*.webp` | One picture for each scene, for paper and for computers that can't show the scenes. Those that begin with `y-` belong to the start page. `cover.jpg` is what WhatsApp shows |
 
-**Every window.** Each scene of the start page is composed twice: for a wide screen (16:9) and for a phone held upright. In between the camera steps
+**Every window.** Every scroll scene is composed twice: for a wide screen (16:9) and for a phone held upright. In between the camera steps
 back, so that the words keep their own side of the picture (`open()` in `js/story.js`), and in low windows the letters get smaller. The street of the
-field guide needs 900 by 560 pixels; anything smaller gets the houses one below the other.
+field guide needs 900 by 560 pixels; anything smaller gets the houses one below the other. In the yard the words stand on the cloth itself, so each
+competition turns its page once: first what it is, then something to try.
 
 **One page becomes the next** like a sheet that is lifted off a pile (`@view-transition`). Until a page's script has started, only its title
 shows; if the script never comes, everything appears by itself after three seconds.
@@ -135,9 +163,9 @@ were made by hand, one by one, and aren't covered by this.
 
 | Missing | What the visitor gets |
 |---|---|
-| A graphics card, or WebGL gives up on the way | The start page turns into an illustrated article at the same place. Too slow for the scenes: the same. `?move` insists on the scenes, `?plain` on the article |
+| A graphics card, or WebGL gives up on the way | The start page and the history page turn into illustrated articles at the same place. Too slow for the scenes: the same. `?move` insists on the scenes, `?plain` on the article |
 | Movement (the visitor's own setting) | No scroll scenes, no flying, everything readable at once |
-| Scripts | Every story, rule, fact and competition can be read. Registering needs scripts, and the page says so |
+| Scripts | Every story, rule, fact and competition can be read, and whatever couldn’t work is left out. Registering needs scripts, and the page says so |
 | A screen | Every page has a layout for A4: the ten stories on five sheets, the fourteen briefs with their marks on five, the collaboration on three |
 | The internet, in the middle of paying | The letter stays written and the vase stays full; the page says what happened and that nothing was charged |
 

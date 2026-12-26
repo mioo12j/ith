@@ -129,7 +129,7 @@ sets no cookies of its own.
 ```
 /
 ├── *.html                  59 pages (§5). They are the source: edit them directly
-├── belgium/                the Curiosity Exchange, eleven pages with everything they need (BELGIUM.md)
+├── belgium/                the Curiosity Exchange, twelve pages with everything they need (BELGIUM.md)
 ├── functions/api/          create-order.js, verify-payment.js, exchange-order.js for belgium/ (Cloudflare Functions)
 ├── functions/index.js      only on hosts that begin with “belg”: the front page leads to /belgium/
 ├── _headers                response headers: caching, what stays out of search

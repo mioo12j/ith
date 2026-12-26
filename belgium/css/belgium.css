@@ -174,8 +174,9 @@ html:not(.js) .top{position:absolute;top:auto}.top>*{pointer-events:auto}.top.up
 /* without WebGL, without scripts or with less movement: an illustrated paper. The picture waits beside the words while you read */
 .flat .stage,.flat .knots,.flat .helm,.flat .w>.pin,.flat .poster{display:none}
 .flat main{padding-top:5.5rem}
-.flat .w{height:auto;padding:clamp(3rem,9vh,6.5rem) 0;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:1.9rem clamp(1.8rem,5vw,5rem);align-items:start;width:min(100% - 2*var(--pad),80rem);margin-inline:auto}
+.flat .w{height:auto;padding:clamp(3rem,9vh,6.5rem) 0;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:0 clamp(1.8rem,5vw,5rem);align-items:start;width:min(100% - 2*var(--pad),80rem);margin-inline:auto}
 .flat .w>.still{display:block;grid-column:1;grid-row:1/span 12;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;box-shadow:var(--lift);position:sticky;top:max(5.5rem,calc(50vh - 17rem))}
+@media screen{.flat .story:not(.home) .w>*{margin-bottom:1.9rem}}
 .flat .w>*{grid-column:2}.flat .w:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}.flat .w:nth-of-type(even)>.still{grid-column:2}.flat .w:nth-of-type(even)>*{grid-column:1}
 .flat .beat,.flat .beat.c{position:static;visibility:visible;translate:none;width:auto;text-align:left;pointer-events:auto;color:var(--ink);padding:0;filter:none}.flat .beat.card::before{display:none}.flat .beat.cr .tale{color:var(--red)}.flat .story:not(.home) .beat{--hc:#1d2f73}
 .flat .beat .row,.flat .beat .btn,.flat .wd{opacity:1;transform:none}.flat .beat.end .row{justify-content:flex-start}

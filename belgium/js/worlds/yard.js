@@ -49,14 +49,14 @@ void main(){ vec3 n; float f; hang(vQ,n,f); vec2 h=vQ+uW[0].w;
   c=mix(c,uHz,uHaze); o=vec4(sqrt(max(c,0.)),1.); }`;
 /* ---- a picture on a cloth: printed into it (multiplied), or cut out and sewn on (with a shadow of its own) ---- */
 const PT_V = HANG + `layout(location=2) in vec2 aT; uniform mat4 uVP; uniform vec4 uQ,uR,uSd; /* centre, half size · cos, sin, lift, cup · shadow offset, is shadow, flap */ out vec2 vT,vQ; out vec3 vP,vN;
-void main(){ vec2 a=aT*2.-1.; vT=aT; float s=uSd.z; vec2 l=a*uQ.zw; vec2 q=uQ.xy+vec2(l.x*uR.x-l.y*uR.y,l.x*uR.y+l.y*uR.x); float R=max(uQ.z,uQ.w), up=uR.z+uR.w*dot(a,a)*R+uSd.w*sin(a.x*2.2+uTime*3.1+uQ.x*9.)*(a.x*.5+.5)*R; vQ=q; vec3 n; float f; vec3 p=hang(q+uSd.xy*(s>.5?up+.004:0.),n,f); p+=normalize(mix(n,vec3(0.,0.,1.),clamp(up*5.,0.,1.)))*(s>.5?.003:up+.006);
+void main(){ vec2 a=(aT*2.-1.)*(uSd.z>.5?1.+.06/uQ.zw:vec2(1.)); vT=a*.5+.5; float s=uSd.z; vec2 l=a*uQ.zw; vec2 q=uQ.xy+vec2(l.x*uR.x-l.y*uR.y,l.x*uR.y+l.y*uR.x); float R=max(uQ.z,uQ.w), up=uR.z+uR.w*dot(a,a)*R+uSd.w*sin(a.x*2.2+uTime*3.1+uQ.x*9.)*(a.x*.5+.5)*R; vQ=q; vec3 n; float f; vec3 p=hang(q+uSd.xy*(s>.5?up+.004:0.),n,f); p+=normalize(mix(n,vec3(0.,0.,1.),clamp(up*5.,0.,1.)))*(s>.5?.003:up+.006);
   vec2 g=2.*uR.w*a*R/uQ.zw; g=vec2(g.x*uR.x-g.y*uR.y,g.x*uR.y+g.y*uR.x); vN=mat3(uM)*normalize(n+vec3(-g.x,g.y,0.)*.8); vec4 w=uM*vec4(p,1.); vP=w.xyz; gl_Position=uVP*w; }`;
 const PT_F = LITE + NOISE + `in vec2 vT,vQ; in vec3 vP,vN; uniform sampler2D uTex; uniform vec4 uMo; /* mode, opacity, flip, ink */ uniform vec4 uGr; /* how it appears: kind, how far, root */ uniform vec4 uCalm; uniform vec2 uSz; uniform mat3 uInv,uInk; uniform vec3 uKd,uGd; uniform float uGlow; uniform vec4 uTi; out vec4 o;
 vec3 sep(vec3 T,float i){ vec3 D=-log(max(T,vec3(.004))), a=uInv*D, k=uInv*uKd; vec3 z=a/max(k,vec3(1e-4)); float b=max(min(z.x,min(z.y,z.z)),0.); a=max(a-b*k,0.); return i<.5?exp(-uKd*b):exp(-uInk[int(i)-1]*(i<1.5?a.x:i<2.5?a.y:a.z)); }
 float show(vec2 t){ if(uGr.x<.5) return 1.; if(uGr.x<1.5){ vec2 d=(t-uGr.zw)*uSz; float r=length(d)/length(uSz); return smoothstep(uGr.y*1.12,uGr.y*1.12-.05,r+.03*(noise(t*uSz*40.)-.5)); }
   vec2 c=floor(t*uGr.zw); float h=hash(c+3.7), k=clamp((uGr.y*1.5-(c.y/uGr.w*.32+h*.62))/.18,0.,1.); vec2 u=abs(fract(t*uGr.zw)-.5); float wv=.5-.5*(1.-k); return smoothstep(wv+.02,wv-.02,max(u.x,u.y)*step(k,.999))*k; }
 void main(){ vec2 t=vec2(uMo.z>.5?1.-vT.x:vT.x,vT.y); float mo=uMo.x, a, sh=show(t);
-  if(mo>1.5&&mo<2.5){ a=textureLod(uTex,t,uGlow).a*sh*uMo.y; o=vec4(0.,0.,0.,a); return; }
+  if(mo>1.5&&mo<2.5){ vec2 e=(.5-abs(t-.5))*vec2(textureSize(uTex,0))/exp2(uGlow); a=textureLod(uTex,clamp(t,0.,1.),uGlow).a*smoothstep(-1.4,1.4,e.x)*smoothstep(-1.4,1.4,e.y)*sh*uMo.y; o=vec4(0.,0.,0.,a); return; }
   if(mo>2.5){ float r=length((vT-.5)*2.); o=vec4(uTi.rgb,pow(max(1.-r,0.),2.2)*uMo.y); return; }
   vec4 c=texture(uTex,t); a=c.a*sh*uMo.y;
   if(mo>.5){ vec3 T=clamp(c.rgb*c.rgb/(uGd*uGd),0.,1.); T=mix(vec3(1.),T,clamp(c.a,0.,1.)); if(uMo.w>-.5) T=sep(T,uMo.w); vec2 cq=abs(vQ-uCalm.xy)/max(uCalm.zw,1e-3); float q=uCalm.z>0.?1.-smoothstep(.66,1.02,pow(cq.x*cq.x*cq.x+cq.y*cq.y*cq.y,1./3.)+.10*(noise(vQ*9.)-.5)):0.; T=mix(vec3(1.),T,sh*uMo.y*(1.-q)); o=vec4(sqrt(T),1.); return; }
